@@ -1,0 +1,72 @@
+{
+  "schema": "cleaner.three-camera-capture-implementation-evidence/1.0",
+  "date": "2026-09-09",
+  "scope": "capture-only preparation for three physically verified V4L2 camera streams",
+  "implementation": {
+    "camera_rig_sha256": "8f604e04e5463acd6fb2d85e6462115747a3f582bfcecd0502f0f67a0ebf0d7a",
+    "v4l2_capture_sha256": "8264fa15dbaa7e0f8eb67ca93df1c719ec728e1b6938a1dab93d589bb5920834",
+    "test_v4l2_capture_sha256": "55a981ca937acbddc22a682412e6e9641c691b857364e727fe8bed645c243e6b",
+    "entry_point": "cleaner-vision-capture-v4l2",
+    "features": [
+      "separate capture-ready and map-runtime-ready gates",
+      "three unique absolute /dev capture nodes",
+      "bounded per-role queues with old-frame dropping",
+      "strictly increasing per-role sequence and monotonic capture-completion timestamps",
+      "maximum-skew three-frame software pairing",
+      "bounded reconnect after stream failure",
+      "non-overwriting atomic JPEG bundle writes",
+      "exact rig preset snapshot plus per-image and JSONL SHA-256"
+    ]
+  },
+  "regression": {
+    "staging": {"tests_run": 176, "failures": 0, "skipped": 1},
+    "formal_integrated_workspace": {"tests_run": 176, "failures": 0, "skipped": 0},
+    "s100p_candidate_021": {"tests_run": 176, "failures": 0, "skipped": 3},
+    "cleaner_ai_s100p": {"tests_run": 17, "failures": 0},
+    "semantic_scenarios": {"tests_run": 8, "errors": 0, "preview_only": true},
+    "audio_asr": {
+      "text": "取消当前任务。",
+      "action": "cancel_task",
+      "protocol": "cleaner.lower-command/1.0",
+      "opcode": "0x0402",
+      "preview": true
+    },
+    "windows_health": {
+      "status": "ok",
+      "asr_ready": true,
+      "semantic_ready": true,
+      "startup_errors": {}
+    }
+  },
+  "s100p_deployment": {
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_021",
+    "active_release_unchanged": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_activated": false,
+    "cleaner_vision_active": false,
+    "cleaner_ai_active": true,
+    "cleaner_ai_restarts": 0,
+    "pre_update_backup": {
+      "path": "/opt/cleaner-vision/backups/20260909_three_camera_capture_layer_021_before.tar.gz",
+      "bytes": 27375,
+      "sha256": "2e9a03ebed80a60e2c2b16bafeacac23eaa40524b06c48fe5ed4eaeb78f07219"
+    }
+  },
+  "hardware_state": {
+    "video_media_or_subdev_nodes": [],
+    "target_camera_stream_verified": false,
+    "three_camera_synchronization_verified": false,
+    "intrinsics_qualified": false,
+    "extrinsics_qualified": false
+  },
+  "fail_closed_probe": {
+    "unvalidated_template_refused": true,
+    "output_directory_created": false,
+    "unresolved_roles": ["front", "front_right"]
+  },
+  "authorization": {
+    "capture_data_only": true,
+    "localization_qualified": false,
+    "map_write_allowed": false,
+    "motion_authorized": false
+  }
+}

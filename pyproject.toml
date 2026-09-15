@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanitation-vision"
+version = "0.1.0"
+description = "Low-compute litter perception and obstacle mapping baseline"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=10"]
+
+[project.optional-dependencies]
+calibration = ["opencv-python-headless>=4.8,<5"]
+train = [
+  "ultralytics>=8.3,<9",
+  "polars>=1,<2",
+  "onnx>=1.14,<2",
+  "onnxruntime>=1.17,<2",
+  "onnxslim>=0.1,<1",
+]
+
+[project.scripts]
+sanitation-vision = "sanitation_vision.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sanitation_vision*"]

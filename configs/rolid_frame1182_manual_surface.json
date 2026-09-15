@@ -1,0 +1,18 @@
+{
+  "schema": "sanitation-manual-surface-polygons/1",
+  "evidence_scope": "public_diagnostic",
+  "qualified_for_target_vehicle": false,
+  "image": "data/rolid11k_yolo/images/test/20220605231713_000098_Trim_frame1182.jpg",
+  "image_sha256": "4613994c85624ac297de5d7730697bb643684482b4d46e2a27c1ebf73119fc65",
+  "annotation_note": "Manual road-only polygon. The litter GT at x=666-679,y=480-496 is outside the left guardrail and deliberately excluded.",
+  "traversable_polygons": [
+    [
+      [931, 493],
+      [1016, 493],
+      [1920, 621],
+      [1920, 791],
+      [473, 791],
+      [816, 579]
+    ]
+  ]
+}

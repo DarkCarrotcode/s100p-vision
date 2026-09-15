@@ -1,0 +1,183 @@
+{
+  "schema": "cleaner.vision-flat-ground-dual-hbm-benchmark/1.0",
+  "status": "completed",
+  "claim_scope": "Litter and obstacle roles sequentially inferred on public images; the obstacle role may fuse two HBM files; not live-camera, target-accuracy, map, power, or motion qualification",
+  "iterations": 300,
+  "model_jobs": 900,
+  "obstacle_hbm_jobs_per_prediction": 2,
+  "measured_elapsed_ms": 31617.063575,
+  "cycles_per_second": 9.488547198203873,
+  "model_jobs_per_second": 28.465641594611622,
+  "timing_ms": {
+    "obstacle": {
+      "preprocess": {
+        "count": 300,
+        "mean_ms": 42.02543166666666,
+        "p50_ms": 41.812825000000004,
+        "p95_ms": 45.9692,
+        "p99_ms": 46.682475,
+        "max_ms": 47.698075
+      },
+      "inference": {
+        "count": 300,
+        "mean_ms": 5.451828916666667,
+        "p50_ms": 4.848125,
+        "p95_ms": 9.560175000000001,
+        "p99_ms": 18.06295,
+        "max_ms": 21.03715
+      },
+      "postprocess": {
+        "count": 300,
+        "mean_ms": 41.328527916666665,
+        "p50_ms": 39.761424999999996,
+        "p95_ms": 69.253525,
+        "p99_ms": 71.601875,
+        "max_ms": 78.39315
+      },
+      "total": {
+        "count": 300,
+        "mean_ms": 90.29704391666667,
+        "p50_ms": 90.862475,
+        "p95_ms": 121.387125,
+        "p99_ms": 126.434525,
+        "max_ms": 138.324125
+      }
+    },
+    "litter": {
+      "preprocess": {
+        "count": 300,
+        "mean_ms": 5.416615,
+        "p50_ms": 5.523575,
+        "p95_ms": 5.886125,
+        "p99_ms": 5.9548,
+        "max_ms": 5.9797
+      },
+      "inference": {
+        "count": 300,
+        "mean_ms": 8.15531725,
+        "p50_ms": 9.130725,
+        "p95_ms": 14.4071,
+        "p99_ms": 16.8215,
+        "max_ms": 20.619975
+      },
+      "postprocess": {
+        "count": 300,
+        "mean_ms": 1.2149443333333332,
+        "p50_ms": 1.168125,
+        "p95_ms": 1.721075,
+        "p99_ms": 1.83035,
+        "max_ms": 2.0128
+      },
+      "total": {
+        "count": 300,
+        "mean_ms": 14.786876583333333,
+        "p50_ms": 15.8509,
+        "p95_ms": 20.593675,
+        "p99_ms": 22.7716,
+        "max_ms": 27.6223
+      }
+    }
+  },
+  "cycle_total_ms": {
+    "count": 300,
+    "mean_ms": 105.38851608333333,
+    "p50_ms": 107.69605,
+    "p95_ms": 139.993825,
+    "p99_ms": 143.988725,
+    "max_ms": 148.0937
+  },
+  "first_predictions": {
+    "obstacle": {
+      "count": 21,
+      "classes": [
+        "person",
+        "static_obstacle",
+        "vehicle"
+      ]
+    },
+    "litter": {
+      "count": 4,
+      "classes": [
+        "litter"
+      ]
+    }
+  },
+  "process_presence": {
+    "before": {
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "after": {
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "present_before_and_after": true
+  },
+  "resources": {
+    "before": {
+      "capture_monotonic_ns": 48365726958550,
+      "loadavg": [
+        5.72,
+        6.43,
+        6.42
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14061376,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 50.228,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 49.313,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 45.457,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 44.907,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 47.107
+      },
+      "power_w": {}
+    },
+    "after": {
+      "capture_monotonic_ns": 48397382154325,
+      "loadavg": [
+        9.38,
+        7.25,
+        6.69
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14054976,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 52.434,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 51.519,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 46.927,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 45.642,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 49.313
+      },
+      "power_w": {}
+    }
+  },
+  "queue_policy_required": "capacity_1_drop_old_keep_latest",
+  "independent_collision_sensor_required": true,
+  "motion_authorized": false,
+  "models": {
+    "litter": {
+      "path": "/opt/cleaner-vision/models/sanitation_litter_yolo11n_640_nv12.hbm",
+      "sha256": "2216679cf36bfaba5b1aa6399537fd2dec4b38d4181eb026d635f46e8621d37c"
+    },
+    "obstacle": {
+      "path": "/opt/cleaner-vision/models/roadwork_obstacle_yolo11n_seg_640_nv12.hbm",
+      "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9"
+    },
+    "dynamic_obstacle": {
+      "path": "/opt/cleaner-vision/models/yolo11n_coco_detect_640_nv12.hbm",
+      "sha256": "d85ac860665fcdce89daca949069eb858432521a1f74bfdab0a5e96b96af1625",
+      "source_family": "Ultralytics YOLO11n COCO80",
+      "source_license_notice": "AGPL-3.0; commercial distribution requires separate review/license"
+    }
+  }
+}

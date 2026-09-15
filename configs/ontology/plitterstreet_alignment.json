@@ -1,0 +1,106 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "pLitterStreet v1.0.0 four-class segmentation annotations",
+    "homepage": "https://zenodo.org/records/8288500",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_class": {
+    "name": "Plastic / Pile / Face mask (Trash bin excluded from litter)",
+    "definition": "The official record describes vehicle-mounted street-side imagery of macro plastic litter. The four-class annotations contain Plastic, Pile, Face mask and Trash bin; only the first three are candidate litter, while Trash bin is an obstacle. Source labels do not encode whether a target lies on a traversable cleaning surface or is within the cleaning mechanism's size capacity.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://zenodo.org/records/8288500",
+      "https://zenodo.org/api/records/8288500",
+      "https://github.com/gicait/pLitter",
+      "https://arxiv.org/abs/2401.14719"
+    ]
+  },
+  "target": {
+    "role": "litter",
+    "ontology_path": "sanitation_litter_v1.json",
+    "ontology_sha256": "6902ce513b1d7f31ff4f2ebd38d5740a8d14a68469fc07f80b5c799b892d6968"
+  },
+  "requested_uses": [
+    "litter_search_detection",
+    "litter_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-06T19:32:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "Official API metadata confirms CC BY 4.0, open access, 13.7 GB of images and 8.8 MB of annotations. The annotation ZIP MD5 matches Zenodo. Twelve CRC-checked raw images across all splits/classes show genuine macro litter, but also substantial grass, riverbank, dirt slope and other non-traversable contexts; Pile includes refuse too large or hazardous for an autonomous sweeper. The published frame-random split leaks most capture groups across train/validation/test. The cleaned V4 rebuilds every bbox/area from polygons, rejects 53 unusable or duplicate annotations and assigns all 302 conservative camera sequences atomically, with zero sequence overlap and seven multi-sequence source domains represented in every split. This fixes structural leakage, but qualification still requires target-surface/capacity filtering, exclusion of Trash bin from litter, broader full-resolution review and image-content hash checks after the full image archive is available.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "qualified sweepable-ground litter source without filtering",
+      "independent performance from the published split",
+      "fallen-leaf training source",
+      "target-vehicle accuracy or deployment readiness"
+    ]
+  },
+  "sample_audit": {
+    "raw_images_reviewed": 12,
+    "unique_capture_groups_reviewed": 12,
+    "all_remote_zip_crc_checks_passed": true,
+    "published_images": 15138,
+    "published_four_class_annotations": 88060,
+    "published_categories": [
+      "Plastic",
+      "Pile",
+      "Face mask",
+      "Trash bin"
+    ],
+    "observed_domain_notes": [
+      "vehicle-mounted views include road, sidewalk, grass verge, dirt slope and riverbank",
+      "plastic instances are often small and distant, useful for SEARCH pretraining",
+      "Pile can be an unsweepable dumping or burning site",
+      "Trash bin is a static obstacle, not a cleaning target",
+      "at least one audited source image is stored with a 90-degree orientation"
+    ],
+    "grouped_clean_v4": {
+      "images": 15138,
+      "source_annotations": 88060,
+      "kept_annotations": 88007,
+      "rejected_annotations": 53,
+      "polygon_coordinates_clipped": 6195,
+      "capture_groups": 302,
+      "split_capture_groups": {
+        "train": 226,
+        "val": 46,
+        "test": 30
+      },
+      "capture_group_overlap": 0,
+      "structurally_valid_for_detection": true,
+      "structurally_valid_for_segmentation": true,
+      "semantic_training_eligible": false
+    },
+    "grouped_public_evaluation_v1": {
+      "downloaded_images": 76,
+      "validation_capture_groups": 46,
+      "test_capture_groups": 30,
+      "capture_group_overlap": 0,
+      "all_remote_zip_crc_checks_passed": true,
+      "all_image_sha256_unique": true,
+      "validation_candidate_instances": 145,
+      "test_candidate_instances": 80,
+      "test_fraction_below_16px_max_dimension_at_640": 0.475,
+      "training_performed_on_this_subset": false,
+      "best_validation_f1_among_existing_checkpoints": 0.38610038610038605,
+      "best_test_f1_observed_for_diagnostic_only": 0.2692307692307693,
+      "meets_0_95_precision_recall_f1": false,
+      "test_is_now_opened_and_prohibited_for_future_model_selection": true
+    },
+    "artifacts": [
+      "output/dataset_semantic_audit/plitterstreet_sample_v1/report.json",
+      "output/dataset_semantic_audit/plitterstreet_sample_v1/contact_sheet.jpg",
+      "output/dataset_semantic_audit/plitterstreet_4class_split_audit.json",
+      "output/dataset_semantic_audit/plitterstreet_10class_split_audit.json",
+      "data/plitterstreet_grouped_annotations_v4/report.json",
+      "output/dataset_semantic_audit/plitterstreet_grouped_v4_split_audit.json",
+      "data/plitterstreet_grouped_eval_v1/report.json",
+      "output/evaluation/plitterstreet_grouped_eval_v1/comparison_v1.json",
+      "output/evaluation/plitterstreet_grouped_eval_v1/taco_seg_visual_audit_v1/report.json"
+    ]
+  }
+}

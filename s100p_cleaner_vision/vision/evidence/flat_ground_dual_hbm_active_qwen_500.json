@@ -1,0 +1,181 @@
+{
+  "schema": "cleaner.vision-flat-ground-dual-hbm-benchmark/1.0",
+  "status": "completed",
+  "claim_scope": "Two HBM files resident and sequentially inferred on public images; not live-camera, target-accuracy, map, power, or motion qualification",
+  "iterations": 500,
+  "model_jobs": 1000,
+  "measured_elapsed_ms": 64207.93135,
+  "cycles_per_second": 7.787199953140991,
+  "model_jobs_per_second": 15.574399906281982,
+  "timing_ms": {
+    "obstacle": {
+      "preprocess": {
+        "count": 500,
+        "mean_ms": 21.564407050000003,
+        "p50_ms": 21.479825,
+        "p95_ms": 23.5398,
+        "p99_ms": 27.39775,
+        "max_ms": 38.428125
+      },
+      "inference": {
+        "count": 500,
+        "mean_ms": 5.1149999,
+        "p50_ms": 2.647425,
+        "p95_ms": 19.33945,
+        "p99_ms": 23.53425,
+        "max_ms": 113.8188
+      },
+      "postprocess": {
+        "count": 500,
+        "mean_ms": 87.3259137,
+        "p50_ms": 74.291025,
+        "p95_ms": 129.988025,
+        "p99_ms": 202.6054,
+        "max_ms": 288.16275
+      },
+      "total": {
+        "count": 500,
+        "mean_ms": 114.00532064999999,
+        "p50_ms": 102.127775,
+        "p95_ms": 166.095775,
+        "p99_ms": 238.725425,
+        "max_ms": 312.88655
+      }
+    },
+    "litter": {
+      "preprocess": {
+        "count": 500,
+        "mean_ms": 5.6306898499999996,
+        "p50_ms": 5.554825,
+        "p95_ms": 6.449525,
+        "p99_ms": 7.9414,
+        "max_ms": 8.597925
+      },
+      "inference": {
+        "count": 500,
+        "mean_ms": 5.9455845499999995,
+        "p50_ms": 2.266775,
+        "p95_ms": 15.333825,
+        "p99_ms": 36.052925,
+        "max_ms": 69.465675
+      },
+      "postprocess": {
+        "count": 500,
+        "mean_ms": 1.27855395,
+        "p50_ms": 1.218525,
+        "p95_ms": 1.687175,
+        "p99_ms": 1.8904,
+        "max_ms": 1.949025
+      },
+      "total": {
+        "count": 500,
+        "mean_ms": 12.85482835,
+        "p50_ms": 9.301375,
+        "p95_ms": 22.0564,
+        "p99_ms": 43.217675,
+        "max_ms": 76.0375
+      }
+    }
+  },
+  "cycle_total_ms": {
+    "count": 500,
+    "mean_ms": 128.4138306,
+    "p50_ms": 116.94655,
+    "p95_ms": 188.01475,
+    "p99_ms": 249.823225,
+    "max_ms": 323.05595
+  },
+  "first_predictions": {
+    "obstacle": {
+      "count": 23,
+      "classes": [
+        "dynamic_obstacle",
+        "static_obstacle"
+      ]
+    },
+    "litter": {
+      "count": 4,
+      "classes": [
+        "litter"
+      ]
+    }
+  },
+  "process_presence": {
+    "before": {
+      "cleaner_ai.main": [
+        1504
+      ],
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "after": {
+      "cleaner_ai.main": [
+        1504
+      ],
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "present_before_and_after": true
+  },
+  "resources": {
+    "before": {
+      "capture_monotonic_ns": 44797951357750,
+      "loadavg": [
+        5.21,
+        5.22,
+        5.62
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14059328,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 48.757,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 47.843,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 43.986,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 42.701,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 45.637
+      },
+      "power_w": {}
+    },
+    "after": {
+      "capture_monotonic_ns": 44862196945025,
+      "loadavg": [
+        11.95,
+        7.17,
+        6.27
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14052288,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 50.963,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 49.313,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 45.457,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 44.907,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 47.107
+      },
+      "power_w": {}
+    }
+  },
+  "queue_policy_required": "capacity_1_drop_old_keep_latest",
+  "independent_collision_sensor_required": true,
+  "motion_authorized": false,
+  "models": {
+    "litter": {
+      "path": "/opt/cleaner-vision/models/sanitation_litter_yolo11n_640_nv12.hbm",
+      "sha256": "2216679cf36bfaba5b1aa6399537fd2dec4b38d4181eb026d635f46e8621d37c"
+    },
+    "obstacle": {
+      "path": "/opt/cleaner-vision/models/roadwork_obstacle_yolo11n_seg_640_nv12.hbm",
+      "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9"
+    }
+  }
+}

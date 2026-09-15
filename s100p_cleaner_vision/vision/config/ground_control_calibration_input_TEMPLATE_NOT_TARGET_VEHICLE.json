@@ -1,0 +1,11 @@
+{
+  "schema": "cleaner.ground-control-calibration-input/1.1",
+  "camera_id": "REPLACE_WITH_front_or_front_left_or_front_right",
+  "evidence_scope": "synthetic",
+  "rectification_calibration": "REPLACE_WITH_qualified_camera.rectification.json",
+  "rectification_calibration_sha256": "REPLACE_WITH_64_LOWERCASE_HEX",
+  "max_ground_range_m": 20.0,
+  "excluded_image_polygons": [],
+  "calibration_points": [],
+  "validation_points": []
+}

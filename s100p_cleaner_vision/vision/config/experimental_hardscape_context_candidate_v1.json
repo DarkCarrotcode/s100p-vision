@@ -1,0 +1,56 @@
+{
+  "schema": "cleaner.vision-optional-model-candidate/1.0",
+  "role": "surface_context",
+  "status": "onnx_verified_public_holdout_passed_not_hbm_not_target_qualified",
+  "task": "semantic_binary",
+  "classes": ["non_sweepable_context", "sweepable_hardscape_context"],
+  "positive_source_label_ids": [3, 7, 9, 11, 21, 23],
+  "explicit_source_negative_ids": [5, 24, 31],
+  "input_shape_nchw": [1, 3, 384, 640],
+  "host_source": "H:\\00000shijue\\models\\s100p\\sanitation_sweepable_hardscape_context_lraspp_384x640.onnx",
+  "bytes": 12875462,
+  "sha256": "3a6a36965722a65a499e4f7c4db3bc59c37d5c8d46886f994773460425fb045d",
+  "verification": {
+    "path": "H:\\00000shijue\\models\\s100p\\sanitation_sweepable_hardscape_context_lraspp_384x640.onnx.verification.json",
+    "bytes": 7940,
+    "sha256": "87c29da07759ba0da275a7ddaec239ba2e86ad6254d8f13ba1352c49a500453d",
+    "frozen_threshold": 0.65,
+    "maximum_abs_logit_error": 0.00004482269287109375,
+    "threshold_disagreement_pixels": 0
+  },
+  "public_sequence_holdout": {
+    "images": 17,
+    "precision": 0.9438984333,
+    "recall": 0.9653379480,
+    "iou": 0.9129563074,
+    "f1": 0.9544978146,
+    "non_sweepable_recall": 0.9903452850
+  },
+  "runtime_policy": "estimate visible support using an outside-polygon context ring; never classify the occluding leaf polygon itself as road",
+  "external_diagnostic": {
+    "evidence": "evidence/real_leaf_batch_47_hardscape_ring_v3/batch_report.json",
+    "negative_frames_with_map_candidate": "0/24",
+    "positive_frames_with_map_candidate": "1/23",
+    "interpretation": "GOOSE-Ex subset is mostly off-road: only 7/23 positive frames have >=50% hardscape ground-truth leaf context and none have >=80%; the one accepted prediction is on grass and is manually unsafe"
+  },
+  "mcubes_cross_dataset_diagnostic": {
+    "evidence": "evidence/mcubes_hardscape_cross_dataset_24.json",
+    "frames": 24,
+    "frozen_threshold": 0.65,
+    "full_image_f1": 0.7038990059,
+    "full_image_iou": 0.5430896274,
+    "full_image_non_hardscape_recall": 0.9162291000,
+    "bottom_55_percent_diagnostic_f1": 0.8225033623,
+    "bottom_55_percent_diagnostic_iou": 0.6985186505,
+    "interpretation": "Material-only proxy, not traversability truth; gravel false-hardscape response is 58.52%, and concrete/brick facades share IDs with ground surfaces. Candidate status is unchanged."
+  },
+  "qualification": {
+    "replaces_current_surface_candidate": false,
+    "target_vehicle_accuracy": false,
+    "hbm_compiled": false,
+    "int8_accuracy": false,
+    "s100p_qwen_sensevoice_concurrency": false,
+    "map_cleaning_target_authorized": false,
+    "motion_authorized": false
+  }
+}

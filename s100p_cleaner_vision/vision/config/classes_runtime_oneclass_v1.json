@@ -1,0 +1,17 @@
+{
+  "schema": "cleaner.vision-class-table/1.0",
+  "version": "runtime-oneclass-2026-09-08",
+  "status": "development_candidate",
+  "model_outputs": [
+    {
+      "class_id": 0,
+      "class_name": "litter",
+      "semantic_precision": "unknown_litter",
+      "task_role": "candidate_only"
+    }
+  ],
+  "limitations": [
+    "The current small model cannot distinguish leaves, bottles, cans, paper and bags.",
+    "A litter detection is not automatically a reachable or sweepable clean_point target."
+  ]
+}

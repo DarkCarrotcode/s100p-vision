@@ -1,0 +1,80 @@
+{
+  "protocol": "cleaner.camera-rig-preset/1.0",
+  "rig_id": "exeed_s100p_three_camera_role_bound_20260910",
+  "desired_roles": ["front_left", "front", "front_right"],
+  "cameras": [
+    {
+      "channel_id": "j2100_b_702000865aa_left",
+      "part_number": "702000865AA",
+      "marking": "left instance selected from two identical 702000865AA modules",
+      "assigned_role": "front_left",
+      "assignment_status": "physically_verified",
+      "assignment_evidence": "operator authorized J2100_B=front_left; label cable and housing before installation",
+      "connector_observation": "J2100_B planned; live link identity not yet verified",
+      "transport": "unresolved",
+      "serializer": null,
+      "deserializer": "MAX96712",
+      "sensor": null,
+      "capture_backend": null,
+      "capture_node": null,
+      "native_stream": {"width": null, "height": null, "fps": null, "pixel_format": null},
+      "rectification_calibration": null,
+      "ground_calibration": null,
+      "qualification": {"electrical_link_verified": false, "stream_verified": false, "intrinsics_qualified": false, "extrinsics_qualified": false}
+    },
+    {
+      "channel_id": "j2100_a_704001945aa_front",
+      "part_number": "704001945AA",
+      "marking": "EXEED J6P; operator identified this instance as the front camera",
+      "assigned_role": "front",
+      "assignment_status": "physically_verified",
+      "assignment_evidence": "operator confirmed J2100_A=704001945AA=front on 2026-09-10",
+      "connector_observation": "J2100_A locked; MAX96717F Rev6 DEV_ID 0xC8 observed read-only",
+      "transport": "GMSL2",
+      "serializer": "MAX96717F",
+      "deserializer": "MAX96712",
+      "sensor": null,
+      "capture_backend": null,
+      "capture_node": null,
+      "native_stream": {"width": null, "height": null, "fps": null, "pixel_format": null},
+      "rectification_calibration": null,
+      "ground_calibration": null,
+      "qualification": {"electrical_link_verified": true, "stream_verified": false, "intrinsics_qualified": false, "extrinsics_qualified": false}
+    },
+    {
+      "channel_id": "j2100_c_702000865aa_right",
+      "part_number": "702000865AA",
+      "marking": "right instance selected from two identical 702000865AA modules",
+      "assigned_role": "front_right",
+      "assignment_status": "physically_verified",
+      "assignment_evidence": "operator authorized J2100_C=front_right; label cable and housing before installation",
+      "connector_observation": "J2100_C planned; live link identity not yet verified",
+      "transport": "unresolved",
+      "serializer": null,
+      "deserializer": "MAX96712",
+      "sensor": null,
+      "capture_backend": null,
+      "capture_node": null,
+      "native_stream": {"width": null, "height": null, "fps": null, "pixel_format": null},
+      "rectification_calibration": null,
+      "ground_calibration": null,
+      "qualification": {"electrical_link_verified": false, "stream_verified": false, "intrinsics_qualified": false, "extrinsics_qualified": false}
+    }
+  ],
+  "inference": {
+    "sizes": [
+      {"name": "balanced_640", "width": 640, "height": 640, "padding_bgr": [127, 127, 127]},
+      {"name": "quality_960", "width": 960, "height": 960, "padding_bgr": [127, 127, 127]}
+    ],
+    "default_size": "balanced_640",
+    "preserve_aspect_ratio": true,
+    "rectify_before_resize": true
+  },
+  "synchronization": {"timestamp_source": "unresolved", "maximum_pairing_skew_ms": null},
+  "notes": [
+    "Role binding is complete, but this is not a stream-qualified or runtime-qualified configuration.",
+    "Affix durable left/right labels to both 702000865AA housings and cables.",
+    "Sensor, emode, VC, datatype, native stream, synchronization and calibration remain fail-closed.",
+    "J2100_D is unused."
+  ]
+}

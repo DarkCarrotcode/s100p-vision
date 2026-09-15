@@ -1,0 +1,1465 @@
+{
+  "schema": "mcubes-hardscape-cross-dataset-diagnostic/1",
+  "created_from_frozen_model_without_threshold_tuning": true,
+  "scope": "public cross-dataset diagnostic only",
+  "decision": "not_a_replacement_and_not_target_vehicle_qualified",
+  "model": {
+    "schema": "sanitation-onnx-semantic-runtime-contract/1",
+    "task": "traversable_surface_semantic_segmentation",
+    "evidence_scope": "public_development_only",
+    "qualified_for_target_vehicle": false,
+    "model": "H:\\00000shijue\\models\\s100p\\sanitation_sweepable_hardscape_context_lraspp_384x640.onnx",
+    "model_sha256": "3a6a36965722a65a499e4f7c4db3bc59c37d5c8d46886f994773460425fb045d",
+    "verification": "H:\\00000shijue\\models\\s100p\\sanitation_sweepable_hardscape_context_lraspp_384x640.onnx.verification.json",
+    "verification_sha256": "87c29da07759ba0da275a7ddaec239ba2e86ad6254d8f13ba1352c49a500453d",
+    "input": {
+      "name": "images",
+      "shape": [
+        1,
+        3,
+        384,
+        640
+      ],
+      "dtype": "tensor(float)",
+      "semantics": "RGB float32 NCHW in [0,1]; normalization embedded"
+    },
+    "output": {
+      "name": "surface_logits",
+      "shape": [
+        1,
+        2,
+        384,
+        640
+      ],
+      "dtype": "tensor(float)",
+      "semantics": "nontraversable/traversable logits"
+    },
+    "frozen_threshold": 0.65
+  },
+  "source": {
+    "dataset": "MCubeS",
+    "official_repository": "https://github.com/kyotovision-public/multimodal-material-segmentation",
+    "audited_repository_commit": "7790ba065f40f2d94fc4532448e8ddeee2a5c76b",
+    "repository_license": "MIT",
+    "repository_license_sha256": "cbe56ad93cc2f96b50cfa525c6c1bdb0d025737474a01aff1d913f42484af870",
+    "extraction_report": "H:\\00000shijue\\evidence\\mcubes_audit_24_extraction.json",
+    "extraction_report_sha256": "431e48b315b437a9f9e91d9e7b486ce459fa4eff54102280778b66e287402da9",
+    "selected_frames": 24,
+    "official_splits": {
+      "train": 8,
+      "val": 8,
+      "test": 8
+    },
+    "full_archive_downloaded": false
+  },
+  "evaluation_contract": {
+    "gt_format_verified": "single-channel uint8 material IDs 0..19",
+    "official_loader_alignment": "crop first 192 image columns",
+    "positive_material_ids": [
+      0,
+      1,
+      3,
+      12,
+      13
+    ],
+    "positive_material_names": [
+      "asphalt",
+      "concrete",
+      "road_marking",
+      "cobblestone",
+      "brick"
+    ],
+    "excluded_ambiguous_material_ids": {
+      "2": "metal has no spatial-role annotation (e.g. drain/manhole versus obstacle)",
+      "9": "sand is not assumed safely sweepable hardscape",
+      "10": "gravel is not assumed safely sweepable hardscape",
+      "11": "ceramic has no spatial-role annotation"
+    },
+    "threshold_source": "frozen ONNX verification report",
+    "threshold": 0.65,
+    "cleaning_relevance_roi": {
+      "definition": "image rows at or below the configured fraction",
+      "top_fraction": 0.45,
+      "purpose": "reduce obvious sky/facade dominance for a separate diagnostic",
+      "is_geometric_ground_plane_truth": false
+    }
+  },
+  "metrics": {
+    "aggregate_pixel": {
+      "counts": {
+        "tp": 6502625,
+        "fp": 1224161,
+        "fn": 4246606,
+        "tn": 13389040
+      },
+      "precision": 0.8415691854284563,
+      "recall": 0.6049386230512676,
+      "iou": 0.5430896274004894,
+      "f1": 0.703899005938347,
+      "non_hardscape_recall": 0.9162290999761107,
+      "balanced_accuracy": 0.7605838615136891
+    },
+    "by_official_split_pixel": {
+      "train": {
+        "counts": {
+          "tp": 2365796,
+          "fp": 319513,
+          "fn": 987706,
+          "tn": 4781129
+        },
+        "precision": 0.8810144381894225,
+        "recall": 0.7054702815146674,
+        "iou": 0.6441019162731435,
+        "f1": 0.783530400272504,
+        "non_hardscape_recall": 0.9373582776442652,
+        "balanced_accuracy": 0.8214142795794663
+      },
+      "val": {
+        "counts": {
+          "tp": 1954085,
+          "fp": 470988,
+          "fn": 1590800,
+          "tn": 4438271
+        },
+        "precision": 0.8057839908324409,
+        "recall": 0.5512407313636408,
+        "iou": 0.4865903378916614,
+        "f1": 0.6546394463746646,
+        "non_hardscape_recall": 0.9040612850126669,
+        "balanced_accuracy": 0.7276510081881539
+      },
+      "test": {
+        "counts": {
+          "tp": 2182744,
+          "fp": 433660,
+          "fn": 1668100,
+          "tn": 4169640
+        },
+        "precision": 0.834253425694197,
+        "recall": 0.5668222342946118,
+        "iou": 0.5094508022398859,
+        "f1": 0.6750147821762827,
+        "non_hardscape_recall": 0.9057936697586514,
+        "balanced_accuracy": 0.7363079520266316
+      }
+    },
+    "bottom_cleaning_relevance_roi_pixel": {
+      "counts": {
+        "tp": 6491060,
+        "fp": 1220782,
+        "fn": 1580766,
+        "tn": 4651776
+      },
+      "precision": 0.8417003356655907,
+      "recall": 0.804162527784915,
+      "iou": 0.6985186505230825,
+      "f1": 0.8225033623363086,
+      "non_hardscape_recall": 0.792120912215767,
+      "balanced_accuracy": 0.798141720000341
+    },
+    "bottom_cleaning_relevance_roi_by_split_pixel": {
+      "train": {
+        "counts": {
+          "tp": 2365796,
+          "fp": 319513,
+          "fn": 466355,
+          "tn": 1496464
+        },
+        "precision": 0.8810144381894225,
+        "recall": 0.8353354040797966,
+        "iou": 0.750649815462562,
+        "f1": 0.8575670689048946,
+        "non_hardscape_recall": 0.8240544896769068,
+        "balanced_accuracy": 0.8296949468783517
+      },
+      "val": {
+        "counts": {
+          "tp": 1943117,
+          "fp": 467908,
+          "fn": 533822,
+          "tn": 1703281
+        },
+        "precision": 0.8059298431165168,
+        "recall": 0.7844831867074643,
+        "iou": 0.6598363174725207,
+        "f1": 0.7950619112579389,
+        "non_hardscape_recall": 0.7844922758912283,
+        "balanced_accuracy": 0.7844877312993463
+      },
+      "test": {
+        "counts": {
+          "tp": 2182147,
+          "fp": 433361,
+          "fn": 580589,
+          "tn": 1452031
+        },
+        "precision": 0.8343109636827721,
+        "recall": 0.7898499892859832,
+        "iou": 0.6827536836335067,
+        "f1": 0.8114719228060311,
+        "non_hardscape_recall": 0.7701480646995426,
+        "balanced_accuracy": 0.7799990269927628
+      }
+    },
+    "by_material": {
+      "0": {
+        "name": "asphalt",
+        "proxy_hardscape": true,
+        "pixels": 3627649,
+        "predicted_hardscape_pixels": 3534978,
+        "predicted_hardscape_fraction": 0.9744542539810219,
+        "bottom_roi_pixels": 3617551,
+        "bottom_roi_predicted_hardscape_pixels": 3526137,
+        "bottom_roi_predicted_hardscape_fraction": 0.9747304184515989
+      },
+      "1": {
+        "name": "concrete",
+        "proxy_hardscape": true,
+        "pixels": 3980989,
+        "predicted_hardscape_pixels": 1036149,
+        "predicted_hardscape_fraction": 0.26027426852975477,
+        "bottom_roi_pixels": 2056051,
+        "bottom_roi_predicted_hardscape_pixels": 1035119,
+        "bottom_roi_predicted_hardscape_fraction": 0.5034500603341066
+      },
+      "2": {
+        "name": "metal",
+        "proxy_hardscape": false,
+        "pixels": 1558990,
+        "predicted_hardscape_pixels": 244635,
+        "predicted_hardscape_fraction": 0.15691890262285196,
+        "bottom_roi_pixels": 896944,
+        "bottom_roi_predicted_hardscape_pixels": 243585,
+        "bottom_roi_predicted_hardscape_fraction": 0.2715721382828805
+      },
+      "3": {
+        "name": "road_marking",
+        "proxy_hardscape": true,
+        "pixels": 199565,
+        "predicted_hardscape_pixels": 159478,
+        "predicted_hardscape_fraction": 0.7991281036253852,
+        "bottom_roi_pixels": 199565,
+        "bottom_roi_predicted_hardscape_pixels": 159478,
+        "bottom_roi_predicted_hardscape_fraction": 0.7991281036253852
+      },
+      "4": {
+        "name": "fabric_leather",
+        "proxy_hardscape": false,
+        "pixels": 59266,
+        "predicted_hardscape_pixels": 15107,
+        "predicted_hardscape_fraction": 0.25490162993959437,
+        "bottom_roi_pixels": 53976,
+        "bottom_roi_predicted_hardscape_pixels": 15107,
+        "bottom_roi_predicted_hardscape_fraction": 0.2798836519934786
+      },
+      "5": {
+        "name": "glass",
+        "proxy_hardscape": false,
+        "pixels": 269994,
+        "predicted_hardscape_pixels": 5,
+        "predicted_hardscape_fraction": 1.8518930050297415e-05,
+        "bottom_roi_pixels": 70013,
+        "bottom_roi_predicted_hardscape_pixels": 0,
+        "bottom_roi_predicted_hardscape_fraction": 0.0
+      },
+      "6": {
+        "name": "plaster",
+        "proxy_hardscape": false,
+        "pixels": 141387,
+        "predicted_hardscape_pixels": 106,
+        "predicted_hardscape_fraction": 0.0007497153203618437,
+        "bottom_roi_pixels": 24732,
+        "bottom_roi_predicted_hardscape_pixels": 70,
+        "bottom_roi_predicted_hardscape_fraction": 0.0028303412582888566
+      },
+      "7": {
+        "name": "plastic",
+        "proxy_hardscape": false,
+        "pixels": 149503,
+        "predicted_hardscape_pixels": 6346,
+        "predicted_hardscape_fraction": 0.0424473087496572,
+        "bottom_roi_pixels": 70196,
+        "bottom_roi_predicted_hardscape_pixels": 6111,
+        "bottom_roi_predicted_hardscape_fraction": 0.08705624252094137
+      },
+      "8": {
+        "name": "rubber",
+        "proxy_hardscape": false,
+        "pixels": 159712,
+        "predicted_hardscape_pixels": 1802,
+        "predicted_hardscape_fraction": 0.011282809056301342,
+        "bottom_roi_pixels": 43638,
+        "bottom_roi_predicted_hardscape_pixels": 1802,
+        "bottom_roi_predicted_hardscape_fraction": 0.04129428479765342
+      },
+      "9": {
+        "name": "sand",
+        "proxy_hardscape": false,
+        "pixels": 1366794,
+        "predicted_hardscape_pixels": 386169,
+        "predicted_hardscape_fraction": 0.28253635880754524,
+        "bottom_roi_pixels": 1366794,
+        "bottom_roi_predicted_hardscape_pixels": 386169,
+        "bottom_roi_predicted_hardscape_fraction": 0.28253635880754524
+      },
+      "10": {
+        "name": "gravel",
+        "proxy_hardscape": false,
+        "pixels": 590796,
+        "predicted_hardscape_pixels": 345743,
+        "predicted_hardscape_fraction": 0.5852155397125235,
+        "bottom_roi_pixels": 590796,
+        "bottom_roi_predicted_hardscape_pixels": 345743,
+        "bottom_roi_predicted_hardscape_fraction": 0.5852155397125235
+      },
+      "11": {
+        "name": "ceramic",
+        "proxy_hardscape": false,
+        "pixels": 107441,
+        "predicted_hardscape_pixels": 0,
+        "predicted_hardscape_fraction": 0.0,
+        "bottom_roi_pixels": 2843,
+        "bottom_roi_predicted_hardscape_pixels": 0,
+        "bottom_roi_predicted_hardscape_fraction": 0.0
+      },
+      "12": {
+        "name": "cobblestone",
+        "proxy_hardscape": true,
+        "pixels": 1044743,
+        "predicted_hardscape_pixels": 1027564,
+        "predicted_hardscape_fraction": 0.9835567216052178,
+        "bottom_roi_pixels": 1044743,
+        "bottom_roi_predicted_hardscape_pixels": 1027564,
+        "bottom_roi_predicted_hardscape_fraction": 0.9835567216052178
+      },
+      "13": {
+        "name": "brick",
+        "proxy_hardscape": true,
+        "pixels": 1896285,
+        "predicted_hardscape_pixels": 744456,
+        "predicted_hardscape_fraction": 0.3925865574003908,
+        "bottom_roi_pixels": 1153916,
+        "bottom_roi_predicted_hardscape_pixels": 742762,
+        "bottom_roi_predicted_hardscape_fraction": 0.6436881020802208
+      },
+      "14": {
+        "name": "grass",
+        "proxy_hardscape": false,
+        "pixels": 1996104,
+        "predicted_hardscape_pixels": 186486,
+        "predicted_hardscape_fraction": 0.0934249918841904,
+        "bottom_roi_pixels": 1961977,
+        "bottom_roi_predicted_hardscape_pixels": 184450,
+        "bottom_roi_predicted_hardscape_fraction": 0.09401231512907644
+      },
+      "15": {
+        "name": "wood",
+        "proxy_hardscape": false,
+        "pixels": 827890,
+        "predicted_hardscape_pixels": 5579,
+        "predicted_hardscape_fraction": 0.006738817958907585,
+        "bottom_roi_pixels": 132265,
+        "bottom_roi_predicted_hardscape_pixels": 5579,
+        "bottom_roi_predicted_hardscape_fraction": 0.04218047102408044
+      },
+      "16": {
+        "name": "leaf",
+        "proxy_hardscape": false,
+        "pixels": 2698219,
+        "predicted_hardscape_pixels": 11797,
+        "predicted_hardscape_fraction": 0.00437214325449491,
+        "bottom_roi_pixels": 569107,
+        "bottom_roi_predicted_hardscape_pixels": 11786,
+        "bottom_roi_predicted_hardscape_fraction": 0.020709638082118124
+      },
+      "17": {
+        "name": "water",
+        "proxy_hardscape": false,
+        "pixels": 81973,
+        "predicted_hardscape_pixels": 20380,
+        "predicted_hardscape_fraction": 0.24861844753760384,
+        "bottom_roi_pixels": 81973,
+        "bottom_roi_predicted_hardscape_pixels": 20380,
+        "bottom_roi_predicted_hardscape_fraction": 0.24861844753760384
+      },
+      "18": {
+        "name": "human_body",
+        "proxy_hardscape": false,
+        "pixels": 2508,
+        "predicted_hardscape_pixels": 0,
+        "predicted_hardscape_fraction": 0.0,
+        "bottom_roi_pixels": 488,
+        "bottom_roi_predicted_hardscape_pixels": 0,
+        "bottom_roi_predicted_hardscape_fraction": 0.0
+      },
+      "19": {
+        "name": "sky",
+        "proxy_hardscape": false,
+        "pixels": 4602624,
+        "predicted_hardscape_pixels": 6,
+        "predicted_hardscape_fraction": 1.3036042049057233e-06,
+        "bottom_roi_pixels": 6816,
+        "bottom_roi_predicted_hardscape_pixels": 0,
+        "bottom_roi_predicted_hardscape_fraction": 0.0
+      }
+    },
+    "host_onnxruntime_cpu_inference_ms": {
+      "count": 24,
+      "median": 10.682200001610909,
+      "p95": 14.130899999508983,
+      "maximum": 15.067000000271946,
+      "not_s100p_latency": true
+    }
+  },
+  "semantic_limitations": [
+    "MCubeS labels material, not traversability, sweepability, curb topology, or obstacle height.",
+    "Concrete and brick on walls/facades share a material ID with ground hardscape, so this proxy cannot authorize motion.",
+    "The image-bottom ROI reduces but cannot eliminate facades, curbs, objects, and perspective bias; it is not a calibrated ground-plane projection.",
+    "The official MCubeS leaf example is foliage/tree canopy, not verified fallen-leaf litter; ID 16 is therefore only a non-hardscape diagnostic here.",
+    "The 24-frame subset is deterministic and split-stratified but is not the complete 500-frame dataset.",
+    "Host ONNX Runtime CPU latency does not predict S100P HBM latency or concurrency with Qwen and SenseVoice."
+  ],
+  "qualification": {
+    "public_cross_dataset_diagnostic": true,
+    "target_vehicle_accuracy": false,
+    "hbm_compiled": false,
+    "int8_accuracy": false,
+    "s100p_qwen_sensevoice_concurrency": false,
+    "map_cleaning_target_authorized": false,
+    "motion_authorized": false
+  },
+  "per_image": [
+    {
+      "split": "train",
+      "image_id": "outscene1208_10_0000000002",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1208_10_0000000002\\rgb.png",
+      "rgb_sha256": "4957b8a46704b76463628ba66f6d294728cf26fb77bc4f9c43b423b26630f840",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1208_10_0000000002\\gt.png",
+      "gt_sha256": "765836ff9a460b3652e13ffd57a4fcda0f555e3745b345ba18532ebf821abe5f",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1208_10_0000000002.npy",
+      "probability_sha256": "dc8131a228122c775aea1d920cd7c2da0eb6f6d8a10579879d01a3d5ba8877b0",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.23295273891715115,
+      "predicted_hardscape_fraction": 0.04965233617974806,
+      "inference_ms_host_onnxruntime_cpu": 13.492700003553182,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 1911,
+          "fp": 50560,
+          "fn": 56491,
+          "tn": 472054
+        },
+        "precision": 0.03642011777934478,
+        "recall": 0.032721482141022565,
+        "iou": 0.017538224335089298,
+        "f1": 0.034471873224319716,
+        "non_hardscape_recall": 0.9032555576390988,
+        "balanced_accuracy": 0.4679885198900607
+      },
+      "counts": {
+        "tp": 1911,
+        "fp": 50560,
+        "fn": 244266,
+        "tn": 760031
+      },
+      "precision": 0.03642011777934478,
+      "recall": 0.00776270732034268,
+      "iou": 0.006440046236229388,
+      "f1": 0.012797674854678417,
+      "non_hardscape_recall": 0.9376257570093919,
+      "balanced_accuracy": 0.4726942321648673
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1208_7_0000000280",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1208_7_0000000280\\rgb.png",
+      "rgb_sha256": "cd5f4f63d91c5c3d5b31f4876a079b8c676feb2fe4a9ec3d2732fe6888bd12a6",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1208_7_0000000280\\gt.png",
+      "gt_sha256": "3b7897f66f3caf0bf6e553a03b06bc9ef02aabf2201dce451a869b4a10d5d5a9",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1208_7_0000000280.npy",
+      "probability_sha256": "5731bb9cca71d40215984d11cec4affa6d8f6c83430154aed790ffd9596f86f3",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.09248671420784883,
+      "predicted_hardscape_fraction": 0.13785428779069767,
+      "inference_ms_host_onnxruntime_cpu": 12.65620000049239,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 27614,
+          "fp": 118066,
+          "fn": 47173,
+          "tn": 388163
+        },
+        "precision": 0.18955244371224603,
+        "recall": 0.3692352949041946,
+        "iou": 0.1431867795678574,
+        "f1": 0.25050461066735613,
+        "non_hardscape_recall": 0.7667735352972667,
+        "balanced_accuracy": 0.5680044151007306
+      },
+      "counts": {
+        "tp": 27614,
+        "fp": 118066,
+        "fn": 70123,
+        "tn": 840965
+      },
+      "precision": 0.18955244371224603,
+      "recall": 0.28253373850230723,
+      "iou": 0.12795929620996926,
+      "f1": 0.2268863719460843,
+      "non_hardscape_recall": 0.8768903194995782,
+      "balanced_accuracy": 0.5797120290009428
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1209_14_0000000003",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1209_14_0000000003\\rgb.png",
+      "rgb_sha256": "323810944e0c16e92af0f2bf7ef20f2fbea8aefa5e1a3a1f54bafb6bd16a5513",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1209_14_0000000003\\gt.png",
+      "gt_sha256": "a8bbd59c603bc6ac7f6906b039916596b538cfe61ead2c693aa7628cb2526447",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1209_14_0000000003.npy",
+      "probability_sha256": "f36dfc8664d974da5fff3f26a5c2c57968d926039b91eabb988450c0741cb977",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.5282947628997093,
+      "predicted_hardscape_fraction": 0.37538702913032945,
+      "inference_ms_host_onnxruntime_cpu": 9.969200000341516,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 356377,
+          "fp": 40320,
+          "fn": 129311,
+          "tn": 55008
+        },
+        "precision": 0.89836071359249,
+        "recall": 0.7337570621468926,
+        "iou": 0.6775125093154477,
+        "f1": 0.8077585181071755,
+        "non_hardscape_recall": 0.5770392749244713,
+        "balanced_accuracy": 0.655398168535682
+      },
+      "counts": {
+        "tp": 356377,
+        "fp": 40320,
+        "fn": 201908,
+        "tn": 458163
+      },
+      "precision": 0.89836071359249,
+      "recall": 0.638342423672497,
+      "iou": 0.5953458457580542,
+      "f1": 0.7463533344083972,
+      "non_hardscape_recall": 0.9191145936772167,
+      "balanced_accuracy": 0.7787285086748569
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1209_3_0000000153",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1209_3_0000000153\\rgb.png",
+      "rgb_sha256": "9cb59ac7e6b0c01c0c5e5051aa788469b7835c51fb1d82f06f15e8859039ed6f",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1209_3_0000000153\\gt.png",
+      "gt_sha256": "389b7f63aedf9d609c30f00e0e1770c454d4b6d911100ebbbf4855a1a8b60c79",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1209_3_0000000153.npy",
+      "probability_sha256": "d43594b7e00569ed522410f7388359dcd5fd9e64c3a3052dbb485f00e3c113aa",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.3181426765382752,
+      "predicted_hardscape_fraction": 0.3274824748667636,
+      "inference_ms_host_onnxruntime_cpu": 10.032600002887193,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 263291,
+          "fp": 82782,
+          "fn": 68586,
+          "tn": 166357
+        },
+        "precision": 0.7607961326078602,
+        "recall": 0.7933390985214401,
+        "iou": 0.6349578810540709,
+        "f1": 0.7767268972638101,
+        "non_hardscape_recall": 0.6677276540405155,
+        "balanced_accuracy": 0.7305333762809778
+      },
+      "counts": {
+        "tp": 263291,
+        "fp": 82782,
+        "fn": 72912,
+        "tn": 637783
+      },
+      "precision": 0.7607961326078602,
+      "recall": 0.7831310250057257,
+      "iou": 0.6284019714309581,
+      "f1": 0.7718020273320474,
+      "non_hardscape_recall": 0.8851151526926787,
+      "balanced_accuracy": 0.8341230888492022
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1210_10_0000000230",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1210_10_0000000230\\rgb.png",
+      "rgb_sha256": "4de2ea342b446b046899e90713c54dc021fb777a89d103359ac25d6e8298be21",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1210_10_0000000230\\gt.png",
+      "gt_sha256": "2ff1d5a4f453d6c790e1a77495f043bb8338ff990e201d9241f94e6d9332eae2",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1210_10_0000000230.npy",
+      "probability_sha256": "dc7e55a03cfd476c460ee2e64c0260191e7640642307b3211f16dc49505cf24b",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.36254598928052323,
+      "predicted_hardscape_fraction": 0.34654153040213176,
+      "inference_ms_host_onnxruntime_cpu": 10.190300003159791,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 361795,
+          "fp": 4419,
+          "fn": 21332,
+          "tn": 193470
+        },
+        "precision": 0.987933284909916,
+        "recall": 0.9443213347010261,
+        "iou": 0.9335536942711317,
+        "f1": 0.965635138074655,
+        "non_hardscape_recall": 0.9776692994557555,
+        "balanced_accuracy": 0.9609953170783908
+      },
+      "counts": {
+        "tp": 361795,
+        "fp": 4419,
+        "fn": 21332,
+        "tn": 669222
+      },
+      "precision": 0.987933284909916,
+      "recall": 0.9443213347010261,
+      "iou": 0.9335536942711317,
+      "f1": 0.965635138074655,
+      "non_hardscape_recall": 0.9934401261205894,
+      "balanced_accuracy": 0.9688807304108078
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1210_3_0000000003",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1210_3_0000000003\\rgb.png",
+      "rgb_sha256": "f0a5324d56b0d408ab069fc03ddd0ffd73366745258fbdc794d559271fce0674",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1210_3_0000000003\\gt.png",
+      "gt_sha256": "1bd216d6c562df60701ebc9484b753d2f43dbf42f9fa45e4f080c10932cf8f5c",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1210_3_0000000003.npy",
+      "probability_sha256": "bddd4d167ea9b8bc486083deed3cd2a97faab5193a94916388904fc0fb132ecc",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.5383802310440892,
+      "predicted_hardscape_fraction": 0.44454979711724807,
+      "inference_ms_host_onnxruntime_cpu": 11.485199996968731,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 456239,
+          "fp": 13547,
+          "fn": 66590,
+          "tn": 44640
+        },
+        "precision": 0.9711634659185246,
+        "recall": 0.8726352210761071,
+        "iou": 0.8505954777991558,
+        "f1": 0.9192667852087667,
+        "non_hardscape_recall": 0.7671816728822589,
+        "balanced_accuracy": 0.8199084469791831
+      },
+      "counts": {
+        "tp": 456239,
+        "fp": 13547,
+        "fn": 112704,
+        "tn": 474278
+      },
+      "precision": 0.9711634659185246,
+      "recall": 0.8019063421116,
+      "iou": 0.7832563649161359,
+      "f1": 0.8784562672265818,
+      "non_hardscape_recall": 0.9722297955209348,
+      "balanced_accuracy": 0.8870680688162673
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1212_1_0000000003",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1212_1_0000000003\\rgb.png",
+      "rgb_sha256": "89b1ecf853543620415d7ffb916bca0eed5cdb21e1e1c7195ba12a9e50410265",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1212_1_0000000003\\gt.png",
+      "gt_sha256": "a0e3ccacc4cc90e6e5f7b3ada0da1e32db0f2ac66c71a20bc539ba72db4ee8e4",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1212_1_0000000003.npy",
+      "probability_sha256": "b28ef46736193187f83ee381183907bdbeb065840da37608a26667c0f3eb77e8",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.5966257494549418,
+      "predicted_hardscape_fraction": 0.44907018380571706,
+      "inference_ms_host_onnxruntime_cpu": 10.400899998785462,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 470191,
+          "fp": 4372,
+          "fn": 50452,
+          "tn": 56001
+        },
+        "precision": 0.9907873138023824,
+        "recall": 0.9030967476754705,
+        "iou": 0.8955763168671371,
+        "f1": 0.944911907685444,
+        "non_hardscape_recall": 0.9275835224355258,
+        "balanced_accuracy": 0.9153401350554982
+      },
+      "counts": {
+        "tp": 470191,
+        "fp": 4372,
+        "fn": 160304,
+        "tn": 421901
+      },
+      "precision": 0.9907873138023824,
+      "recall": 0.7457489750116971,
+      "iou": 0.740613388315978,
+      "f1": 0.8509797675778104,
+      "non_hardscape_recall": 0.9897436619255735,
+      "balanced_accuracy": 0.8677463184686354
+    },
+    {
+      "split": "train",
+      "image_id": "outscene1212_7_0000000380",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1212_7_0000000380\\rgb.png",
+      "rgb_sha256": "4389b3aa1301d40eca23297fd0fe72957edb1708daa49d34d2f8d3228b6ff575",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\train\\outscene1212_7_0000000380\\gt.png",
+      "gt_sha256": "eeffab59df53c48f55ba8ddf9c9534faed02b38e99e6cc6b82dac81c97d199f9",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\train_outscene1212_7_0000000380.npy",
+      "probability_sha256": "bf66c0d7d9638c995584132f9058dba5de68d1eb4a7b3c9f0b74a305e295ee9c",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.5039280144743217,
+      "predicted_hardscape_fraction": 0.4105205683745155,
+      "inference_ms_host_onnxruntime_cpu": 10.762999998405576,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 428378,
+          "fp": 5447,
+          "fn": 26420,
+          "tn": 120771
+        },
+        "precision": 0.9874442459517087,
+        "recall": 0.9419082757619867,
+        "iou": 0.9307607904485654,
+        "f1": 0.9641388980478786,
+        "non_hardscape_recall": 0.9568445071225974,
+        "balanced_accuracy": 0.949376391442292
+      },
+      "counts": {
+        "tp": 428378,
+        "fp": 5447,
+        "fn": 104157,
+        "tn": 518786
+      },
+      "precision": 0.9874442459517087,
+      "recall": 0.8044128554930662,
+      "iou": 0.7962682766337907,
+      "f1": 0.8865805703878472,
+      "non_hardscape_recall": 0.9896095819988441,
+      "balanced_accuracy": 0.8970112187459551
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1208_11_0000000002",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1208_11_0000000002\\rgb.png",
+      "rgb_sha256": "e194ec1635a13fad8acafc2332e586c770766e22a3d7b6f025e55cccc8685909",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1208_11_0000000002\\gt.png",
+      "gt_sha256": "66715029abe6a8f3723caf18cbbed6f9b7dd53dbd55d2794da09f2459900ca1a",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1208_11_0000000002.npy",
+      "probability_sha256": "42593b157d9870d6fdc020b9f5ae015785f319d4d39cd405ecac9784fca960eb",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.01176322523013566,
+      "predicted_hardscape_fraction": 0.20695554748062014,
+      "inference_ms_host_onnxruntime_cpu": 10.360300002503209,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 0,
+          "fp": 218698,
+          "fn": 11919,
+          "tn": 350399
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "iou": 0.0,
+        "f1": 0.0,
+        "non_hardscape_recall": 0.6157105027789639,
+        "balanced_accuracy": 0.30785525138948194
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 218704,
+        "fn": 12431,
+        "tn": 825633
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0,
+      "non_hardscape_recall": 0.7905810097698348,
+      "balanced_accuracy": 0.3952905048849174
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1209_17_0000000320",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1209_17_0000000320\\rgb.png",
+      "rgb_sha256": "1e137308fe80752f7e7d1a0b03ccd6761a2869b2e3b42700f3f28ddedc71f53f",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1209_17_0000000320\\gt.png",
+      "gt_sha256": "9ba392f1b8cd1834aaf62aa9476c03fdc574f4ae540d8032b7ae5dfddbd44edd",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1209_17_0000000320.npy",
+      "probability_sha256": "6592120c8a4a63bd96fca011c6d0e2453397c08c7d980b6f19571fb76cc68ec1",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.23184275072674418,
+      "predicted_hardscape_fraction": 0.15377925902374032,
+      "inference_ms_host_onnxruntime_cpu": 10.0386999984039,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 43357,
+          "fp": 119152,
+          "fn": 57284,
+          "tn": 361223
+        },
+        "precision": 0.26679753121365585,
+        "recall": 0.43080851740344395,
+        "iou": 0.19726287916357663,
+        "f1": 0.32952308569257077,
+        "non_hardscape_recall": 0.751960447567005,
+        "balanced_accuracy": 0.5913844824852245
+      },
+      "counts": {
+        "tp": 43357,
+        "fp": 119152,
+        "fn": 201647,
+        "tn": 692612
+      },
+      "precision": 0.26679753121365585,
+      "recall": 0.1769644577231392,
+      "iou": 0.1190616109579411,
+      "f1": 0.21278830368601737,
+      "non_hardscape_recall": 0.8532184230884838,
+      "balanced_accuracy": 0.5150914404058116
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1209_8_0000000003",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1209_8_0000000003\\rgb.png",
+      "rgb_sha256": "1e6a59c1218f142698b57691d5ba7103897272e26f663bd8e671e4ee0e57ed91",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1209_8_0000000003\\gt.png",
+      "gt_sha256": "57acde0b972a1be89feffb63f0076eada1b24d1a72ca5aaefe1255d7cc54fe9a",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1209_8_0000000003.npy",
+      "probability_sha256": "be556e175350c4fedfad927898b45d8e5d43a62d6251c552c7488a576bec8179",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.0837894410125969,
+      "predicted_hardscape_fraction": 0.13336512839147288,
+      "inference_ms_host_onnxruntime_cpu": 10.26119999733055,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 55121,
+          "fp": 85815,
+          "fn": 23261,
+          "tn": 416819
+        },
+        "precision": 0.39110660157802124,
+        "recall": 0.7032354367074073,
+        "iou": 0.33570040865545653,
+        "f1": 0.5026582405456916,
+        "non_hardscape_recall": 0.8292694087546804,
+        "balanced_accuracy": 0.7662524227310439
+      },
+      "counts": {
+        "tp": 55121,
+        "fp": 85815,
+        "fn": 33425,
+        "tn": 882407
+      },
+      "precision": 0.39110660157802124,
+      "recall": 0.6225125923248933,
+      "iou": 0.3161314743549303,
+      "f1": 0.48039497651231905,
+      "non_hardscape_recall": 0.9113684671490629,
+      "balanced_accuracy": 0.7669405297369781
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1210_11_0000000143",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1210_11_0000000143\\rgb.png",
+      "rgb_sha256": "f2f0566653a67357773259afcb3c354e14450199b608efa5a0a8378215a6ae7c",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1210_11_0000000143\\gt.png",
+      "gt_sha256": "ea0c02bd9b949141fb31418fbee6a0289d41efd4fa22fa3a2e6e9e1a3fbbaae1",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1210_11_0000000143.npy",
+      "probability_sha256": "c86ef0ca9cded095167b5265132b4ed56d6599d9f794297c1458ad53eb8e80b0",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.8043070948401163,
+      "predicted_hardscape_fraction": 0.2546784156976744,
+      "inference_ms_host_onnxruntime_cpu": 10.601400004816242,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 267415,
+          "fp": 624,
+          "fn": 261607,
+          "tn": 51370
+        },
+        "precision": 0.9976719805699917,
+        "recall": 0.5054893747329978,
+        "iou": 0.5048938347500028,
+        "f1": 0.6710025957862699,
+        "non_hardscape_recall": 0.9879986152248337,
+        "balanced_accuracy": 0.7467439949789157
+      },
+      "counts": {
+        "tp": 268512,
+        "fp": 624,
+        "fn": 581454,
+        "tn": 206178
+      },
+      "precision": 0.997681469591582,
+      "recall": 0.3159091069525134,
+      "iou": 0.3156773533664868,
+      "f1": 0.47987046757132057,
+      "non_hardscape_recall": 0.9969826210578234,
+      "balanced_accuracy": 0.6564458640051685
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1210_4_0000000130",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1210_4_0000000130\\rgb.png",
+      "rgb_sha256": "467f38141bb7ba81000017d826118ddce5f149a42b83ca1abb326f9bf41b5d16",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1210_4_0000000130\\gt.png",
+      "gt_sha256": "5a06cc493fbeeac2b7c2ab325e730c152b2e2ee90cb71ab12071d039e0bbc6fc",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1210_4_0000000130.npy",
+      "probability_sha256": "dad05cd3f46294e2168d6b0b7b68a6737ac12b80b631f5fab091f29ce47ede1f",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.5230618262475775,
+      "predicted_hardscape_fraction": 0.452152222625969,
+      "inference_ms_host_onnxruntime_cpu": 10.111999996297527,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 472509,
+          "fp": 5311,
+          "fn": 43190,
+          "tn": 60006
+        },
+        "precision": 0.9888849357498639,
+        "recall": 0.9162495952096087,
+        "iou": 0.9069096562446018,
+        "f1": 0.9511826145247348,
+        "non_hardscape_recall": 0.9186888558874412,
+        "balanced_accuracy": 0.917469225548525
+      },
+      "counts": {
+        "tp": 472509,
+        "fp": 5311,
+        "fn": 80246,
+        "tn": 498702
+      },
+      "precision": 0.9888849357498639,
+      "recall": 0.8548253747139329,
+      "iou": 0.8466901764307447,
+      "f1": 0.9169812968488465,
+      "non_hardscape_recall": 0.989462573386004,
+      "balanced_accuracy": 0.9221439740499684
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1212_13_0000000300",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1212_13_0000000300\\rgb.png",
+      "rgb_sha256": "6fd65aa0127720d9409e390edd0e9722dcb328f81de885234d7e0cfede71a245",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1212_13_0000000300\\gt.png",
+      "gt_sha256": "863671fc0b385342f53b73138e3b7f01e403fb6d369b3316304c78955dd360f2",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1212_13_0000000300.npy",
+      "probability_sha256": "8f0bec921c1ce9ca92f5ac712223931f858e7bde318324e21deeb5beeb7de746",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.6464238129844961,
+      "predicted_hardscape_fraction": 0.409671753875969,
+      "inference_ms_host_onnxruntime_cpu": 9.87110000278335,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 431221,
+          "fp": 1707,
+          "fn": 78990,
+          "tn": 69098
+        },
+        "precision": 0.9960570810850765,
+        "recall": 0.845181699336157,
+        "iou": 0.842363425392348,
+        "f1": 0.9144378506243512,
+        "non_hardscape_recall": 0.9758915330838218,
+        "balanced_accuracy": 0.9105366162099895
+      },
+      "counts": {
+        "tp": 431221,
+        "fp": 1707,
+        "fn": 251899,
+        "tn": 371941
+      },
+      "precision": 0.9960570810850765,
+      "recall": 0.6312521958074716,
+      "iou": 0.6296787363815971,
+      "f1": 0.7727642538672171,
+      "non_hardscape_recall": 0.9954315291397251,
+      "balanced_accuracy": 0.8133418624735984
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1212_6_0000000003",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1212_6_0000000003\\rgb.png",
+      "rgb_sha256": "f7a7f63f934d63d3a876ada33d64540489f8c4a3356d8025ca0aff677e2c2235",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1212_6_0000000003\\gt.png",
+      "gt_sha256": "fb8bdbc323221b29ca34695db7d1914b60bbea1a27888ef24669382910ece863",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1212_6_0000000003.npy",
+      "probability_sha256": "5aab94a0af47d9d7f4bc9b30c77c941babbda3e979bfeb7d96510d9a2d4078c7",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.6414340706758721,
+      "predicted_hardscape_fraction": 0.4458329548207364,
+      "inference_ms_host_onnxruntime_cpu": 10.289799996826332,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 437519,
+          "fp": 33623,
+          "fn": 46956,
+          "tn": 62918
+        },
+        "precision": 0.9286351036417895,
+        "recall": 0.9030785902265339,
+        "iou": 0.8444715092511456,
+        "f1": 0.9156785615994693,
+        "non_hardscape_recall": 0.6517231021016977,
+        "balanced_accuracy": 0.7774008461641158
+      },
+      "counts": {
+        "tp": 437519,
+        "fp": 33623,
+        "fn": 240328,
+        "tn": 345298
+      },
+      "precision": 0.9286351036417895,
+      "recall": 0.645453915116538,
+      "iou": 0.6149507358005257,
+      "f1": 0.7615721299333588,
+      "non_hardscape_recall": 0.9112664645137113,
+      "balanced_accuracy": 0.7783601898151247
+    },
+    {
+      "split": "val",
+      "image_id": "outscene1212_9_0000000310",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1212_9_0000000310\\rgb.png",
+      "rgb_sha256": "a35648989f3e8d6dd62ff0eef318d2e196fe41db36c189201b1daa9ebcfe3ae1",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\val\\outscene1212_9_0000000310\\gt.png",
+      "gt_sha256": "88ed1e6f7ce2c0c37db82ce9d9c4e99400f5272db171a84f97ab03f06df893b1",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\val_outscene1212_9_0000000310.npy",
+      "probability_sha256": "04568a92deb4d62ab9da507f6d8ea0c079200c7536bd81afa88b4d80862851f6",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.41183684593023256,
+      "predicted_hardscape_fraction": 0.23836641533430233,
+      "inference_ms_host_onnxruntime_cpu": 10.87559999723453,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 235975,
+          "fp": 2978,
+          "fn": 10615,
+          "tn": 331448
+        },
+        "precision": 0.9875372981297578,
+        "recall": 0.9569528366924855,
+        "iou": 0.9455338825490448,
+        "f1": 0.9720045392478112,
+        "non_hardscape_recall": 0.9910951899672872,
+        "balanced_accuracy": 0.9740240133298863
+      },
+      "counts": {
+        "tp": 245846,
+        "fp": 6052,
+        "fn": 189370,
+        "tn": 615500
+      },
+      "precision": 0.975974402337454,
+      "recall": 0.5648827248998198,
+      "iou": 0.5571353463201502,
+      "f1": 0.7155901349703252,
+      "non_hardscape_recall": 0.9902630833783819,
+      "balanced_accuracy": 0.7775729041391009
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1208_2_0000000270",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1208_2_0000000270\\rgb.png",
+      "rgb_sha256": "addf7876576cf57e28459fa54c39d960a04e862e8eeb47d0fc91e315f7404c0a",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1208_2_0000000270\\gt.png",
+      "gt_sha256": "dc8c8efff7bc9a11cec8820537a7b9fe43a865ddbe956ec2105ccfedf48192e3",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1208_2_0000000270.npy",
+      "probability_sha256": "00ebb853ba3f9274cb36cd838993f85174a0dd85ff41e42b319d7978ea63f7f4",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.8720788290334303,
+      "predicted_hardscape_fraction": 0.31675069646317827,
+      "inference_ms_host_onnxruntime_cpu": 10.201000004599337,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 332432,
+          "fp": 2300,
+          "fn": 208691,
+          "tn": 37593
+        },
+        "precision": 0.9931288314233476,
+        "recall": 0.6143372209275895,
+        "iou": 0.6117370814264395,
+        "f1": 0.7591028195306301,
+        "non_hardscape_recall": 0.9423457749479859,
+        "balanced_accuracy": 0.7783414979377876
+      },
+      "counts": {
+        "tp": 332432,
+        "fp": 2300,
+        "fn": 589153,
+        "tn": 132883
+      },
+      "precision": 0.9931288314233476,
+      "recall": 0.36071767661149,
+      "iou": 0.3598196745265915,
+      "f1": 0.5292167502310324,
+      "non_hardscape_recall": 0.982986026349467,
+      "balanced_accuracy": 0.6718518514804785
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1208_7_0000000475",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1208_7_0000000475\\rgb.png",
+      "rgb_sha256": "de54602e66095becd16b07f7d4e7f2d2a56a394ff1b1fdf3f4e71aca5450dc33",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1208_7_0000000475\\gt.png",
+      "gt_sha256": "1c0d04dd3c4fdeb921e94ba1828fc29ff581fbfd33652206a8c386d019ab9eed",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1208_7_0000000475.npy",
+      "probability_sha256": "25b4bf56463587fbfbb176b50d4cc09466cdbb56ade36730187b55540e4f69a2",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.10116506177325581,
+      "predicted_hardscape_fraction": 0.037498296693313955,
+      "inference_ms_host_onnxruntime_cpu": 12.950099997397047,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 1787,
+          "fp": 37541,
+          "fn": 74279,
+          "tn": 467409
+        },
+        "precision": 0.04543836452400325,
+        "recall": 0.02349275629058975,
+        "iou": 0.01572966454531851,
+        "f1": 0.030972147598661976,
+        "non_hardscape_recall": 0.925654025151005,
+        "balanced_accuracy": 0.4745733907207974
+      },
+      "counts": {
+        "tp": 1787,
+        "fp": 37840,
+        "fn": 105121,
+        "tn": 912020
+      },
+      "precision": 0.045095515683750975,
+      "recall": 0.01671530661877502,
+      "iou": 0.012345593721502197,
+      "f1": 0.02439007745589791,
+      "non_hardscape_recall": 0.9601625502705662,
+      "balanced_accuracy": 0.48843892844467063
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1208_9_0000000130",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1208_9_0000000130\\rgb.png",
+      "rgb_sha256": "21fe35d17b9ce5fe3592bd9f078e0dda668fe660e5dd6b2c76dd801f45cbf2da",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1208_9_0000000130\\gt.png",
+      "gt_sha256": "8fec89d266c3cab1c5fe59a4c91253bdb0a710fd840f6f2512c316e84b391e6f",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1208_9_0000000130.npy",
+      "probability_sha256": "c3ce67ed6583ae2fe64f6f23532ce082c21027a31b6a08b1f301efe7e80b503e",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.043299002240794575,
+      "predicted_hardscape_fraction": 0.0,
+      "inference_ms_host_onnxruntime_cpu": 14.133299999230076,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12622,
+          "tn": 568394
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "iou": 0.0,
+        "f1": 0.0,
+        "non_hardscape_recall": 1.0,
+        "balanced_accuracy": 0.5
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 45757,
+        "tn": 1011011
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0,
+      "non_hardscape_recall": 1.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1209_16_0000000200",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1209_16_0000000200\\rgb.png",
+      "rgb_sha256": "6a798db95ff932a555f61841db6d87d8626f56eb5ac1e562f5e59d0c4fc0b93d",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1209_16_0000000200\\gt.png",
+      "gt_sha256": "b18dc29325dd92df336f3cc9e1d1fc6da13a497ce9ac67cdeae752e92fde09c7",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1209_16_0000000200.npy",
+      "probability_sha256": "ce9f4b5827f6a246f7fe8f321777de72865aa729a07565beda03467612ee4903",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.28431595203488375,
+      "predicted_hardscape_fraction": 0.4329928612524225,
+      "inference_ms_host_onnxruntime_cpu": 12.797900002624374,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 187692,
+          "fp": 269881,
+          "fn": 48510,
+          "tn": 74933
+        },
+        "precision": 0.41019028657722373,
+        "recall": 0.7946249396702822,
+        "iou": 0.37087197159359236,
+        "f1": 0.5410745558718605,
+        "non_hardscape_recall": 0.21731426218192998,
+        "balanced_accuracy": 0.5059696009261061
+      },
+      "counts": {
+        "tp": 187692,
+        "fp": 269881,
+        "fn": 112764,
+        "tn": 486431
+      },
+      "precision": 0.41019028657722373,
+      "recall": 0.624690470484863,
+      "iou": 0.3290896434914796,
+      "f1": 0.49521060539900186,
+      "non_hardscape_recall": 0.6431618168163403,
+      "balanced_accuracy": 0.6339261436506016
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1209_17_0000001120",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1209_17_0000001120\\rgb.png",
+      "rgb_sha256": "9638e208d2e7f416fcd8411a19ee56aa24ad946151783d17f7e15776adc221e9",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1209_17_0000001120\\gt.png",
+      "gt_sha256": "4925419d5404ffb8c9e6050567d8cb8029e609bff35314e4bb9b0947c0b1da2a",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1209_17_0000001120.npy",
+      "probability_sha256": "bb2cbb20b9d3a4563c85b674e37cbdbdefa364edd57075ddb55155e5440399a2",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.5948155129602714,
+      "predicted_hardscape_fraction": 0.4278100775193798,
+      "inference_ms_host_onnxruntime_cpu": 15.067000000271946,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 452056,
+          "fp": 40,
+          "fn": 74764,
+          "tn": 54156
+        },
+        "precision": 0.999911523216308,
+        "recall": 0.8580843551877302,
+        "iou": 0.8580192081387845,
+        "f1": 0.9235848632569087,
+        "non_hardscape_recall": 0.999261938150417,
+        "balanced_accuracy": 0.9286731466690736
+      },
+      "counts": {
+        "tp": 452056,
+        "fp": 40,
+        "fn": 176526,
+        "tn": 428146
+      },
+      "precision": 0.999911523216308,
+      "recall": 0.7191679049034175,
+      "iou": 0.71912214335483,
+      "f1": 0.8366155321011439,
+      "non_hardscape_recall": 0.9999065826533329,
+      "balanced_accuracy": 0.8595372437783753
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1210_11_0000001290",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1210_11_0000001290\\rgb.png",
+      "rgb_sha256": "5587a67bcd8ec43774d43aaecbb60c9ffd64d29cfa3e66a1d78a95dbfcaebae9",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1210_11_0000001290\\gt.png",
+      "gt_sha256": "27a3b335fc626c5257cef06041cc4e747883e8e52e8f3a3909b572fe2f202089",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1210_11_0000001290.npy",
+      "probability_sha256": "ef676ee22d4e80e237ca3989e02b131b045433b44c87bbddc37c37fefda2bd51",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.47532381752664726,
+      "predicted_hardscape_fraction": 0.42835986706637597,
+      "inference_ms_host_onnxruntime_cpu": 12.920100001792889,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 427896,
+          "fp": 24781,
+          "fn": 25417,
+          "tn": 102922
+        },
+        "precision": 0.9452567724889932,
+        "recall": 0.9439305733565991,
+        "iou": 0.8950039113647107,
+        "f1": 0.9445932074305456,
+        "non_hardscape_recall": 0.8059481766285835,
+        "balanced_accuracy": 0.8749393749925913
+      },
+      "counts": {
+        "tp": 427896,
+        "fp": 24781,
+        "fn": 74411,
+        "tn": 529680
+      },
+      "precision": 0.9452567724889932,
+      "recall": 0.8518615109883,
+      "iou": 0.8118113104453146,
+      "f1": 0.8961322912216331,
+      "non_hardscape_recall": 0.9553061441652343,
+      "balanced_accuracy": 0.9035838275767671
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1210_13_0000000001",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1210_13_0000000001\\rgb.png",
+      "rgb_sha256": "b0f5cae80eee7646aae8bb3ce892c3d51d102ff6236ade462c583f2b31894ac7",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1210_13_0000000001\\gt.png",
+      "gt_sha256": "18883e7a16a0b45775899cc9350592c043746b4d8579edce0a5a3a9f27585f11",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1210_13_0000000001.npy",
+      "probability_sha256": "2af9fec5d211109dbfa7faf339e2fad8be0d821c1c45a0c41653ccab5247a029",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.6704886976138565,
+      "predicted_hardscape_fraction": 0.4607832561167636,
+      "inference_ms_host_onnxruntime_cpu": 12.981300002138596,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 469776,
+          "fp": 16568,
+          "fn": 41195,
+          "tn": 53477
+        },
+        "precision": 0.9659335778790321,
+        "recall": 0.9193789862829789,
+        "iou": 0.8905047778458085,
+        "f1": 0.942081488797421,
+        "non_hardscape_recall": 0.7634663430651724,
+        "balanced_accuracy": 0.8414226646740757
+      },
+      "counts": {
+        "tp": 470373,
+        "fp": 16568,
+        "fn": 238178,
+        "tn": 331649
+      },
+      "precision": 0.9659753440355197,
+      "recall": 0.6638520021847404,
+      "iou": 0.6486838711990721,
+      "f1": 0.7869111629354274,
+      "non_hardscape_recall": 0.9524204734404121,
+      "balanced_accuracy": 0.8081362378125763
+    },
+    {
+      "split": "test",
+      "image_id": "outscene1212_3_0000000002",
+      "rgb_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1212_3_0000000002\\rgb.png",
+      "rgb_sha256": "35a5b9aed891eebc8edc04fcf7ce52867e399862e918e90a680b5e5c1de90ef5",
+      "gt_path": "H:\\00000shijue\\data\\mcubes_audit_24\\test\\outscene1212_3_0000000002\\gt.png",
+      "gt_sha256": "5f07163f32e919ec1da9958f93ca64225e735c411b0113da6ff7330839e1c9c4",
+      "probability_path": "H:\\00000shijue\\evidence\\mcubes_hardscape_cross_dataset_24_probabilities\\test_outscene1212_3_0000000002.npy",
+      "probability_sha256": "1ac08d325052cf3c0fcbe4ae4820ed090f121319e57f02732d98c111fc0611c8",
+      "threshold": 0.65,
+      "crop_left_pixels": 192,
+      "truth_hardscape_fraction": 0.6024955335513565,
+      "predicted_hardscape_fraction": 0.3716596263323643,
+      "inference_ms_host_onnxruntime_cpu": 14.117300001089461,
+      "cleaning_relevance_roi": {
+        "top_fraction": 0.45,
+        "top_pixel": 461,
+        "counts": {
+          "tp": 310508,
+          "fp": 82250,
+          "fn": 95111,
+          "tn": 93147
+        },
+        "precision": 0.7905835145305761,
+        "recall": 0.7655164082550374,
+        "iou": 0.6364577376303885,
+        "f1": 0.7778480592502038,
+        "non_hardscape_recall": 0.5310638152305912,
+        "balanced_accuracy": 0.6482901117428144
+      },
+      "counts": {
+        "tp": 310508,
+        "fp": 82250,
+        "fn": 326190,
+        "tn": 337820
+      },
+      "precision": 0.7905835145305761,
+      "recall": 0.4876848992772084,
+      "iou": 0.43189215353544347,
+      "f1": 0.6032467633390839,
+      "non_hardscape_recall": 0.8041993001166472,
+      "balanced_accuracy": 0.6459420996969278
+    }
+  ]
+}

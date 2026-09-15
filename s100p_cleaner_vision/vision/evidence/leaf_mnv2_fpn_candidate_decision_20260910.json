@@ -1,0 +1,32 @@
+{
+  "schema": "cleaner.vision-leaf-candidate-decision/1.0",
+  "candidate": "MobileNetV2-FPN 384x640 Nash-M PTQ",
+  "decision": "reject_for_runtime_integration",
+  "reason": "The HBM interface passed, but INT8 public sequence-holdout accuracy retained only 35.71% of float F1 at the frozen threshold and 58.58% after a validation-only threshold diagnostic.",
+  "bindings": {
+    "training_report_sha256": "e46541cd38f260767d30494e16038327f7e68f611759b65a648cdc32084a474b",
+    "checkpoint_sha256": "e81964b064c8e55bb82506fd97a0c85e6f4ba4ebc84132482d2f39d1318f39a4",
+    "onnx_sha256": "6bd887d9afde713f2471c27d7eb3eae31913119689fc5b42a302c5640dd25d43",
+    "hbm_sha256": "3afe4f85bbdf03e396fa1603e50245519493afee19e77e537199e0d1565de039",
+    "board_evaluation_sha256": "7774db339b8d88266359838c5bcc886f47119a77b8d4c356846999d16dd95103"
+  },
+  "float_public_sequence_holdout_f1": 0.24427914762873318,
+  "hbm_fixed_threshold": {
+    "threshold": 0.7,
+    "public_sequence_holdout_f1": 0.08722759831757909,
+    "retention_vs_float": 0.35708163862660786
+  },
+  "hbm_validation_only_threshold_diagnostic": {
+    "threshold": 0.19,
+    "public_validation_f1": 0.283275899092982,
+    "public_sequence_holdout_f1_once": 0.143094072058187,
+    "retention_vs_float": 0.5857809536639944
+  },
+  "target_vehicle_evidence": false,
+  "annotation_enabled": false,
+  "mapping_enabled": false,
+  "planning_enabled": false,
+  "production_activated": false,
+  "motion_authorized": false,
+  "next_valid_action": "Obtain live target-camera frames and supplier-specific camera initialization; then build group-isolated target train/validation/test data. QAT may be evaluated only as a research branch."
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "cleaner.vision-plitterstreet-hbm-candidate/1.0",
+  "status": "rejected_from_runtime_candidate_after_hbm_validation",
+  "role": "research_only_multiclass_litter_refinement",
+  "classes": [
+    "candidate_plastic",
+    "candidate_pile",
+    "candidate_face_mask",
+    "bin"
+  ],
+  "source_model": {
+    "path": "H:\\00000shijue\\output\\training\\plitterstreet_candidate_balanced_yolo11n_50\\weights\\epoch46.onnx",
+    "bytes": 10394794,
+    "sha256": "8e210c7205be1886f30104a8079f56ba566e68dac80bd293e193c28f824cdde1"
+  },
+  "openexplore_compile": {
+    "target": "nash-m",
+    "input": "NV12",
+    "optimization_level": "O2",
+    "hb_compile_version": "3.5.3",
+    "hbdk_version": "4.7.5",
+    "hmct_version": "2.6.5",
+    "input_shape_nchw": [1, 3, 640, 640],
+    "letterbox_pad_value": 127,
+    "calibration_images": 40,
+    "calibration_split": "train_only",
+    "calibration_manifest_sha256": "212eb1b2a75bb7ba7e227c0e3b9d7f30bb32fc7af6bef547b0f33ed2c9e2f8a3",
+    "calibration_report_sha256": "1203b7f44c157691d1da9c5140b0afbe06e67da8a561dd32bfb80d55d1f58b9c",
+    "compiler_estimate_not_board_end_to_end": {
+      "fps": 1568.11,
+      "latency_us": 637.7,
+      "ddr_bytes": 12182528
+    },
+    "quantized_output_cosine": {
+      "output0": 0.996994,
+      "478": 0.888173,
+      "492": 0.99712,
+      "500": 0.899393,
+      "514": 0.99188,
+      "522": 0.859677
+    },
+    "warning": "Several box-regression heads have weak cosine similarity; public validation is authoritative for the runtime decision."
+  },
+  "hbm": {
+    "path": "/opt/cleaner-vision/models/plitterstreet_candidate_yolo11n_640_nv12.hbm",
+    "bytes": 6845696,
+    "sha256": "8d8258753b49ffda97e7975796fa5762b7651be2caef53f1a96947ced13426e5",
+    "runtime_load_verified": true,
+    "runtime_outputs_verified": true
+  },
+  "single_image_smoke_with_active_qwen": {
+    "iterations": 30,
+    "loop_fps": 51.19197965016425,
+    "total_mean_ms": 19.291915,
+    "total_p99_ms": 19.555875,
+    "inference_mean_ms": 2.0074566666666667,
+    "qwen_process_present_before_and_after": true,
+    "cleaner_ai_restarts": 0,
+    "evidence": "evidence/plitterstreet_candidate_nashm_smoke_active_qwen_30.json",
+    "evidence_sha256": "2f87c48ece72daf551a81ddd5106431eb3c2dbc165164bbc453045c0149ffbf0",
+    "claim_limit": "single public image and one model only; not a pipeline or accuracy benchmark"
+  },
+  "hbm_validation": {
+    "split": "val",
+    "images": 46,
+    "ground_truth_instances": 151,
+    "inference_floor": 0.01,
+    "minimum_recall": 0.5,
+    "all_recall_constraints_met": false,
+    "micro_at_diagnostic_class_thresholds": {
+      "tp": 28,
+      "fp": 41,
+      "fn": 123,
+      "precision": 0.4057971014492754,
+      "recall": 0.18543046357615894,
+      "f1": 0.2545454545454545
+    },
+    "diagnostic_classes": {
+      "candidate_plastic": {"threshold": 0.01, "precision": 0.37037037037037035, "recall": 0.16129032258064516, "f1": 0.2247191011235955},
+      "candidate_pile": {"threshold": 0.03, "precision": 1.0, "recall": 0.2857142857142857, "f1": 0.4444444444444445},
+      "candidate_face_mask": {"threshold": 0.01, "precision": 0.4, "recall": 0.2857142857142857, "f1": 0.3333333333333333},
+      "bin": {"threshold": 0.02, "precision": 0.6666666666666666, "recall": 0.3333333333333333, "f1": 0.4444444444444444}
+    },
+    "total_mean_ms": 37.41116304347826,
+    "total_p99_ms": 74.25165,
+    "effective_fps": 25.138198956521556,
+    "validation_evidence": "evidence/plitterstreet_candidate_hbm_validation_thresholds_v1.json",
+    "validation_evidence_sha256": "0e6b21ad35b178cf8a314c76eb1210eb567fa4f11fb28325bb43b9c6476d050e",
+    "predictions_evidence": "evidence/plitterstreet_candidate_hbm_validation_predictions_v1.jsonl",
+    "predictions_evidence_sha256": "663e51db9f6d4eb5d53c0821dc8971a81fe10dfc0ae55d4563e6fd45c01d84f7",
+    "public_test_opened_by_hbm_run": false
+  },
+  "decision": {
+    "reason": "Every class misses the validation recall floor; quantized scores and box regression are not suitable for runtime refinement.",
+    "active_service_registered": false,
+    "scheduled_in_flat_ground_pipeline": false,
+    "test_evaluation_allowed": false,
+    "map_write_allowed": false,
+    "bin_obstacle_write_allowed": false,
+    "cleaning_target_promotion_allowed": false,
+    "target_vehicle_qualified": false,
+    "deployment_eligible": false,
+    "motion_authorized": false
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "cleaner.regression-evidence/1.0",
+  "date": "2026-09-10",
+  "scope": "Fail-closed three-camera HBN target-domain dataset capture and Section 15 regression",
+  "safety": {
+    "live_camera_accessed": false,
+    "i2c_written": false,
+    "camera_stream_started": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "production_activated": false
+  },
+  "implementation": {
+    "entry_point": "cleaner-vision-capture-hbn",
+    "input": "dedicated Unix socket carrying cleaner.hbn-nv12-frame/1.0 records",
+    "default_sampling_hz": 2.0,
+    "maximum_sampling_hz": 24.0,
+    "timestamp_source": "vin_hardware",
+    "triplet_atomic": true,
+    "quality_gates": [
+      "mean_luma",
+      "dark_fraction",
+      "bright_fraction",
+      "laplacian_variance",
+      "near_duplicate_mad"
+    ],
+    "artifacts": [
+      "atomic JPEG files",
+      "bundles.jsonl with frame hashes and VIN timestamps",
+      "capture_report.json with pairing, quality, sampling and reconnect counters"
+    ],
+    "compatible_finalizer": "cleaner-vision-finalize-target-capture",
+    "forbidden_socket": "/run/cleaner-mcu/command.sock",
+    "unvalidated_topology_connects_or_writes_output": false,
+    "cross_reconnect_pairing_allowed": false,
+    "lineage_reset_after_reconnect_allowed": false
+  },
+  "changed_files_sha256": {
+    "cleaner_vision/hbn_dataset_capture.py": "698191943dbb9fe26d479c8845d4df2ab773a13e24e6a82bae6b1762c0d032d1",
+    "cleaner_vision/hbn_frame_pairing.py": "1e595282a69e206a760754dedfb766ef7b2535265582306b9067ae5f9bc81330",
+    "cleaner_vision/target_capture_manifest.py": "bb700ec933d47eca5185f0127631fed4e17e6efd5289477f19baec1f649e1d48",
+    "tests/test_hbn_dataset_capture.py": "5eb544e01d606a74c1be992320f4a4fbb861bbaa6707cabf41b7ddc65e23f360",
+    "tests/test_hbn_frame_pairing.py": "17c9411f99d60845132ca131370f5aebb1cd3bf1750e82918292b4c569a0613d",
+    "pyproject.toml": "32f02e6d59cd496363b4ab3e0c6497a81f0336e5f342ef331a99ed66cf7a97b2",
+    "docs/HBN_CAPTURE_IPC.md": "a37985e4cafd9043a73cd0ea478fa216e4d16fc069e8dedf130258d8033661cf",
+    "docs/IMPLEMENTATION_PLAN.md": "62e7f3cf6d63546583d722f07c772bfdd411e5e83217712f285afaf4718b15f9"
+  },
+  "regression": {
+    "host_focused": {
+      "tests_run": 13,
+      "passed": 12,
+      "skipped": 1,
+      "skip_reason": "the selected host Python has no OpenCV; production codec path was run on the S100P",
+      "status": "passed"
+    },
+    "host_full_environment_note": {
+      "tests_run": 228,
+      "errors": 11,
+      "skipped": 5,
+      "interpretation": "the shell selected Inkscape Python without cv2; every error was an existing OpenCV-dependent test, so this is not the board acceptance environment"
+    },
+    "board_candidate_full": {
+      "release": "/opt/cleaner-vision/releases/20260909_vision_022",
+      "python_arch": "aarch64",
+      "opencv": "4.11.0",
+      "numpy": "1.26.4",
+      "tests_run": 230,
+      "passed": 227,
+      "skipped": 3,
+      "default_nv12_bgr_jpeg_path": "passed",
+      "status": "passed"
+    },
+    "section15": {
+      "15.1_cleaner_ai": {
+        "tests_run": 17,
+        "passed": 17
+      },
+      "15.2_health": {
+        "status": "ok",
+        "asr_ready": true,
+        "semantic_ready": true,
+        "startup_errors": {}
+      },
+      "15.3_semantic": {
+        "scenarios": 8,
+        "all_errors_empty": true,
+        "all_preview_only": true,
+        "model_cancel_total_ms": 3323.216
+      },
+      "15.4_audio": {
+        "text": "取消当前任务。",
+        "asr_inference_ms": 160.0,
+        "opcode": "0x0402",
+        "preview": true,
+        "semantic_total_ms": 3327.418
+      },
+      "15.5_visual_preview_bridge": {
+        "tests_run": 2,
+        "passed": 2,
+        "coverage": [
+          "stable map target to clean_point to 0x0102 preview with null dispatch",
+          "leaf polygon plus static obstacle to energy-aware route to 0x0102 preview"
+        ],
+        "opcode": "0x0102",
+        "preview": true,
+        "dispatch": null
+      }
+    }
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0,
+    "board_free_space": "15G"
+  },
+  "remaining_blocker": "Record which physical part number is currently plugged into J2100_A, then bind all J2100 ports to part numbers and front-left/front/front-right roles before a supplier-profile stream attempt."
+}

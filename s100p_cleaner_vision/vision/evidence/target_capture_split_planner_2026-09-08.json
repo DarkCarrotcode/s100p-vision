@@ -1,0 +1,73 @@
+{
+  "schema": "cleaner.vision-target-capture-split-planner/1.0",
+  "date": "2026-09-08",
+  "scope": "Metadata-only split-planning software evidence using synthetic capture fixtures; not target-vehicle data, a frozen test set, model accuracy, HBM performance, or deployment qualification.",
+  "implementation": {
+    "path": "H:\\00000shijue\\tools\\plan_vehicle_capture_splits.py",
+    "sha256": "7e036cb04b1ff1bbe9ba3e9bad477a1e037f553049f8abf76cebf4e624eef04e",
+    "test_path": "H:\\00000shijue\\tests\\test_plan_vehicle_capture_splits.py",
+    "test_sha256": "b30714b4469ab4a67b6efe4b0d49a1f7ecbdd5fda9a307f0ea10acc780908721",
+    "planner_tests_passed": 8,
+    "planner_and_metadata_audit_tests_passed": 14
+  },
+  "policy": {
+    "assignment_unit": "complete source-video capture_group",
+    "image_pixels_or_annotations_used": false,
+    "canonical_test_gates_enforced": true,
+    "minimum_validation_groups": 3,
+    "minimum_train_groups": 3,
+    "proposal_is_frozen_split": false,
+    "existing_embedded_split_replaced": false
+  },
+  "positive_fixtures": {
+    "sixteen_equal_groups": {
+      "test_groups": 10,
+      "validation_groups": 3,
+      "train_groups": 3,
+      "canonical_test_metadata_audit_passed": true
+    },
+    "twelve_disjoint_required_condition_groups_plus_six_reserved_groups": {
+      "test_groups": 12,
+      "each_required_condition_frames": 300,
+      "each_required_condition_groups": 3,
+      "validation_groups": 3,
+      "train_groups": 3
+    }
+  },
+  "insufficient_capture_fixture": {
+    "capture_manifest": "H:\\00000shijue\\output\\capture_merge_demo_v1\\merged\\dataset_manifest.json",
+    "capture_manifest_sha256": "60b41fcc24ded337d8adda50eaace53c54ac6a19860c295605454741ec069049",
+    "report": "H:\\00000shijue\\output\\capture_merge_demo_v1\\merged\\split_proposal_report_v1.json",
+    "report_sha256": "88b52d6ed468a0e53d47a3286935882cae43437c379d7fcb224e40454cd30659",
+    "command_returned_nonzero": true,
+    "group_splits": null,
+    "group_splits_artifact_created": false,
+    "maximal_all_groups_as_test": {
+      "frames": 2,
+      "capture_groups": 2,
+      "sessions": 2,
+      "routes": 2,
+      "minimum_additional_frames": 998,
+      "minimum_additional_capture_groups": 8,
+      "minimum_additional_sessions": 1,
+      "minimum_additional_routes": 1,
+      "each_required_condition_minimum_additional_frames": 50,
+      "each_required_condition_minimum_additional_groups": 3
+    }
+  },
+  "failure_closed_checks": {
+    "legacy_or_tampered_fingerprint_rejected": true,
+    "duplicate_image_sha256_rejected": true,
+    "source_video_shared_by_multiple_groups_rejected": true,
+    "within_group_provenance_drift_rejected": true,
+    "existing_split_rejected": true,
+    "insufficient_capture_does_not_emit_split_artifact": true,
+    "output_overwrite_allowed": false
+  },
+  "qualification": {
+    "target_vehicle_data_collected": false,
+    "test_split_frozen": false,
+    "target_vehicle_qualified": false,
+    "motion_authorized": false
+  }
+}

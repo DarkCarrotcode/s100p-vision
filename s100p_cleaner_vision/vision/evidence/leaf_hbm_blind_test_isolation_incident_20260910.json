@@ -1,0 +1,16 @@
+{
+  "schema": "cleaner.vision-evidence-invalidation/1.0",
+  "incident": "blind_test_image_was_passed_to_runtime_smoke",
+  "affected_board_evidence": "evidence/invalidated/leaf_hbm_runtime_smoke_INCLUDED_FROZEN_TEST_INVALID.json",
+  "affected_image_sha256": "f2a37d30079cedfae62dd2bcdbd9379da488c48a79e751ab6e1aff6e27d2383a",
+  "training_or_weight_update_performed": false,
+  "threshold_or_configuration_update_based_on_result": false,
+  "remediation": [
+    "The three-image runtime smoke is excluded from all accuracy and qualification claims.",
+    "The affected image is permanently ineligible for future blind-test evidence.",
+    "Runtime smoke is rerun using development train/validation images only.",
+    "A replacement final test partition must be frozen by complete target capture_group after camera capture."
+  ],
+  "production_activated": false,
+  "motion_authorized": false
+}

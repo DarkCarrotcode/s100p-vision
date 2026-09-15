@@ -1,0 +1,90 @@
+{
+  "schema": "road-hazard-research-experiment/1",
+  "name": "lost_and_found_1024x384_rect_nano_small",
+  "scope": "non-commercial research and competition diagnostic only",
+  "source": {
+    "dataset": "LostAndFound",
+    "label_audit": "output/dataset_semantic_audit/lost_and_found_v1/label_report.json",
+    "annotation_archive_sha256": "53b6d3ab000f08b1fb59d70c1398eecc4d82a7baf4e9cf74fbf60d1858abe9ac",
+    "image_archive_expected_bytes": 5802953400,
+    "image_archive_expected_sha256": "307f66002023ab597d309963b94990f5b9a8e5735ee729c3292647a66e9f2b18",
+    "license_constraints": [
+      "attribution required",
+      "source and modified dataset redistribution prohibited",
+      "dataset and derivative commercial use prohibited"
+    ]
+  },
+  "data": {
+    "official_test_policy": "opened once only after all model, epoch and threshold decisions are frozen on the derived validation split",
+    "validation_source": "location-stratified, sequence-atomic 20 percent of official train",
+    "split_seed": 20260907,
+    "source_crop_xyxy": [0, 256, 2048, 1024],
+    "output_size_wh": [1024, 384],
+    "reason": "All audited hazard pixels have y >= 264. The crop retains all hazards, doubles horizontal scale versus 640-long-side input, and uses 96 percent of the pixels in 640x640.",
+    "class_names": ["road_hazard"]
+    ,
+    "cross_task_negative_policy": "Do not mix as exhaustive-background images into a shared litter/leaf head; visible fallen leaves can be labeled free in the road-hazard ontology."
+  },
+  "candidates": [
+    {
+      "model": "yolo11n-seg.pt",
+      "epochs": 50,
+      "image_size": 1024,
+      "rectangular_batches": true,
+      "save_period": 1,
+      "priority": 1
+    },
+    {
+      "model": "yolo11s-seg.pt",
+      "epochs": 50,
+      "image_size": 1024,
+      "rectangular_batches": true,
+      "save_period": 1,
+      "priority": 2,
+      "run_condition": "run only if nano's sequence-independent validation small-component recall is inadequate"
+    }
+  ],
+  "selection": {
+    "data": "derived validation only",
+    "stage_1": "shortlist at most 8 checkpoints by validation mask mAP50, recall and mAP50-95",
+    "stage_2_primary": "maximize one-to-one connected-component F1 at IoU >= 0.25",
+    "stage_2_tiebreakers": [
+      "component recall at IoU >= 0.25",
+      "pixel IoU",
+      "validation mask mAP50"
+    ],
+    "constraints": [
+      "report pixel precision, recall, F1 and IoU",
+      "report connected-component touch, IoU>=0.25 and IoU>=0.50 recall",
+      "report projected size bands below 8 px and below 16 px",
+      "do not select model, epoch, threshold or input shape on official test"
+    ]
+  },
+  "family_selection": {
+    "frozen_before_small_checkpoint_evaluation": true,
+    "default": "yolo11n-seg",
+    "minimum_component_f1_gain_for_small": 0.02,
+    "minimum_component_recall_gain_for_small": 0.03,
+    "maximum_component_f1_loss_for_recall_promotion": 0.005,
+    "promote_to_yolo11s_seg_if": [
+      "component F1 at IoU >= 0.25 improves by at least 0.02",
+      "or component recall at IoU >= 0.25 improves by at least 0.03 while component F1 decreases by no more than 0.005"
+    ],
+    "reason": "The small model costs 33.2 versus 9.8 GFLOPs before BPU compilation. A marginal validation gain does not justify consuming the S100P budget reserved for the Qwen model."
+  },
+  "deployment_budget_reference": {
+    "source": "third_party/rdk_model_zoo_s/samples/Vision/ultralytics_yolo/README_cn.md",
+    "source_commit": "aeed911b157866e0e8a8efa6f134a8c93e731af0",
+    "official_s100p_640_square": {
+      "yolo11n_seg_bpu_task_latency_ms": 1.45,
+      "yolo11s_seg_bpu_task_latency_ms": 2.31,
+      "reported_cpu_postprocess_ms": 5.0
+    },
+    "warning": "These are vendor COCO benchmark figures, not this rectangular custom model, not end-to-end camera latency, and not concurrent Qwen measurements. Only the A-E S100P/Qwen test matrix can qualify deployment."
+  },
+  "eligibility": {
+    "commercial_training_or_deployment": false,
+    "target_vehicle_deployment": false,
+    "motion_authorized": false
+  }
+}

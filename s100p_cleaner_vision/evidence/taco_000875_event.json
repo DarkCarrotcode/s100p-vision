@@ -1,0 +1,95 @@
+{
+  "protocol": "cleaner.vision-detections/1.0",
+  "source": "camera_front",
+  "frame_id": "camera_front_optical_frame",
+  "frame_seq": 0,
+  "capture_monotonic_ns": 11344500000000,
+  "publish_monotonic_ns": 11348109000000,
+  "image": {
+    "width": 480,
+    "height": 640
+  },
+  "model": {
+    "name": "sanitation_litter_yolo11n",
+    "version": "offline-pc",
+    "input_width": 640,
+    "input_height": 640,
+    "runtime": "ultralytics-pytorch",
+    "sha256": "b48f27e8df62a8527509ab92f43319d88bd1e16fd8e25b5847986c3cca600f08"
+  },
+  "detections": [
+    {
+      "track_id": "track-000001",
+      "class_id": 0,
+      "class_name": "litter",
+      "score": 0.8689528107643127,
+      "bbox_xyxy_px": [
+        134.41250610351562,
+        415.8404541015625,
+        228.2003173828125,
+        467.6949462890625
+      ],
+      "bbox_xyxy_norm": [
+        0.2800260543823242,
+        0.6497507095336914,
+        0.4754173278808594,
+        0.7307733535766602
+      ],
+      "position": {
+        "valid": false,
+        "method": "camera_calibration_or_depth_unavailable"
+      }
+    },
+    {
+      "track_id": "track-000002",
+      "class_id": 0,
+      "class_name": "litter",
+      "score": 0.8119627237319946,
+      "bbox_xyxy_px": [
+        193.98974609375,
+        180.51004028320312,
+        210.6962890625,
+        197.19985961914062
+      ],
+      "bbox_xyxy_norm": [
+        0.40414530436197915,
+        0.2820469379425049,
+        0.43895060221354165,
+        0.3081247806549072
+      ],
+      "position": {
+        "valid": false,
+        "method": "camera_calibration_or_depth_unavailable"
+      }
+    },
+    {
+      "track_id": "track-000003",
+      "class_id": 0,
+      "class_name": "litter",
+      "score": 0.32266300916671753,
+      "bbox_xyxy_px": [
+        219.82009887695312,
+        154.18572998046875,
+        224.84097290039062,
+        167.98187255859375
+      ],
+      "bbox_xyxy_norm": [
+        0.45795853932698566,
+        0.24091520309448242,
+        0.46841869354248045,
+        0.26247167587280273
+      ],
+      "position": {
+        "valid": false,
+        "method": "camera_calibration_or_depth_unavailable"
+      }
+    }
+  ],
+  "timing_ms": {
+    "preprocess": 69.18690000020433,
+    "inference": 9.165299999949639,
+    "postprocess": 39.15899999992689,
+    "tracking": 0.0585,
+    "total": 3612.379
+  }
+}

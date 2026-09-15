@@ -1,0 +1,313 @@
+{
+  "schema": "cleaner.vision-leaf-onnx-real-image-replay/1.0",
+  "input": {
+    "path": "H:\\00000shijue\\data\\goose_ex_leaf_external_val_v1\\images\\spot_scenario08\\spot_scenario08_sequence08_0001_1709108804762455000_front.png.png",
+    "sha256": "c9b70672ce478164e96e4d6acd0f0e3e67916e54bb71ca6bca4f393162e968ac",
+    "width": 1920,
+    "height": 1200
+  },
+  "threshold": 0.65,
+  "minimum_component_area_px": 400,
+  "detections": 1,
+  "map_candidate_detections": 0,
+  "event": {
+    "protocol": "cleaner.vision-detections/1.0",
+    "source": "offline_real_image",
+    "frame_id": "camera_front_optical_frame",
+    "frame_seq": 0,
+    "capture_monotonic_ns": 29645328000000,
+    "publish_monotonic_ns": 29645531000000,
+    "image": {
+      "width": 1920,
+      "height": 1200
+    },
+    "model": {
+      "name": "sanitation_leaf_coverage_lraspp_expanded_holdout_384x640-fallen_leaf_patch",
+      "version": "onnx-host-development",
+      "input_width": 640,
+      "input_height": 384,
+      "runtime": "onnxruntime-cpu-binary-semantic",
+      "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b"
+    },
+    "detections": [
+      {
+        "track_id": "track-1000001",
+        "class_id": 1,
+        "class_name": "fallen_leaf_patch",
+        "score": 0.8830088376998901,
+        "bbox_xyxy_px": [
+          0.0,
+          589.0,
+          107.0,
+          791.0
+        ],
+        "bbox_xyxy_norm": [
+          0.0,
+          0.49083333333333334,
+          0.05572916666666667,
+          0.6591666666666667
+        ],
+        "position": {
+          "valid": false,
+          "method": "camera_calibration_or_depth_unavailable"
+        },
+        "polygon_xy_px": [
+          [
+            0.0,
+            598.0
+          ],
+          [
+            0.0,
+            699.0
+          ],
+          [
+            17.0,
+            700.0
+          ],
+          [
+            29.0,
+            704.0
+          ],
+          [
+            40.0,
+            711.0
+          ],
+          [
+            41.0,
+            715.0
+          ],
+          [
+            35.0,
+            738.0
+          ],
+          [
+            42.0,
+            751.0
+          ],
+          [
+            45.0,
+            765.0
+          ],
+          [
+            52.0,
+            775.0
+          ],
+          [
+            82.0,
+            790.0
+          ],
+          [
+            98.0,
+            786.0
+          ],
+          [
+            106.0,
+            764.0
+          ],
+          [
+            97.0,
+            755.0
+          ],
+          [
+            92.0,
+            745.0
+          ],
+          [
+            90.0,
+            735.0
+          ],
+          [
+            91.0,
+            711.0
+          ],
+          [
+            104.0,
+            689.0
+          ],
+          [
+            104.0,
+            684.0
+          ],
+          [
+            97.0,
+            657.0
+          ],
+          [
+            86.0,
+            636.0
+          ],
+          [
+            82.0,
+            621.0
+          ],
+          [
+            61.0,
+            600.0
+          ],
+          [
+            34.0,
+            589.0
+          ],
+          [
+            10.0,
+            598.0
+          ]
+        ],
+        "polygon_xy_norm": [
+          [
+            0.0,
+            0.49833333333333335
+          ],
+          [
+            0.0,
+            0.5825
+          ],
+          [
+            0.008854166666666666,
+            0.5833333333333334
+          ],
+          [
+            0.015104166666666667,
+            0.5866666666666667
+          ],
+          [
+            0.020833333333333332,
+            0.5925
+          ],
+          [
+            0.021354166666666667,
+            0.5958333333333333
+          ],
+          [
+            0.018229166666666668,
+            0.615
+          ],
+          [
+            0.021875,
+            0.6258333333333334
+          ],
+          [
+            0.0234375,
+            0.6375
+          ],
+          [
+            0.027083333333333334,
+            0.6458333333333334
+          ],
+          [
+            0.042708333333333334,
+            0.6583333333333333
+          ],
+          [
+            0.051041666666666666,
+            0.655
+          ],
+          [
+            0.05520833333333333,
+            0.6366666666666667
+          ],
+          [
+            0.050520833333333334,
+            0.6291666666666667
+          ],
+          [
+            0.04791666666666667,
+            0.6208333333333333
+          ],
+          [
+            0.046875,
+            0.6125
+          ],
+          [
+            0.04739583333333333,
+            0.5925
+          ],
+          [
+            0.05416666666666667,
+            0.5741666666666667
+          ],
+          [
+            0.05416666666666667,
+            0.57
+          ],
+          [
+            0.050520833333333334,
+            0.5475
+          ],
+          [
+            0.04479166666666667,
+            0.53
+          ],
+          [
+            0.042708333333333334,
+            0.5175
+          ],
+          [
+            0.03177083333333333,
+            0.5
+          ],
+          [
+            0.017708333333333333,
+            0.49083333333333334
+          ],
+          [
+            0.005208333333333333,
+            0.49833333333333335
+          ]
+        ]
+      }
+    ],
+    "timing_ms": {
+      "preprocess": 51.0028,
+      "inference": 75.3846,
+      "postprocess": 16.6814,
+      "tracking": 0.1131,
+      "total": 191.4346
+    }
+  },
+  "surface_gate": {
+    "schema": "cleaner.vision-leaf-surface-gate/1.0",
+    "evaluated": 1,
+    "accepted": 0,
+    "rejected": 1,
+    "minimum_traversable_probability": 0.65,
+    "minimum_valid_contact_fraction": 0.8,
+    "sampling_method": "outside_polygon_context_ring",
+    "context_ring_fraction": 0.1,
+    "context_ring_min_px": 6,
+    "context_ring_max_px": 48,
+    "surface_model": "sanitation_sweepable_hardscape_context_lraspp_384x640",
+    "surface_model_sha256": "3a6a36965722a65a499e4f7c4db3bc59c37d5c8d46886f994773460425fb045d",
+    "surface_timing_ms": {
+      "preprocess": 89.2845,
+      "inference": 69.7622,
+      "postprocess": 10.5965,
+      "total": 169.6432
+    },
+    "evidence": [
+      {
+        "target_id": "track-1000001",
+        "source": "offline_real_image",
+        "frame_seq": 0,
+        "capture_monotonic_ns": 29645328000000,
+        "model_sha256": "3a6a36965722a65a499e4f7c4db3bc59c37d5c8d46886f994773460425fb045d",
+        "traversable_probability": 0.014650481800160983,
+        "valid_contact_fraction": 1.0
+      }
+    ],
+    "motion_authorized": false
+  },
+  "overlay": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\real_leaf_batch_47_hardscape_ring_v3\\overlays\\043_spot_scenario08_sequence08_0001_1709108804762455000_front.jpg",
+    "sha256": "48676c2aa4cf97d78020a56e4d98c0436a7d2daa93d10e7b767db27ad1181a34"
+  },
+  "claims": {
+    "real_public_image": true,
+    "host_onnx_inference": true,
+    "same_frame_surface_gate": true,
+    "target_vehicle_validation": false,
+    "s100p_hbm_validation": false,
+    "map_localization_validation": false,
+    "motion_authorized": false
+  }
+}

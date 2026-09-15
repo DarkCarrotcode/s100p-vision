@@ -1,0 +1,120 @@
+{
+  "claim_scope": "ARM64 CPU compatibility baseline only; not BPU/HBM evidence",
+  "image": {
+    "bytes": 1377709,
+    "path": "frame.jpg",
+    "sha256": "cfd6416b71b58bf3419f8030114c98cdba0bfb14b218ea5c478d89b5f23e5237",
+    "shape_hwc": [
+      1520,
+      2704,
+      3
+    ]
+  },
+  "input_shape_nchw": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "iterations": 8,
+  "latency_ms": {
+    "maximum": 202.7317749998474,
+    "mean": 202.06899374989007,
+    "median": 202.40095000008296,
+    "minimum": 201.03409999865107,
+    "p95_nearest_rank": 202.7317749998474,
+    "samples": [
+      201.03409999865107,
+      201.62785000138683,
+      201.20184999905177,
+      202.47837499846355,
+      202.67325000168057,
+      202.7317749998474,
+      202.48122499833698,
+      202.32352500170236
+    ]
+  },
+  "model": {
+    "bytes": 10394794,
+    "path": "model.onnx",
+    "sha256": "8e210c7205be1886f30104a8079f56ba566e68dac80bd293e193c28f824cdde1"
+  },
+  "motion_authorized": false,
+  "opencv_threads": 2,
+  "outputs": [
+    {
+      "dtype": "float32",
+      "maximum": 15.64282512664795,
+      "minimum": -14.220436096191406,
+      "name": "478",
+      "shape": [
+        1,
+        80,
+        80,
+        64
+      ]
+    },
+    {
+      "dtype": "float32",
+      "maximum": 1.7534141540527344,
+      "minimum": -17.42361068725586,
+      "name": "492",
+      "shape": [
+        1,
+        40,
+        40,
+        4
+      ]
+    },
+    {
+      "dtype": "float32",
+      "maximum": 12.132150650024414,
+      "minimum": -10.49917221069336,
+      "name": "500",
+      "shape": [
+        1,
+        40,
+        40,
+        64
+      ]
+    },
+    {
+      "dtype": "float32",
+      "maximum": 2.9317731857299805,
+      "minimum": -14.801346778869629,
+      "name": "514",
+      "shape": [
+        1,
+        20,
+        20,
+        4
+      ]
+    },
+    {
+      "dtype": "float32",
+      "maximum": 10.897468566894531,
+      "minimum": -8.92028522491455,
+      "name": "522",
+      "shape": [
+        1,
+        20,
+        20,
+        64
+      ]
+    },
+    {
+      "dtype": "float32",
+      "maximum": -2.1733546257019043,
+      "minimum": -19.34079360961914,
+      "name": "output0",
+      "shape": [
+        1,
+        80,
+        80,
+        4
+      ]
+    }
+  ],
+  "schema": "cleaner.vision-opencv-onnx-cpu-baseline/1.0",
+  "warmup": 2
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "cleaner.vision-board-access-attempt/1.0",
+  "date": "2026-09-08",
+  "target": "192.168.137.10",
+  "checks": {
+    "icmp_ping": {
+      "reachable": true,
+      "sent": 2,
+      "received": 2,
+      "loss_percent": 0,
+      "reported_round_trip_ms": 0,
+      "ttl": 64
+    },
+    "ssh_22": {
+      "authenticated": false,
+      "connect_timeout_s": 5,
+      "result": "Connection timed out during banner exchange"
+    },
+    "cleaner_ai_http_8088": {
+      "healthy": false,
+      "timeout_s": 5,
+      "result": "HTTP client timeout"
+    }
+  },
+  "serial_writes_performed": false,
+  "board_files_transferred": 0,
+  "host_sources_removed": 0,
+  "conclusion": "ICMP is still reachable, but neither SSH nor cleaner-ai HTTP is usable. No board inspection, HBM conversion/deployment, section-15 regression, concurrency benchmark or storage migration was performed."
+}

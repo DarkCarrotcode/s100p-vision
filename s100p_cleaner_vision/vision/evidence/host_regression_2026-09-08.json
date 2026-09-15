@@ -1,0 +1,61 @@
+{
+  "schema": "cleaner.vision-host-regression/1.0",
+  "date": "2026-09-08",
+  "staging_visual": {
+    "root": "H:\\00000shijue\\s100p_cleaner_vision\\vision",
+    "total": 120,
+    "passed": 119,
+    "skipped": 1,
+    "subtests_passed": 26,
+    "reason_for_skip": "preview bridge integration test intentionally runs only from H:\\000s100p\\01"
+  },
+  "formal_visual": {
+    "root": "H:\\000s100p\\01\\vision",
+    "total": 120,
+    "passed": 120,
+    "skipped": 0,
+    "subtests_passed": 26,
+    "pythonpath_includes_formal_workspace_root": true
+  },
+  "formal_existing_cleaner_ai": {
+    "root": "H:\\000s100p\\01\\tests",
+    "total": 17,
+    "passed": 16,
+    "skipped": 1
+  },
+  "development_root_full": {
+    "root": "H:\\00000shijue\\tests",
+    "runner": "pytest",
+    "passed": 809,
+    "subtests_passed": 13
+  },
+  "key_staging_formal_file": {
+    "relative_path": "cleaner_vision/model_set.py",
+    "sha256": "481fdfb14aff728e92270004251e0330056fcdde52d2f0261ae430e41fc67967",
+    "staging_formal_match": true
+  },
+  "staging_formal_tree_check": {
+    "source_files": 419,
+    "definition": "all staging files except __pycache__ and .pyc generated caches",
+    "missing_in_formal": 0,
+    "sha256_mismatches": 0
+  },
+  "formal_candidate_model_set": {
+    "manifest_sha256": "468ae2aed8ecc89c890d9193b38c243448c51fda21aff5878fd54dbac196d9b0",
+    "all_artifacts_verified": true,
+    "optional_manifests_verified_disabled": 3,
+    "deployment_eligible": false,
+    "motion_authorized": false
+  },
+  "camera_preset_and_rectification": {
+    "target_topology": ["front_left", "front", "front_right"],
+    "physically_evidenced_assignment": "702000865AA=front_left",
+    "unresolved_part_to_role_assignments": ["704001945AA", "704001942AA"],
+    "supported_lens_models": ["brown_conrady", "opencv_fisheye"],
+    "opencv_runtime_execution_passed": true,
+    "runtime_ready": false,
+    "reason": "sensor/SerDes/native stream/intrinsics/extrinsics/synchronization are not yet verified on the board"
+  },
+  "board_regression_executed": false,
+  "motion_authorized": false
+}

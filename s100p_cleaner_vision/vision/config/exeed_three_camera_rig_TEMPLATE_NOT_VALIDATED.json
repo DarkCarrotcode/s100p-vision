@@ -1,0 +1,129 @@
+{
+  "protocol": "cleaner.camera-rig-preset/1.0",
+  "rig_id": "exeed_s100p_three_camera_template",
+  "desired_roles": [
+    "front_left",
+    "front",
+    "front_right"
+  ],
+  "cameras": [
+    {
+      "channel_id": "front_left_702000865aa",
+      "part_number": "702000865AA",
+      "marking": "left-front surround camera; physical housing marking reported by operator",
+      "assigned_role": "front_left",
+      "assignment_status": "physically_verified",
+      "assignment_evidence": "operator reports housing laser marking explicitly identifies left-front position",
+      "connector_observation": "automotive coax connector reported; FAKRA/Mini-FAKRA family and key code require inspection",
+      "transport": "unresolved",
+      "serializer": null,
+      "deserializer": null,
+      "sensor": null,
+      "capture_backend": null,
+      "capture_node": null,
+      "native_stream": {
+        "width": null,
+        "height": null,
+        "fps": null,
+        "pixel_format": null
+      },
+      "rectification_calibration": null,
+      "ground_calibration": null,
+      "qualification": {
+        "electrical_link_verified": false,
+        "stream_verified": false,
+        "intrinsics_qualified": false,
+        "extrinsics_qualified": false
+      }
+    },
+    {
+      "channel_id": "unresolved_704001945aa",
+      "part_number": "704001945AA",
+      "marking": "EXEED; J6P; SW 00.02.05; HW 0.1.0 reported by operator",
+      "assigned_role": "unresolved",
+      "assignment_status": "unresolved",
+      "assignment_evidence": "no physical direction marking or authoritative part-to-position record supplied",
+      "connector_observation": "automotive coax connector reported; FAKRA/Mini-FAKRA family and key code require inspection",
+      "transport": "unresolved",
+      "serializer": null,
+      "deserializer": null,
+      "sensor": null,
+      "capture_backend": null,
+      "capture_node": null,
+      "native_stream": {
+        "width": null,
+        "height": null,
+        "fps": null,
+        "pixel_format": null
+      },
+      "rectification_calibration": null,
+      "ground_calibration": null,
+      "qualification": {
+        "electrical_link_verified": false,
+        "stream_verified": false,
+        "intrinsics_qualified": false,
+        "extrinsics_qualified": false
+      }
+    },
+    {
+      "channel_id": "unresolved_704001942aa",
+      "part_number": "704001942AA",
+      "marking": "EXEED surround-camera assembly reported by operator",
+      "assigned_role": "unresolved",
+      "assignment_status": "unresolved",
+      "assignment_evidence": "adjacent part number is not sufficient evidence for front or front-right assignment",
+      "connector_observation": "automotive coax connector reported; FAKRA/Mini-FAKRA family and key code require inspection",
+      "transport": "unresolved",
+      "serializer": null,
+      "deserializer": null,
+      "sensor": null,
+      "capture_backend": null,
+      "capture_node": null,
+      "native_stream": {
+        "width": null,
+        "height": null,
+        "fps": null,
+        "pixel_format": null
+      },
+      "rectification_calibration": null,
+      "ground_calibration": null,
+      "qualification": {
+        "electrical_link_verified": false,
+        "stream_verified": false,
+        "intrinsics_qualified": false,
+        "extrinsics_qualified": false
+      }
+    }
+  ],
+  "inference": {
+    "sizes": [
+      {
+        "name": "balanced_640",
+        "width": 640,
+        "height": 640,
+        "padding_bgr": [127, 127, 127]
+      },
+      {
+        "name": "quality_960",
+        "width": 960,
+        "height": 960,
+        "padding_bgr": [127, 127, 127]
+      }
+    ],
+    "default_size": "balanced_640",
+    "preserve_aspect_ratio": true,
+    "rectify_before_resize": true
+  },
+  "synchronization": {
+    "timestamp_source": "unresolved",
+    "maximum_pairing_skew_ms": null
+  },
+  "notes": [
+    "This is a fail-closed template, not a working camera configuration.",
+    "Only J2100_A has measured GMSL2/MAX96717F evidence; do not extrapolate it to other ports or parts.",
+    "MAX96717F reverse-link rate is 187.5 Mbps, not 187.5 kbps.",
+    "Hardware inventory and candidate profile results are recorded in evidence/exeed_gmsl_camera_bringup_20260910.json without extending this strict schema.",
+    "Rectify each native stream before aspect-preserving detector letterbox.",
+    "Run detection per camera; fuse only localized observations with qualified intrinsics, extrinsics and timestamps."
+  ]
+}

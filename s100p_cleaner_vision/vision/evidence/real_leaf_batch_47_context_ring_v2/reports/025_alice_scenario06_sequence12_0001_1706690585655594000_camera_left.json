@@ -1,0 +1,377 @@
+{
+  "schema": "cleaner.vision-leaf-onnx-real-image-replay/1.0",
+  "input": {
+    "path": "H:\\00000shijue\\data\\goose_ex_leaf_external_val_v1\\images\\alice_scenario06\\alice_scenario06_sequence12_0001_1706690585655594000_camera_left.png.png",
+    "sha256": "9b8d20f3f22a3aaab95f34ab2aff58deb1f30bd577dba7d7c2b6b76c0003517e",
+    "width": 2048,
+    "height": 1536
+  },
+  "threshold": 0.65,
+  "minimum_component_area_px": 400,
+  "detections": 1,
+  "map_candidate_detections": 0,
+  "event": {
+    "protocol": "cleaner.vision-detections/1.0",
+    "source": "offline_real_image",
+    "frame_id": "camera_front_optical_frame",
+    "frame_seq": 0,
+    "capture_monotonic_ns": 28482296000000,
+    "publish_monotonic_ns": 28482468000000,
+    "image": {
+      "width": 2048,
+      "height": 1536
+    },
+    "model": {
+      "name": "sanitation_leaf_coverage_lraspp_expanded_holdout_384x640-fallen_leaf_patch",
+      "version": "onnx-host-development",
+      "input_width": 640,
+      "input_height": 384,
+      "runtime": "onnxruntime-cpu-binary-semantic",
+      "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b"
+    },
+    "detections": [
+      {
+        "track_id": "track-1000001",
+        "class_id": 1,
+        "class_name": "fallen_leaf_patch",
+        "score": 0.8870038986206055,
+        "bbox_xyxy_px": [
+          1446.0,
+          136.0,
+          1673.0,
+          354.0
+        ],
+        "bbox_xyxy_norm": [
+          0.7060546875,
+          0.08854166666666667,
+          0.81689453125,
+          0.23046875
+        ],
+        "position": {
+          "valid": false,
+          "method": "camera_calibration_or_depth_unavailable"
+        },
+        "polygon_xy_px": [
+          [
+            1496.0,
+            137.0
+          ],
+          [
+            1485.0,
+            159.0
+          ],
+          [
+            1477.0,
+            190.0
+          ],
+          [
+            1465.0,
+            221.0
+          ],
+          [
+            1453.0,
+            238.0
+          ],
+          [
+            1453.0,
+            242.0
+          ],
+          [
+            1462.0,
+            257.0
+          ],
+          [
+            1466.0,
+            270.0
+          ],
+          [
+            1446.0,
+            302.0
+          ],
+          [
+            1452.0,
+            307.0
+          ],
+          [
+            1479.0,
+            318.0
+          ],
+          [
+            1518.0,
+            327.0
+          ],
+          [
+            1529.0,
+            337.0
+          ],
+          [
+            1547.0,
+            348.0
+          ],
+          [
+            1588.0,
+            338.0
+          ],
+          [
+            1599.0,
+            333.0
+          ],
+          [
+            1627.0,
+            338.0
+          ],
+          [
+            1643.0,
+            347.0
+          ],
+          [
+            1649.0,
+            353.0
+          ],
+          [
+            1654.0,
+            353.0
+          ],
+          [
+            1672.0,
+            338.0
+          ],
+          [
+            1671.0,
+            335.0
+          ],
+          [
+            1651.0,
+            322.0
+          ],
+          [
+            1642.0,
+            319.0
+          ],
+          [
+            1636.0,
+            313.0
+          ],
+          [
+            1627.0,
+            295.0
+          ],
+          [
+            1588.0,
+            253.0
+          ],
+          [
+            1574.0,
+            224.0
+          ],
+          [
+            1563.0,
+            210.0
+          ],
+          [
+            1548.0,
+            177.0
+          ],
+          [
+            1544.0,
+            163.0
+          ],
+          [
+            1535.0,
+            148.0
+          ],
+          [
+            1521.0,
+            137.0
+          ]
+        ],
+        "polygon_xy_norm": [
+          [
+            0.73046875,
+            0.08919270833333333
+          ],
+          [
+            0.72509765625,
+            0.103515625
+          ],
+          [
+            0.72119140625,
+            0.12369791666666667
+          ],
+          [
+            0.71533203125,
+            0.14388020833333334
+          ],
+          [
+            0.70947265625,
+            0.15494791666666666
+          ],
+          [
+            0.70947265625,
+            0.15755208333333334
+          ],
+          [
+            0.7138671875,
+            0.16731770833333334
+          ],
+          [
+            0.7158203125,
+            0.17578125
+          ],
+          [
+            0.7060546875,
+            0.19661458333333334
+          ],
+          [
+            0.708984375,
+            0.19986979166666666
+          ],
+          [
+            0.72216796875,
+            0.20703125
+          ],
+          [
+            0.7412109375,
+            0.212890625
+          ],
+          [
+            0.74658203125,
+            0.21940104166666666
+          ],
+          [
+            0.75537109375,
+            0.2265625
+          ],
+          [
+            0.775390625,
+            0.22005208333333334
+          ],
+          [
+            0.78076171875,
+            0.216796875
+          ],
+          [
+            0.79443359375,
+            0.22005208333333334
+          ],
+          [
+            0.80224609375,
+            0.22591145833333334
+          ],
+          [
+            0.80517578125,
+            0.22981770833333334
+          ],
+          [
+            0.8076171875,
+            0.22981770833333334
+          ],
+          [
+            0.81640625,
+            0.22005208333333334
+          ],
+          [
+            0.81591796875,
+            0.21809895833333334
+          ],
+          [
+            0.80615234375,
+            0.20963541666666666
+          ],
+          [
+            0.8017578125,
+            0.20768229166666666
+          ],
+          [
+            0.798828125,
+            0.20377604166666666
+          ],
+          [
+            0.79443359375,
+            0.19205729166666666
+          ],
+          [
+            0.775390625,
+            0.16471354166666666
+          ],
+          [
+            0.7685546875,
+            0.14583333333333334
+          ],
+          [
+            0.76318359375,
+            0.13671875
+          ],
+          [
+            0.755859375,
+            0.115234375
+          ],
+          [
+            0.75390625,
+            0.10611979166666667
+          ],
+          [
+            0.74951171875,
+            0.09635416666666667
+          ],
+          [
+            0.74267578125,
+            0.08919270833333333
+          ]
+        ]
+      }
+    ],
+    "timing_ms": {
+      "preprocess": 70.3019,
+      "inference": 43.4496,
+      "postprocess": 11.0149,
+      "tracking": 0.1496,
+      "total": 167.7987
+    }
+  },
+  "surface_gate": {
+    "schema": "cleaner.vision-leaf-surface-gate/1.0",
+    "evaluated": 1,
+    "accepted": 0,
+    "rejected": 1,
+    "minimum_traversable_probability": 0.8,
+    "minimum_valid_contact_fraction": 0.8,
+    "sampling_method": "outside_polygon_context_ring",
+    "context_ring_fraction": 0.1,
+    "context_ring_min_px": 6,
+    "context_ring_max_px": 48,
+    "surface_model": "sanitation_traversable_surface_lraspp_384x640",
+    "surface_model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+    "surface_timing_ms": {
+      "preprocess": 100.5641,
+      "inference": 39.963,
+      "postprocess": 8.08,
+      "total": 148.6071
+    },
+    "evidence": [
+      {
+        "target_id": "track-1000001",
+        "source": "offline_real_image",
+        "frame_seq": 0,
+        "capture_monotonic_ns": 28482296000000,
+        "model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+        "traversable_probability": 0.4468397904125836,
+        "valid_contact_fraction": 1.0
+      }
+    ],
+    "motion_authorized": false
+  },
+  "overlay": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\real_leaf_batch_47_context_ring_v2\\overlays\\025_alice_scenario06_sequence12_0001_1706690585655594000_camera_left.jpg",
+    "sha256": "01e5c35a53f67a192334bf7edb3b8b633eae44484f2cd90f25ffb4ff6c975f4b"
+  },
+  "claims": {
+    "real_public_image": true,
+    "host_onnx_inference": true,
+    "same_frame_surface_gate": true,
+    "target_vehicle_validation": false,
+    "s100p_hbm_validation": false,
+    "map_localization_validation": false,
+    "motion_authorized": false
+  }
+}

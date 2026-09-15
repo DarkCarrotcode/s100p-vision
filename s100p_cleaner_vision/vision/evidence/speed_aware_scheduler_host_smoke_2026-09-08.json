@@ -1,0 +1,411 @@
+{
+  "schema": "cleaner.vision-speed-aware-scheduler-smoke/1.0",
+  "scope": "Deterministic host scheduler smoke with synthetic clocks and speeds; not S100P latency, vehicle speed qualification, energy measurement, obstacle accuracy, or motion authorization.",
+  "policy_interpretation": {
+    "safety_role_never_reduced": "obstacle",
+    "continuous_candidate_role": "search",
+    "speed_suppressed_roles": [
+      "refine",
+      "leaf",
+      "surface"
+    ],
+    "maximum_auxiliary_speed_mps": 0.6,
+    "maximum_obstacle_travel_per_sample_m": 0.1,
+    "limits_are_target_vehicle_qualified": false
+  },
+  "scenarios": {
+    "low_speed_candidate_refinement": {
+      "speed_mps": 0.2,
+      "frame_interval_ms": 67.0,
+      "decisions": [
+        {
+          "frame": {
+            "frame_seq": 1,
+            "capture_monotonic_ns": 1000000000,
+            "payload": null,
+            "vehicle_speed_mps": 0.2,
+            "speed_sample_monotonic_ns": 1000000000
+          },
+          "roles": [
+            "obstacle",
+            "search",
+            "refine"
+          ],
+          "mode": "nominal",
+          "frame_age_ms": 1.0,
+          "stale_frame_dropped": false,
+          "candidate_triggered": true,
+          "motion_authorized": false,
+          "vehicle_speed_mps": 0.2,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": false,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": null,
+          "obstacle_spatial_sampling_met": null
+        },
+        {
+          "frame": {
+            "frame_seq": 2,
+            "capture_monotonic_ns": 1067000000,
+            "payload": null,
+            "vehicle_speed_mps": 0.2,
+            "speed_sample_monotonic_ns": 1067000000
+          },
+          "roles": [
+            "obstacle",
+            "search",
+            "surface"
+          ],
+          "mode": "nominal",
+          "frame_age_ms": 1.0,
+          "stale_frame_dropped": false,
+          "candidate_triggered": true,
+          "motion_authorized": false,
+          "vehicle_speed_mps": 0.2,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": false,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": 0.013400000000000002,
+          "obstacle_spatial_sampling_met": true
+        }
+      ],
+      "final_scheduler": {
+        "schema": "cleaner.vision-compute-scheduler/1.1",
+        "mode": "nominal",
+        "queue_depth": 0,
+        "active_rates_fps": {
+          "obstacle": 15.0,
+          "search": 10.0,
+          "refine": 5.0,
+          "leaf": 0.0,
+          "surface": 2.5
+        },
+        "maximum_jobs_per_frame": 3,
+        "auxiliary_requires_same_frame_search": true,
+        "speed_policy": {
+          "maximum_auxiliary_speed_mps": 0.6,
+          "maximum_speed_sample_age_ms": 150.0,
+          "maximum_obstacle_travel_per_sample_m": 0.1,
+          "maximum_supported_speed_mps": 5.0,
+          "vehicle_speed_mps": 0.2,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": false,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": 0.013400000000000002,
+          "obstacle_spatial_sampling_met": true
+        },
+        "motion_authorized": false,
+        "statistics": {
+          "captured": 2,
+          "replaced_pending": 0,
+          "stale_dropped": 0,
+          "cycles": 0,
+          "deadline_misses": 0,
+          "mode_transitions": 0,
+          "speed_suppressed_cycles": 0,
+          "obstacle_spatial_sampling_violations": 0,
+          "dispatches": {
+            "obstacle": 2,
+            "search": 2,
+            "refine": 1,
+            "leaf": 0,
+            "surface": 1
+          }
+        }
+      }
+    },
+    "cruise_safety_first": {
+      "speed_mps": 1.2,
+      "frame_interval_ms": 67.0,
+      "decisions": [
+        {
+          "frame": {
+            "frame_seq": 1,
+            "capture_monotonic_ns": 1000000000,
+            "payload": null,
+            "vehicle_speed_mps": 1.2,
+            "speed_sample_monotonic_ns": 1000000000
+          },
+          "roles": [
+            "obstacle",
+            "search"
+          ],
+          "mode": "nominal",
+          "frame_age_ms": 1.0,
+          "stale_frame_dropped": false,
+          "candidate_triggered": true,
+          "motion_authorized": false,
+          "vehicle_speed_mps": 1.2,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": null,
+          "obstacle_spatial_sampling_met": null
+        },
+        {
+          "frame": {
+            "frame_seq": 2,
+            "capture_monotonic_ns": 1067000000,
+            "payload": null,
+            "vehicle_speed_mps": 1.2,
+            "speed_sample_monotonic_ns": 1067000000
+          },
+          "roles": [
+            "obstacle"
+          ],
+          "mode": "nominal",
+          "frame_age_ms": 1.0,
+          "stale_frame_dropped": false,
+          "candidate_triggered": true,
+          "motion_authorized": false,
+          "vehicle_speed_mps": 1.2,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": 0.0804,
+          "obstacle_spatial_sampling_met": true
+        }
+      ],
+      "final_scheduler": {
+        "schema": "cleaner.vision-compute-scheduler/1.1",
+        "mode": "nominal",
+        "queue_depth": 0,
+        "active_rates_fps": {
+          "obstacle": 15.0,
+          "search": 10.0,
+          "refine": 5.0,
+          "leaf": 0.0,
+          "surface": 2.5
+        },
+        "maximum_jobs_per_frame": 3,
+        "auxiliary_requires_same_frame_search": true,
+        "speed_policy": {
+          "maximum_auxiliary_speed_mps": 0.6,
+          "maximum_speed_sample_age_ms": 150.0,
+          "maximum_obstacle_travel_per_sample_m": 0.1,
+          "maximum_supported_speed_mps": 5.0,
+          "vehicle_speed_mps": 1.2,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": 0.0804,
+          "obstacle_spatial_sampling_met": true
+        },
+        "motion_authorized": false,
+        "statistics": {
+          "captured": 2,
+          "replaced_pending": 0,
+          "stale_dropped": 0,
+          "cycles": 0,
+          "deadline_misses": 0,
+          "mode_transitions": 0,
+          "speed_suppressed_cycles": 2,
+          "obstacle_spatial_sampling_violations": 0,
+          "dispatches": {
+            "obstacle": 2,
+            "search": 1,
+            "refine": 0,
+            "leaf": 0,
+            "surface": 0
+          }
+        }
+      }
+    },
+    "camera_cadence_too_low_for_speed": {
+      "speed_mps": 2.0,
+      "frame_interval_ms": 60.0,
+      "decisions": [
+        {
+          "frame": {
+            "frame_seq": 1,
+            "capture_monotonic_ns": 1000000000,
+            "payload": null,
+            "vehicle_speed_mps": 2.0,
+            "speed_sample_monotonic_ns": 1000000000
+          },
+          "roles": [
+            "obstacle",
+            "search"
+          ],
+          "mode": "nominal",
+          "frame_age_ms": 1.0,
+          "stale_frame_dropped": false,
+          "candidate_triggered": true,
+          "motion_authorized": false,
+          "vehicle_speed_mps": 2.0,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 20.0,
+          "obstacle_distance_since_last_sample_m": null,
+          "obstacle_spatial_sampling_met": null
+        },
+        {
+          "frame": {
+            "frame_seq": 2,
+            "capture_monotonic_ns": 1060000000,
+            "payload": null,
+            "vehicle_speed_mps": 2.0,
+            "speed_sample_monotonic_ns": 1060000000
+          },
+          "roles": [
+            "obstacle"
+          ],
+          "mode": "nominal",
+          "frame_age_ms": 1.0,
+          "stale_frame_dropped": false,
+          "candidate_triggered": true,
+          "motion_authorized": false,
+          "vehicle_speed_mps": 2.0,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 20.0,
+          "obstacle_distance_since_last_sample_m": 0.12,
+          "obstacle_spatial_sampling_met": false
+        }
+      ],
+      "final_scheduler": {
+        "schema": "cleaner.vision-compute-scheduler/1.1",
+        "mode": "nominal",
+        "queue_depth": 0,
+        "active_rates_fps": {
+          "obstacle": 20.0,
+          "search": 10.0,
+          "refine": 5.0,
+          "leaf": 0.0,
+          "surface": 2.5
+        },
+        "maximum_jobs_per_frame": 3,
+        "auxiliary_requires_same_frame_search": true,
+        "speed_policy": {
+          "maximum_auxiliary_speed_mps": 0.6,
+          "maximum_speed_sample_age_ms": 150.0,
+          "maximum_obstacle_travel_per_sample_m": 0.1,
+          "maximum_supported_speed_mps": 5.0,
+          "vehicle_speed_mps": 2.0,
+          "speed_sample_age_ms": 1.0,
+          "speed_sample_stale": false,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 20.0,
+          "obstacle_distance_since_last_sample_m": 0.12,
+          "obstacle_spatial_sampling_met": false
+        },
+        "motion_authorized": false,
+        "statistics": {
+          "captured": 2,
+          "replaced_pending": 0,
+          "stale_dropped": 0,
+          "cycles": 0,
+          "deadline_misses": 0,
+          "mode_transitions": 0,
+          "speed_suppressed_cycles": 2,
+          "obstacle_spatial_sampling_violations": 1,
+          "dispatches": {
+            "obstacle": 2,
+            "search": 1,
+            "refine": 0,
+            "leaf": 0,
+            "surface": 0
+          }
+        }
+      }
+    },
+    "stale_speed_sample": {
+      "decision": {
+        "frame": {
+          "frame_seq": 1,
+          "capture_monotonic_ns": 1000000000,
+          "payload": null,
+          "vehicle_speed_mps": 0.1,
+          "speed_sample_monotonic_ns": 800000000
+        },
+        "roles": [
+          "obstacle",
+          "search"
+        ],
+        "mode": "nominal",
+        "frame_age_ms": 1.0,
+        "stale_frame_dropped": false,
+        "candidate_triggered": true,
+        "motion_authorized": false,
+        "vehicle_speed_mps": 0.1,
+        "speed_sample_age_ms": 201.0,
+        "speed_sample_stale": true,
+        "optional_models_suppressed_for_speed": true,
+        "required_obstacle_fps": 15.0,
+        "obstacle_distance_since_last_sample_m": null,
+        "obstacle_spatial_sampling_met": null
+      },
+      "final_scheduler": {
+        "schema": "cleaner.vision-compute-scheduler/1.1",
+        "mode": "nominal",
+        "queue_depth": 0,
+        "active_rates_fps": {
+          "obstacle": 15.0,
+          "search": 10.0,
+          "refine": 5.0,
+          "leaf": 0.0,
+          "surface": 2.5
+        },
+        "maximum_jobs_per_frame": 3,
+        "auxiliary_requires_same_frame_search": true,
+        "speed_policy": {
+          "maximum_auxiliary_speed_mps": 0.6,
+          "maximum_speed_sample_age_ms": 150.0,
+          "maximum_obstacle_travel_per_sample_m": 0.1,
+          "maximum_supported_speed_mps": 5.0,
+          "vehicle_speed_mps": 0.1,
+          "speed_sample_age_ms": 201.0,
+          "speed_sample_stale": true,
+          "optional_models_suppressed_for_speed": true,
+          "required_obstacle_fps": 15.0,
+          "obstacle_distance_since_last_sample_m": null,
+          "obstacle_spatial_sampling_met": null
+        },
+        "motion_authorized": false,
+        "statistics": {
+          "captured": 1,
+          "replaced_pending": 0,
+          "stale_dropped": 0,
+          "cycles": 0,
+          "deadline_misses": 0,
+          "mode_transitions": 0,
+          "speed_suppressed_cycles": 1,
+          "obstacle_spatial_sampling_violations": 0,
+          "dispatches": {
+            "obstacle": 1,
+            "search": 1,
+            "refine": 0,
+            "leaf": 0,
+            "surface": 0
+          }
+        }
+      }
+    }
+  },
+  "expected_invariants": {
+    "low_speed_first_roles": [
+      "obstacle",
+      "search",
+      "refine"
+    ],
+    "cruise_first_roles": [
+      "obstacle",
+      "search"
+    ],
+    "cruise_optional_models_suppressed": true,
+    "cruise_second_obstacle_spatial_sampling_met": true,
+    "two_mps_required_obstacle_fps": 20.0,
+    "two_mps_second_obstacle_spatial_sampling_met": false,
+    "stale_speed_optional_models_suppressed": true
+  },
+  "target_vehicle_qualified": false,
+  "motion_authorized": false
+}

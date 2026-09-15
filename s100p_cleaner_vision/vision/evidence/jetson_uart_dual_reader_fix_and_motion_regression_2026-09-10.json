@@ -1,0 +1,100 @@
+{
+  "date": "2026-09-10",
+  "jetson": {
+    "host": "wheeltec@10.59.204.151",
+    "os": "Ubuntu 20.04.5",
+    "arch": "aarch64",
+    "ros": "ROS 1 Noetic",
+    "serial_device_actual": "/dev/ttyTHS0",
+    "serial_settings": "115200 8N1 no-flow-control",
+    "text_receiver": "/home/wheeltec/s100p_bridge/uart_vps_receiver.py",
+    "text_receiver_pid_after_deploy": 12978,
+    "ros_node": "/cleaner_s100p_uart_bridge",
+    "ros_topic": "/cmd_vel",
+    "cmd_vel_subscriber_verified": "/wheeltec_robot"
+  },
+  "root_cause": {
+    "type": "two processes concurrently reading one UART",
+    "text_protocol_process": {
+      "pid": 6957,
+      "command": "python3 /home/wheeltec/s100p_bridge/uart_vps_receiver.py _port:=/dev/ttyTHS0"
+    },
+    "competing_process": {
+      "pid": 6088,
+      "command": "python3 /home/wheeltec/s100p_bridge/receive_s100p.py",
+      "purpose": "temporary CLNR FrameDecoder/raw listener",
+      "action": "stopped; source file retained"
+    },
+    "proof": [
+      "/tmp/s100p_rx.log recorded PING,trial-2 as hex 50494e472c747269616c2d320a at 20:49:39",
+      "/tmp/s100p_rx.log recorded V,0.05,0.0 as hex 562c302e30352c302e300a at 20:58:11",
+      "the V/P/S receiver logged serial readiness-with-no-data errors at the corresponding times",
+      "both PIDs 6088 and 6957 appeared in fuser/lsof for /dev/ttyTHS0"
+    ]
+  },
+  "fix": {
+    "local_review_copy": "vision/integrations/jetson_ros1/uart_vps_receiver.py",
+    "jetson_backup": "/home/wheeltec/s100p_bridge/uart_vps_receiver.py.pre-dual-owner-fix-20260910-2112",
+    "original_sha256": "3288e6a6260b4a00f3f6b0d0947787a4bf774df07b7cd797917053781f6b5947",
+    "deployed_sha256": "6684f869c07875e1416843ab841118f9792f14643082446ee3e8b8ae8685a903",
+    "changes": [
+      "open pyserial with exclusive=True and a finite write_timeout",
+      "serialize HELLO/HEARTBEAT/PONG/ACK/NACK writes with one lock and flush",
+      "log every complete UART RX text line",
+      "validate PING has exactly one non-empty nonce",
+      "contain per-message handler exceptions and return NACK,internal_error",
+      "stop timers and join the reader during shutdown"
+    ],
+    "post_deploy_checks": {
+      "python_compile": "pass",
+      "only_uart_owner": "PID 12978",
+      "ros_node_online": true,
+      "cmd_vel_connection_to_wheeltec_robot": true
+    }
+  },
+  "motion_regression": {
+    "s100p_port": "/dev/ttyS2",
+    "sequence": [
+      {
+        "sent": "S\\n",
+        "received": "ACK,S",
+        "pass": true
+      },
+      {
+        "sent": "V,0.05,0.0\\n",
+        "received": "ACK,V,0.050000,0.000000",
+        "pass": true
+      },
+      {
+        "source": "Jetson deadman",
+        "received": "EVENT,STOP,deadman_timeout",
+        "pass": true
+      },
+      {
+        "sent": "S\\n",
+        "received": "ACK,S",
+        "pass": true
+      }
+    ],
+    "uart_counters": {
+      "before": {
+        "tx": 128,
+        "rx": 2373
+      },
+      "after": {
+        "tx": 143,
+        "rx": 2652
+      },
+      "tx_delta": 15,
+      "rx_delta": 279
+    },
+    "logical_result": "PASS",
+    "physical_wheel_observation": "PENDING_USER_CONFIRMATION"
+  },
+  "notes": [
+    "uart_vps_receiver.py is the active initial V/P/S text protocol.",
+    "uart_bridge_node.py plus interboard.py remain retained for the later CLNR binary protocol stage and must not run concurrently on the same UART.",
+    "Jetson SSH began resetting during key exchange after deployment; ICMP and TCP port 22 remained reachable. This occurred after the fixed process and UART ownership were verified and did not affect the UART motion regression.",
+    "S100P has no route to the Jetson 10.59.204.0 network; Jetson management remains through the Windows host network."
+  ]
+}

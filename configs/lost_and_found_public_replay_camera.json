@@ -1,0 +1,19 @@
+{
+  "_note": "Development-only monocular projection for the LostAndFound public replay. The public semantic package used here does not bind this frame to target-vehicle calibration or pose. Intrinsics/extrinsics are illustrative assumptions and must never authorize vehicle motion.",
+  "_evidence_scope": "development_public_replay",
+  "_qualified_for_target_vehicle": false,
+  "_assumptions": {
+    "intrinsics": "Illustrative pinhole values at the native 2048x1024 resolution; not measured from the LostAndFound rig or the target sweeper.",
+    "extrinsics": "Flat-road camera height 1.20 m and 5 degree downward pitch; not measured.",
+    "required_replacement": "Target-camera intrinsics, distortion/rectification, camera-to-body transform, ground-plane estimate and uncertainty bounds."
+  },
+  "width": 2048,
+  "height": 1024,
+  "fx": 2200.0,
+  "fy": 2200.0,
+  "cx": 1024.0,
+  "cy": 512.0,
+  "camera_height_m": 1.20,
+  "pitch_down_deg": 5.0,
+  "max_ground_range_m": 25.0
+}

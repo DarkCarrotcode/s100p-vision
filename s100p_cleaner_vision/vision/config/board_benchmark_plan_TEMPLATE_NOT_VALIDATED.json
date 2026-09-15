@@ -1,0 +1,47 @@
+{
+  "schema": "cleaner.vision-board-benchmark-plan/1.0",
+  "status": "template_not_validated",
+  "models": [
+    {
+      "role": "obstacle",
+      "task": "yolo_segmentation",
+      "model_path": "/opt/cleaner-vision/models/obstacle.hbm",
+      "sha256": "REPLACE_WITH_64_HEX_AFTER_BOARD_COPY",
+      "class_names": ["static_obstacle", "dynamic_obstacle"],
+      "confidence": 0.25,
+      "nms_iou": 0.55
+    },
+    {
+      "role": "search",
+      "task": "yolo_detection",
+      "model_path": "/opt/cleaner-vision/models/search.hbm",
+      "sha256": "REPLACE_WITH_64_HEX_AFTER_BOARD_COPY",
+      "class_names": ["litter"],
+      "confidence": 0.11,
+      "nms_iou": 0.55
+    },
+    {
+      "role": "refine",
+      "task": "yolo_detection",
+      "model_path": "/opt/cleaner-vision/models/refine.hbm",
+      "sha256": "REPLACE_WITH_64_HEX_AFTER_BOARD_COPY",
+      "class_names": ["candidate_plastic", "candidate_pile", "candidate_face_mask", "bin"],
+      "confidence": 0.25,
+      "nms_iou": 0.55
+    },
+    {
+      "role": "surface",
+      "task": "semantic_binary",
+      "model_path": "/opt/cleaner-vision/models/surface.hbm",
+      "sha256": "REPLACE_WITH_64_HEX_AFTER_BOARD_COPY",
+      "class_names": ["nontraversable", "traversable"],
+      "confidence": 0.5
+    }
+  ],
+  "claims": {
+    "converted": false,
+    "board_verified": false,
+    "qwen_sensevoice_concurrency": false,
+    "motion_authorized": false
+  }
+}

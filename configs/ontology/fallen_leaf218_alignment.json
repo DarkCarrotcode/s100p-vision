@@ -1,0 +1,52 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "Qunmasj-Vision-Studio/Fallen_leaf218",
+    "homepage": "https://github.com/Qunmasj-Vision-Studio/Fallen_leaf218",
+    "license": "not stated; permission required before dataset use",
+    "license_url": "https://github.com/Qunmasj-Vision-Studio/Fallen_leaf218"
+  },
+  "source_class": {
+    "name": "leaf",
+    "definition": "The README describes a single-class road fallen-leaf segmentation dataset in parks, paths and campuses, but the repository contains only result screenshots and no auditable annotations.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://github.com/Qunmasj-Vision-Studio/Fallen_leaf218",
+      "https://kdocs.cn/l/cszuIiCKVNis"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "leaf_search_detection",
+    "leaf_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-06T18:45:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "Commit c01d93f contains 18 PNG presentation/result images, three Python scripts, README files and no YOLO labels, dataset YAML, weights or LICENSE. The README claims 408 source images while its pasted training log reports 3395 images. The external KDocs sheet is anonymously viewable but did not expose a direct auditable dataset artifact. Data bytes, provenance and rights are therefore unavailable.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "downloadable open dataset",
+      "qualified sanitation fallen-leaf training source",
+      "reported training metrics reproduced",
+      "production deployment readiness"
+    ]
+  },
+  "sample_audit": {
+    "repository_commit": "c01d93f66e25c7b55960d1f4c079f1f90ce3a248",
+    "non_git_files": 23,
+    "png_files": 18,
+    "python_files": 3,
+    "yolo_label_files": 0,
+    "dataset_yaml_files": 0,
+    "license_files": 0,
+    "positive_images_reviewed": 0,
+    "negative_images_reviewed": 0,
+    "notes": "Repository screenshots are demonstrations, not source training images with paired masks, and are excluded from semantic sample counts."
+  }
+}

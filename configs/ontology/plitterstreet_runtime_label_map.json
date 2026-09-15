@@ -1,0 +1,23 @@
+{
+  "schema": "sanitation-runtime-label-map/1",
+  "dataset": "pLitterStreet v1.0.0 four-class segmentation",
+  "source_alignment": "plitterstreet_alignment.json",
+  "strict": true,
+  "labels": {
+    "Plastic": "candidate_plastic",
+    "Face mask": "candidate_face_mask",
+    "Pile": "candidate_pile",
+    "Trash bin": "bin"
+  },
+  "safety_semantics": {
+    "candidate_litter": "may be tracked and displayed but is never visible to the cleaning planner",
+    "promotion_requires": [
+      "two temporally distinct observations within the configured confirmation window",
+      "traversable_surface=true",
+      "within_cleaner_capacity=true",
+      "hazard_clear=true",
+      "non-empty verification_source"
+    ],
+    "bin": "static obstacle; never a cleaning target"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "cleaner.vision-active-review-queue-diagnostic/1.0",
+  "date": "2026-09-08",
+  "scope": "Public GOOSE continuous-sequence software diagnostic; not target-vehicle ground truth, model accuracy, HBM performance, or deployment qualification.",
+  "capture": {
+    "manifest": "H:\\00000shijue\\output\\vehicle_capture_demo\\dataset_manifest.json",
+    "manifest_sha256": "9ab8d7cdf962de13f52f48a392c7baedc979196e51c071a94e98f0e65eaf94f0",
+    "dataset_fingerprint_sha256": "5bfcf79e9769914a31ced86ee3cccba64cc9a2f71c50c950851233478ad16ad5",
+    "frames": 11,
+    "capture_groups": 1,
+    "group_splits": "H:\\00000shijue\\output\\vehicle_capture_demo\\semantic_validation_group_splits.json",
+    "group_splits_sha256": "5e83c4eb4a32d26ddcd0ab12738de1f3204e8ebf217a2bc504da137a8b9d2dbc",
+    "test_frames_inferred": 0
+  },
+  "models": {
+    "litter_search_sha256": "b48f27e8df62a8527509ab92f43319d88bd1e16fd8e25b5847986c3cca600f08",
+    "leaf_coverage_sha256": "6b2601b1b963c6133c7a64ad585cfe0992e7de78a6cce7dbe8dfcfaf64bcc622",
+    "obstacle_semantic_sha256": "71427317a0ae7caa8718b4fe39021e29ad68d80e04041b427cf430321b182479",
+    "runtime": "ultralytics_host_only"
+  },
+  "review_policy": {
+    "small_target_measurement": "bbox short side after exact aspect-preserving letterbox into detector input",
+    "tiny_threshold_model_input_px": 6.0,
+    "small_threshold_model_input_px": 12.0,
+    "temporal_dropout": "same label present in previous and next frames but absent from middle frame in one capture group",
+    "maximum_neighbor_gap_s": 2.0,
+    "sort": "priority descending, then additive risk score descending, then capture group and timestamp",
+    "temporal_output_is_truth": false,
+    "model_suggestion_is_ground_truth": false
+  },
+  "result": {
+    "images_preannotated": 11,
+    "annotations": 222,
+    "tiny_target_review_frames": 8,
+    "small_target_review_frames": 2,
+    "temporal_one_frame_dropout_review_frames": 3,
+    "top_two_risk_scores": [180, 180],
+    "summary": "H:\\00000shijue\\output\\vehicle_preannotation_active_review_v3\\preannotation_summary.json",
+    "summary_sha256": "73e0641158ba6671d77311fbdbcaa22887ea8ec3c469f9270de21534a53d8255",
+    "review_queue": "H:\\00000shijue\\output\\vehicle_preannotation_active_review_v3\\review_queue.csv",
+    "review_queue_sha256": "678c89bdeee1d40b395d9fbde3f763f873f7ea4b9ac60eafcbd77332818c1378",
+    "prelabels_coco_sha256": "74d8db92f56c4b86e42d42dd1d4cbbffabb6ba19f62bdcba8f6a3f7f2aa82d7b",
+    "review_previews": 11
+  },
+  "implementation": {
+    "path": "H:\\00000shijue\\tools\\preannotate_vehicle_frames.py",
+    "sha256": "c38ad8881f9ed6de569ef8beabbb6979ed410913f994547f2a45b3380cf8bdd5"
+  },
+  "qualification": {
+    "target_vehicle_data_collected": false,
+    "human_annotations_completed": false,
+    "test_data_opened_for_active_learning": false,
+    "hbm_accuracy": false,
+    "target_vehicle_accuracy": false,
+    "motion_authorized": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "cleaner.vision-board-cpu-baseline-summary/1.0",
+  "board": {
+    "os": "Ubuntu 22.04.5 / RDK OS 4.0.5",
+    "arch": "aarch64",
+    "opencv": "4.11.0"
+  },
+  "workload": {
+    "model": "plitterstreet_epoch46_640",
+    "model_sha256": "8e210c7205be1886f30104a8079f56ba566e68dac80bd293e193c28f824cdde1",
+    "model_bytes": 10394794,
+    "input_shape_nchw": [1, 3, 640, 640],
+    "runtime": "OpenCV DNN CPU float32",
+    "real_image_sha256": "cfd6416b71b58bf3419f8030114c98cdba0bfb14b218ea5c478d89b5f23e5237",
+    "real_image_shape_hwc": [1520, 2704, 3],
+    "output_layout": "three scales, each with DFL64 regression and four class logits"
+  },
+  "results": [
+    {
+      "opencv_threads": 2,
+      "iterations": 8,
+      "mean_ms": 202.06899374989007,
+      "p95_ms": 202.7317749998474,
+      "mean_fps": 4.948804817828685,
+      "report_sha256": "5003049ef85cdc8bae600adc6606ba3a9fda667a5005ffee2a5eabd712a52b76"
+    },
+    {
+      "opencv_threads": 4,
+      "iterations": 8,
+      "mean_ms": 112.22064062485515,
+      "p95_ms": 112.59242500091204,
+      "mean_fps": 8.91099975447815,
+      "report_sha256": "3e03fc91e48cbdcd614add7908023262cba477d1f8087c2bad778683d594dfc4"
+    }
+  ],
+  "coexistence_check": {
+    "cleaner_ai_active_after_benchmark": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_ai_unit_tests": "17/17 passed",
+    "health_status": "ok",
+    "sensevoice_ready": true,
+    "qwen_ready": true
+  },
+  "decision": {
+    "cpu_float32_meets_15_fps": false,
+    "use_as_production_runtime": false,
+    "next_runtime": "S100 nash-e BPU HBM",
+    "reason": "The four-thread CPU baseline is about 8.91 FPS before adding sustained camera, mapping, tracking, and concurrent ASR/Qwen load."
+  },
+  "qualification": {
+    "claim_scope": "CPU compatibility and latency baseline only",
+    "is_bpu_hbm_evidence": false,
+    "is_target_vehicle_accuracy_evidence": false,
+    "is_motion_authority": false
+  }
+}

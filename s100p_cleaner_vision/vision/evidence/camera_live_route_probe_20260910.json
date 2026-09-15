@@ -1,0 +1,77 @@
+{
+  "schema": "cleaner.camera-live-route-probe/1.0",
+  "platform": {
+    "board": "D-Robotics RDK S100P V1P0",
+    "rdk_os": "4.0.5",
+    "hobot_camera_package": "4.0.5-20260226134124"
+  },
+  "power_operator_report": {
+    "d2000_green_steady": true,
+    "j2001_external_12v_connected": true
+  },
+  "live_device_tree": {
+    "node": "/sys/firmware/devicetree/base/soc/vcon@4",
+    "status": "okay",
+    "bus": 3,
+    "rx_phy_cells": [1, 4],
+    "interpretation": "D-PHY RX4",
+    "poc_map_hex": "0x1320"
+  },
+  "matched_userspace_profiles": {
+    "imx623_lce": {
+      "plugin": "libimx623std.so.1.2.0",
+      "extra_mode": 2,
+      "supplier_mode": "LCE_GM24F100D12_S2T8E6R0",
+      "native_candidate": "1920x1536 RAW12 DT 0x2C at 30 fps",
+      "bus": 3,
+      "mipi_rx": 4
+    },
+    "isx031_bldcas": {
+      "plugin": "libisx031std.so.1.2.0",
+      "extra_mode": 12,
+      "supplier_mode": "BLDCAS_M25F198D4P1A1_S2R0T8E5",
+      "native_candidate": "1920x1536 YUV422 DT 0x1E at 30 fps",
+      "bus": 3,
+      "mipi_rx": 4
+    }
+  },
+  "runtime_inventory": {
+    "camera_kernel_modules_loaded": true,
+    "video_nodes": [],
+    "media_nodes": [],
+    "v4l_subdev_nodes": [],
+    "camera_processes": [],
+    "native_stream_observed": false
+  },
+  "prior_port_a_evidence": {
+    "gmsl2_lock": true,
+    "serializer": "MAX96717F Rev 6",
+    "imx623_failure": "downstream register 0x9C0C access failed",
+    "isx031_failure": "downstream alias 0x1B physical 0x1A register 0x8A01 access returned Remote I/O"
+  },
+  "dts_decision": {
+    "generic_dts_template_needed_now": false,
+    "reason": "The live SoC path is enabled and agrees with both isolated userspace profiles. A generic DTS cannot repair an unknown downstream address, reset MFP, supplier variant or part-to-port mismatch.",
+    "reconsider_when": [
+      "one exact part and supplier profile produces a stable native stream",
+      "simultaneous port-to-VC routing is obtained from supplier data or measured topology",
+      "the desired route cannot be represented by the existing HBN userspace configuration"
+    ]
+  },
+  "required_operator_receipt": {
+    "question": "Which exact camera part number is connected to each J2100 port A/B/C/D?",
+    "known": {"702000865AA_vehicle_role": "front_left"},
+    "unknown": [
+      "J2100_A physical part number",
+      "J2100_B physical part number or empty",
+      "J2100_C physical part number or empty",
+      "J2100_D physical part number or empty",
+      "704001945AA vehicle role",
+      "704001942AA vehicle role"
+    ]
+  },
+  "dts_modified": false,
+  "unknown_register_writes": false,
+  "hotplug_requested": false,
+  "motion_authorized": false
+}

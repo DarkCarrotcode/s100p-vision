@@ -1,0 +1,185 @@
+{
+  "schema": "cleaner.vision-leaf-onnx-real-image-replay/1.0",
+  "input": {
+    "path": "H:\\00000shijue\\data\\goose_ex_leaf_external_val_v1\\images\\spot_scenario08\\spot_scenario08_sequence08_0006_1709108880761420000_front.png.png",
+    "sha256": "89311c17e1df4830dae17a9a8e8444ac461254a7145a45bf302cea13e154f060",
+    "width": 1920,
+    "height": 1200
+  },
+  "threshold": 0.65,
+  "minimum_component_area_px": 400,
+  "detections": 1,
+  "map_candidate_detections": 0,
+  "event": {
+    "protocol": "cleaner.vision-detections/1.0",
+    "source": "offline_real_image",
+    "frame_id": "camera_front_optical_frame",
+    "frame_seq": 0,
+    "capture_monotonic_ns": 28488734000000,
+    "publish_monotonic_ns": 28488890000000,
+    "image": {
+      "width": 1920,
+      "height": 1200
+    },
+    "model": {
+      "name": "sanitation_leaf_coverage_lraspp_expanded_holdout_384x640-fallen_leaf_patch",
+      "version": "onnx-host-development",
+      "input_width": 640,
+      "input_height": 384,
+      "runtime": "onnxruntime-cpu-binary-semantic",
+      "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b"
+    },
+    "detections": [
+      {
+        "track_id": "track-1000001",
+        "class_id": 1,
+        "class_name": "fallen_leaf_patch",
+        "score": 0.7121076583862305,
+        "bbox_xyxy_px": [
+          1823.0,
+          753.0,
+          1860.0,
+          788.0
+        ],
+        "bbox_xyxy_norm": [
+          0.9494791666666667,
+          0.6275,
+          0.96875,
+          0.6566666666666666
+        ],
+        "position": {
+          "valid": false,
+          "method": "camera_calibration_or_depth_unavailable"
+        },
+        "polygon_xy_px": [
+          [
+            1823.0,
+            758.0
+          ],
+          [
+            1823.0,
+            764.0
+          ],
+          [
+            1834.0,
+            782.0
+          ],
+          [
+            1837.0,
+            784.0
+          ],
+          [
+            1859.0,
+            786.0
+          ],
+          [
+            1850.0,
+            783.0
+          ],
+          [
+            1849.0,
+            761.0
+          ],
+          [
+            1844.0,
+            756.0
+          ],
+          [
+            1832.0,
+            753.0
+          ]
+        ],
+        "polygon_xy_norm": [
+          [
+            0.9494791666666667,
+            0.6316666666666667
+          ],
+          [
+            0.9494791666666667,
+            0.6366666666666667
+          ],
+          [
+            0.9552083333333333,
+            0.6516666666666666
+          ],
+          [
+            0.9567708333333333,
+            0.6533333333333333
+          ],
+          [
+            0.9682291666666667,
+            0.655
+          ],
+          [
+            0.9635416666666666,
+            0.6525
+          ],
+          [
+            0.9630208333333333,
+            0.6341666666666667
+          ],
+          [
+            0.9604166666666667,
+            0.63
+          ],
+          [
+            0.9541666666666667,
+            0.6275
+          ]
+        ]
+      }
+    ],
+    "timing_ms": {
+      "preprocess": 64.8783,
+      "inference": 55.6862,
+      "postprocess": 8.9552,
+      "tracking": 0.104,
+      "total": 167.8209
+    }
+  },
+  "surface_gate": {
+    "schema": "cleaner.vision-leaf-surface-gate/1.0",
+    "evaluated": 1,
+    "accepted": 0,
+    "rejected": 1,
+    "minimum_traversable_probability": 0.8,
+    "minimum_valid_contact_fraction": 0.8,
+    "sampling_method": "outside_polygon_context_ring",
+    "context_ring_fraction": 0.1,
+    "context_ring_min_px": 6,
+    "context_ring_max_px": 48,
+    "surface_model": "sanitation_traversable_surface_lraspp_384x640",
+    "surface_model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+    "surface_timing_ms": {
+      "preprocess": 71.9071,
+      "inference": 63.505,
+      "postprocess": 18.2367,
+      "total": 153.6488
+    },
+    "evidence": [
+      {
+        "target_id": "track-1000001",
+        "source": "offline_real_image",
+        "frame_seq": 0,
+        "capture_monotonic_ns": 28488734000000,
+        "model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+        "traversable_probability": 0.12056044002103435,
+        "valid_contact_fraction": 1.0
+      }
+    ],
+    "motion_authorized": false
+  },
+  "overlay": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\real_leaf_batch_47_context_ring_v2\\overlays\\035_spot_scenario08_sequence08_0006_1709108880761420000_front.jpg",
+    "sha256": "e76dd0382bc598fd544ab55cfd05fc12966a6f5ef93817e10518ad232c0eda39"
+  },
+  "claims": {
+    "real_public_image": true,
+    "host_onnx_inference": true,
+    "same_frame_surface_gate": true,
+    "target_vehicle_validation": false,
+    "s100p_hbm_validation": false,
+    "map_localization_validation": false,
+    "motion_authorized": false
+  }
+}

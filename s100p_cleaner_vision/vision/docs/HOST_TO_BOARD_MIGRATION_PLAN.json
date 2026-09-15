@@ -1,0 +1,150 @@
+{
+  "schema": "cleaner.vision-storage-migration-plan/1.0",
+  "created_date": "2026-09-08",
+  "status": "in_progress_priority_1_to_4_complete",
+  "host_drive_free_bytes_at_inventory": 57996738560,
+  "host_drive_free_bytes_observed_date": "2026-09-08",
+  "host_drive_free_bytes_latest": 69739741184,
+  "host_drive_free_bytes_latest_time": "2026-09-08T20:30:00+08:00",
+  "host_free_space_note": "Priority 1-4 migration completed with per-file board verification. Net free-space increase attributable to this migration was 14519631872 bytes; see storage_migration_receipt_2026-09-08.json.",
+  "board_preconditions": {
+    "required": {
+      "ssh_reachable": true,
+      "minimum_free_bytes_after_transfer": 16106127360,
+      "target_filesystem_verified": true,
+      "cleaner_ai_health_ok_before_transfer": true,
+      "source_removal_only_after_board_sha256_match": true
+    },
+    "observed": {
+      "ssh_reachable": true,
+      "board_free_bytes": 26490150912,
+      "target_filesystem_verified": true,
+      "cleaner_ai_health_ok_before_transfer": true,
+      "board_sha256_matches_completed": 4,
+      "note": "Board identity was verified through physical COM6 and strict SSH host-key checking. Priority 1-4 items are complete; cleaner-ai remained active with NRestarts=0."
+    }
+  },
+  "board_dependency_download_policy": {
+    "authorized_by_operator": true,
+    "status": "board_inventoried_no_blind_install_performed",
+    "scope": "missing cleaner-vision camera/runtime/toolchain dependencies only",
+    "preserve_existing_services": [
+      "SenseVoice",
+      "Qwen",
+      "APP API",
+      "Agent",
+      "lower-controller high-level protocol"
+    ],
+    "required_before_download_or_install": [
+      "identify the board independently of proxy/tunnel connectivity",
+      "record OS, CPU architecture, D-Robotics image, SDK and runtime versions",
+      "record filesystem target and free bytes",
+      "run existing cleaner-ai health and section-15 regressions",
+      "select a compatible official artifact and record source/version/SHA-256",
+      "install into an isolated cleaner-vision environment without replacing accepted services"
+    ]
+  },
+  "candidates": [
+    {
+      "priority": 1,
+      "source": "H:\\00000shijue\\data\\lost_and_found\\leftImg8bit.zip",
+      "bytes": 5802953400,
+      "sha256": "307f66002023ab597d309963b94990f5b9a8e5735ee729c3292647a66e9f2b18",
+      "board_target": "/opt/cleaner-vision/archive/datasets/lost_and_found/leftImg8bit.zip",
+      "host_action_after_verified_transfer": "remove_source_archive",
+      "additional_reclaim_candidate": {
+        "path": "H:\\00000shijue\\data\\lost_and_found\\leftImg8bit_chunks",
+        "bytes": 5801904824,
+        "action": "remove_reconstructable_range_download_chunks_after_full_zip_board_hash_and_archive_integrity_are verified"
+      },
+      "potential_host_reclaim_bytes": 11604858224
+    },
+    {
+      "priority": 2,
+      "source": "H:\\000s100p\\01\\downloads\\Qwen2.5_1.5B_Instruct_1024.hbm",
+      "bytes": 1917038584,
+      "sha256": "3ba4ddcf1501ae98e77474113c9541d220822235d8cc6adc1b5ff642046358d7",
+      "known_board_runtime_path": "/opt/cleaner-ai/models/Qwen2.5_1.5B_Instruct_1024.hbm",
+      "host_action_after_board_sha256_match": "remove_redundant_host_download_only",
+      "warning": "Do not touch the board runtime copy or cleaner-ai configuration."
+    },
+    {
+      "priority": 3,
+      "source": "H:\\000s100p\\01\\downloads\\D-Robotics_LLM_S100_1.0.0_SDK.tar.gz",
+      "bytes": 830126903,
+      "sha256": "ecd4eb8c3faed60428dbb45eb833deef1c119acb1c907c7ac157a1b87661256f",
+      "board_target": "/opt/cleaner-vision/archive/installers/D-Robotics_LLM_S100_1.0.0_SDK.tar.gz",
+      "host_action_after_verified_transfer": "remove_source_archive",
+      "warning": "Archive is not the visual OpenExplore/HBDK toolchain. Existing extracted cleaner-ai runtime remains untouched."
+    },
+    {
+      "priority": 4,
+      "source": "H:\\000s100p\\01\\downloads\\sensevoice-int8.tar.bz2",
+      "bytes": 163002883,
+      "sha256": "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e",
+      "board_target": "/opt/cleaner-vision/archive/installers/sensevoice-int8.tar.bz2",
+      "host_action_after_verified_transfer": "remove_source_archive",
+      "warning": "Existing deployed SenseVoice directory remains untouched."
+    },
+    {
+      "priority": 5,
+      "source_group": "H:\\00000shijue\\output\\training\\lost_and_found_road_hazard_yolo11s_rect_v1\\weights",
+      "group_bytes_before_selection": 4145873246,
+      "keep_on_host": [
+        "epoch39.pt",
+        "epoch39.onnx",
+        "best.pt",
+        "last.pt"
+      ],
+      "board_target": "/opt/cleaner-vision/archive/checkpoints/lost_and_found_yolo11s_rect_v1/",
+      "host_action_after_verified_per_file_manifest": "remove_transferred_nonselected_epoch_checkpoints",
+      "warning": "Generate and verify a per-file SHA-256 manifest before removing any checkpoint."
+    },
+    {
+      "priority": 6,
+      "source_group": "H:\\00000shijue\\output\\training\\plitterstreet_candidate_balanced_yolo11n_50\\weights",
+      "group_file_count": 53,
+      "group_bytes_before_selection": 1083289524,
+      "potential_host_reclaim_bytes": 1040752691,
+      "transfer_manifest": "H:\\000s100p\\01\\vision\\evidence\\storage_migration\\plitterstreet_candidate_balanced_yolo11n_50_nonselected_checkpoints.json",
+      "s100p_profile_manifest": "H:\\00000shijue\\output\\deployment\\plitterstreet_candidate_balanced_yolo11n_50\\s100p_profile_manifest_v3.json",
+      "s100p_profile_manifest_sha256": "6ebfea3983f5b9f2a89ce51272ec93ba9075972d5b2b050e5f3f5ffef92dbef2",
+      "keep_on_host": [
+        "epoch46.pt",
+        "epoch46.onnx",
+        "best.pt",
+        "last.pt"
+      ],
+      "board_target": "/opt/cleaner-vision/archive/checkpoints/plitterstreet_candidate_balanced_yolo11n_50/",
+      "host_action_after_verified_per_file_manifest": "remove_transferred_nonselected_epoch_checkpoints",
+      "warning": "The public-test history is hash-bound to epoch46.pt. Transfer all nonselected epoch checkpoints with a per-file SHA-256 manifest; never remove epoch46.pt, epoch46.onnx, best.pt or last.pt in this step."
+    },
+    {
+      "priority": 7,
+      "source_group": "H:\\00000shijue\\output\\training\\plitterstreet_candidate_yolo11n_960_finetune15_v1",
+      "group_bytes_before_selection": 30743069,
+      "keep_on_host": [
+        "weights\\best.pt",
+        "weights\\last.pt",
+        "weights\\last.onnx",
+        "training_summary.json",
+        "results.csv"
+      ],
+      "board_target": "/opt/cleaner-vision/archive/experiments/plitterstreet_candidate_yolo11n_960_finetune15_v1/",
+      "s100p_profile_manifest": "H:\\00000shijue\\output\\deployment\\plitterstreet_candidate_yolo11n_960_finetune15_v1\\s100p_profile_manifest.json",
+      "resolution_runtime_comparison": "H:\\00000shijue\\output\\evaluation\\plitterstreet_candidate_resolution_runtime_comparison_v1.json",
+      "resolution_runtime_comparison_sha256": "be0654c08bc9ea95163088cb6601c0f14e6f4aaadc87a5e16543d52cf878f88d",
+      "board_profile_decision": "Keep both profiles; compile and measure 640 first, then 960 if resources allow. Final choice requires HBM validation thresholds and S100P+Qwen A-E evidence.",
+      "host_action_after_verified_per_file_manifest": "retain_small_host_evidence_until_onnx_hbm_decision",
+      "warning": "Only 30.74 MB after floating ONNX export; lower reclaim priority than archives and redundant checkpoints. The floating-runtime decision is recorded, but retain both models and all validation evidence until HBM/Qwen A-E decides the final deployment shape."
+    }
+  ],
+  "execution": {
+    "board_probe_completed": true,
+    "files_transferred": 3,
+    "source_files_removed": 4,
+    "reconstructable_chunk_directories_removed": 1,
+    "bytes_reclaimed": 14519631872,
+    "receipt": "../evidence/storage_migration_receipt_2026-09-08.json"
+  }
+}

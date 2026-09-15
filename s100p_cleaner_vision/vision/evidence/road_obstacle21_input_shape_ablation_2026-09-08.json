@@ -1,0 +1,113 @@
+{
+  "schema": "cleaner.vision-road-hazard-shape-ablation/1.0",
+  "date": "2026-09-08",
+  "purpose": "Frozen-threshold public cross-domain diagnostic for selecting which noncommercial research shapes are worth measuring on S100P; not model training, threshold selection, target qualification, or motion authorization.",
+  "dataset": {
+    "name": "RoadObstacle21/ObstacleTrack v2.0.0 public validation",
+    "images": 30,
+    "truth_components": 45,
+    "audit_report": "H:\\00000shijue\\output\\dataset_semantic_audit\\road_obstacle21_v1\\report.json",
+    "audit_report_sha256": "f9f54f963dcb4a39ac289c5977c02689a96827e7c4e6400c595e64f0cab9ab62",
+    "dataset_manifest_sha256": "b857ecc5c1e50b7342d557470c63f27dd233ff0c096e9a324fc6173358931103",
+    "already_opened": true,
+    "candidate_training_eligible": false,
+    "threshold_selection_eligible": false
+  },
+  "fixed_contract": {
+    "source_checkpoint_sha256": "0a4c37e1df463fff2a284cdd53325e9c6d2be8ec357f70554f07de4fa3938fa1",
+    "class": "road_hazard",
+    "confidence": 0.2,
+    "nms_iou": 0.6,
+    "mask_threshold": 0.5,
+    "decoder": "decode_drobotics_yolo11_segment",
+    "runtime": "onnxruntime-cpu",
+    "license": "noncommercial_research_only"
+  },
+  "results": [
+    {
+      "shape": "384x1024",
+      "input_pixels": 393216,
+      "pixel_f1": 0.49025,
+      "pixel_iou": 0.32473,
+      "truth_recalled_iou_0_25": 13,
+      "truth_recalled_iou_0_50": 11,
+      "host_cpu_mean_ms": 25.66,
+      "status": "rejected_as_target_camera_shape_assumption"
+    },
+    {
+      "shape": "640x640",
+      "input_pixels": 409600,
+      "theoretical_gflops": 9.6,
+      "pixel_precision": 0.7145986373,
+      "pixel_recall": 0.4549783483,
+      "pixel_f1": 0.5559735044,
+      "pixel_iou": 0.3850161380,
+      "truth_recalled_iou_0_25": 18,
+      "truth_recalled_iou_0_50": 14,
+      "predicted_components_without_truth_overlap": 5,
+      "host_cpu_mean_ms": 26.1660066666,
+      "report": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_obstacle21_640x640_v2\\report.json",
+      "report_sha256": "9a855fcf9aeaa9d61d9af37501a1682928402874091ce02f76e6c3d75af4a379",
+      "overlay_sha256": "727ce8e2587bd7c7e919a136db7e8ab8d2160968e43f269cde5a792a613e12a9",
+      "status": "preferred_first_s100p_measurement_disabled"
+    },
+    {
+      "shape": "640x1024",
+      "input_pixels": 655360,
+      "theoretical_gflops": 15.5,
+      "pixel_precision": 0.8094909556,
+      "pixel_recall": 0.4972261176,
+      "pixel_f1": 0.6160477327,
+      "pixel_iou": 0.4451365464,
+      "truth_recalled_iou_0_25": 21,
+      "truth_recalled_iou_0_50": 20,
+      "predicted_components_without_truth_overlap": 3,
+      "host_cpu_mean_ms": 39.6253033330,
+      "report": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_obstacle21_640x1024\\report.json",
+      "report_sha256": "d3b757898c439e02b28a99387c7edc07f22ee70ab64b59a8330e0da4aea65347",
+      "overlay_sha256": "8cd59fbce5ebb3fe8ccc806cd5b4b76621c8934471e8cb2353e67e95237891f5",
+      "status": "conditional_second_s100p_measurement_disabled"
+    }
+  ],
+  "component_strata": {
+    "report": "H:\\00000shijue\\output\\evaluation\\road_obstacle21_input_shape_component_strata_v4.json",
+    "sha256": "80ef1a3392d481760a7f460311765a240270097cc76cb8c5195e088dd4599ee7",
+    "tiny_le_256_recalled_iou_0_25": {
+      "384x1024": 1,
+      "640x640": 3,
+      "640x1024": 2
+    },
+    "small_257_1024_recalled_iou_0_25": {
+      "384x1024": 1,
+      "640x640": 2,
+      "640x1024": 3
+    },
+    "medium_1025_4096_recalled_iou_0_25": {
+      "384x1024": 6,
+      "640x640": 8,
+      "640x1024": 11
+    },
+    "large_gt_4096_recalled_iou_0_25": {
+      "384x1024": 5,
+      "640x640": 5,
+      "640x1024": 5
+    },
+    "warning": "The any-model oracle is descriptive and not an implementable ensemble."
+  },
+  "decision": {
+    "first_measurement": "640x640",
+    "second_measurement_if_budget_allows": "640x1024",
+    "reason": "640x640 adds only 4.17% pixels over 384x1024 and improves component recall by 5/45; 640x1024 adds 66.67% pixels and improves by 8/45, mainly on medium components.",
+    "primary_obstacle_model_replaced": false
+  },
+  "qualification": {
+    "hbm_compiled": false,
+    "int8_accuracy": false,
+    "s100p_latency_power": false,
+    "qwen_sensevoice_concurrency": false,
+    "target_vehicle_accuracy": false,
+    "commercial_eligible": false,
+    "map_collision_safety_authorized": false,
+    "motion_authorized": false
+  }
+}

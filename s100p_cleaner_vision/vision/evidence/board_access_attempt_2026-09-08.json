@@ -1,0 +1,25 @@
+{
+  "schema": "cleaner.vision-board-access-attempt/1.0",
+  "date": "2026-09-08",
+  "target": "192.168.137.10",
+  "checks": {
+    "icmp_ping": {
+      "reachable": true,
+      "loss_percent": 0,
+      "reported_round_trip_ms": 0,
+      "ttl": 64
+    },
+    "cleaner_ai_http_8088": {
+      "healthy": false,
+      "result": "Windows Invoke-RestMethod failed while sending the request"
+    },
+    "ssh_22": {
+      "authenticated": false,
+      "result": "kex_exchange_identification: connection reset by 192.168.137.10 port 22"
+    }
+  },
+  "serial_writes_performed": false,
+  "board_files_transferred": 0,
+  "host_sources_removed": 0,
+  "conclusion": "ICMP alone is insufficient for board access. Camera/toolchain inventory, section-15 board regressions, HBM work, concurrency measurements and storage migration remain blocked until authorized RNDIS recovery restores SSH and HTTP."
+}

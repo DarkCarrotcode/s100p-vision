@@ -1,0 +1,101 @@
+{
+  "schema": "cleaner.vision-hbm-preannotation-models/1.0",
+  "status": "development_candidates_not_target_qualified",
+  "coverage_gaps": [
+    "No leaf-specific HBM is currently available; humans must actively search for and polygon-label single leaves and leaf piles.",
+    "The obstacle models are public-data candidates and are not collision-safety qualified.",
+    "The litter HBM failed the predeclared public held-out recall gate and is used only to accelerate train/val review."
+  ],
+  "notes": [
+    "Every model runs at a low offline proposal floor; these are not deployment thresholds.",
+    "Frozen test images are hash-checked but never passed to any model.",
+    "All output annotations remain unreviewed suggestions until corrected and signed by a human."
+  ],
+  "models": [
+    {
+      "role": "litter_search",
+      "path": "/opt/cleaner-vision/releases/20260909_vision_022/models/taco_rolid_yolo11s_640_nashm_v1_default/taco_rolid_yolo11s_detect_640_nv12.hbm",
+      "sha256": "377950cb8dcc00dabffe4f57ad90b8f4d02c986fbd334e049e9b116fca4bb2b7",
+      "class_names": ["litter"],
+      "included_class_names": ["litter"],
+      "label_map": {"litter": "litter"},
+      "confidence": 0.01,
+      "nms_iou": 0.55,
+      "segmentation": false,
+      "letterbox_pad_value": 127,
+      "max_detections": 500
+    },
+    {
+      "role": "roadwork_obstacle",
+      "path": "/opt/cleaner-vision/models/roadwork_obstacle_yolo11n_seg_640_nv12.hbm",
+      "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9",
+      "class_names": ["static_obstacle", "dynamic_obstacle"],
+      "included_class_names": ["static_obstacle", "dynamic_obstacle"],
+      "label_map": {
+        "static_obstacle": "static_obstacle",
+        "dynamic_obstacle": "dynamic_obstacle"
+      },
+      "confidence": 0.01,
+      "nms_iou": 0.60,
+      "segmentation": true,
+      "letterbox_pad_value": 114,
+      "max_detections": 300
+    },
+    {
+      "role": "coco_dynamic_obstacle",
+      "path": "/opt/cleaner-vision/models/yolo11n_coco_detect_640_nv12.hbm",
+      "sha256": "d85ac860665fcdce89daca949069eb858432521a1f74bfdab0a5e96b96af1625",
+      "class_names": [
+        "coco_person", "coco_bicycle", "coco_car", "coco_motorcycle",
+        "coco_airplane", "coco_bus", "coco_train", "coco_truck", "coco_boat",
+        "coco_traffic_light", "coco_fire_hydrant", "coco_stop_sign",
+        "coco_parking_meter", "coco_bench", "coco_bird", "coco_cat", "coco_dog",
+        "coco_horse", "coco_sheep", "coco_cow", "coco_elephant", "coco_bear",
+        "coco_zebra", "coco_giraffe", "coco_backpack", "coco_umbrella",
+        "coco_handbag", "coco_tie", "coco_suitcase", "coco_frisbee", "coco_skis",
+        "coco_snowboard", "coco_sports_ball", "coco_kite", "coco_baseball_bat",
+        "coco_baseball_glove", "coco_skateboard", "coco_surfboard",
+        "coco_tennis_racket", "coco_bottle", "coco_wine_glass", "coco_cup",
+        "coco_fork", "coco_knife", "coco_spoon", "coco_bowl", "coco_banana",
+        "coco_apple", "coco_sandwich", "coco_orange", "coco_broccoli",
+        "coco_carrot", "coco_hot_dog", "coco_pizza", "coco_donut", "coco_cake",
+        "coco_chair", "coco_couch", "coco_potted_plant", "coco_bed",
+        "coco_dining_table", "coco_toilet", "coco_tv", "coco_laptop", "coco_mouse",
+        "coco_remote", "coco_keyboard", "coco_cell_phone", "coco_microwave",
+        "coco_oven", "coco_toaster", "coco_sink", "coco_refrigerator", "coco_book",
+        "coco_clock", "coco_vase", "coco_scissors", "coco_teddy_bear",
+        "coco_hair_drier", "coco_toothbrush"
+      ],
+      "included_class_names": [
+        "coco_person", "coco_bicycle", "coco_car", "coco_motorcycle",
+        "coco_bus", "coco_train", "coco_truck", "coco_bird", "coco_cat",
+        "coco_dog", "coco_horse", "coco_sheep", "coco_cow", "coco_elephant",
+        "coco_bear", "coco_zebra", "coco_giraffe"
+      ],
+      "label_map": {
+        "coco_person": "dynamic_obstacle",
+        "coco_bicycle": "dynamic_obstacle",
+        "coco_car": "dynamic_obstacle",
+        "coco_motorcycle": "dynamic_obstacle",
+        "coco_bus": "dynamic_obstacle",
+        "coco_train": "dynamic_obstacle",
+        "coco_truck": "dynamic_obstacle",
+        "coco_bird": "dynamic_obstacle",
+        "coco_cat": "dynamic_obstacle",
+        "coco_dog": "dynamic_obstacle",
+        "coco_horse": "dynamic_obstacle",
+        "coco_sheep": "dynamic_obstacle",
+        "coco_cow": "dynamic_obstacle",
+        "coco_elephant": "dynamic_obstacle",
+        "coco_bear": "dynamic_obstacle",
+        "coco_zebra": "dynamic_obstacle",
+        "coco_giraffe": "dynamic_obstacle"
+      },
+      "confidence": 0.01,
+      "nms_iou": 0.60,
+      "segmentation": false,
+      "letterbox_pad_value": 114,
+      "max_detections": 100
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "cleaner.vision-model-candidate/1.0",
+  "name": "sanitation_litter_yolo11n",
+  "version": "taco-rolid-balanced-clean-15-last",
+  "task_role": "candidate_litter_detection_only",
+  "class_table": {
+    "0": "litter"
+  },
+  "input": {
+    "width": 640,
+    "height": 640
+  },
+  "artifacts": {
+    "pytorch": {
+      "source_path": "H:\\00000shijue\\models\\s100p\\sanitation_litter_yolo11n.pt",
+      "sha256": "b48f27e8df62a8527509ab92f43319d88bd1e16fd8e25b5847986c3cca600f08"
+    },
+    "split_head_onnx": {
+      "source_path": "H:\\00000shijue\\models\\s100p\\sanitation_litter_yolo11n.onnx",
+      "sha256": "f42592a7fbc43493cb82516c973d73c5f1d2bbaf96dc3540ae1588a3c4c7e356"
+    },
+    "s100p_hbm": null
+  },
+  "threshold": {
+    "confidence": 0.11,
+    "iou": 0.5,
+    "nms_iou": 0.55,
+    "selection_scope": "validation_only",
+    "report_sha256": "e42673691e7e588b2e39bff641875c7d1651df9d29adf1d0b61d402f8ac628e0"
+  },
+  "checkpoint_selection": {
+    "rule": "maximize minimum per-domain validation mAP50-95, then harmonic mean, then macro mean; test sets are not used",
+    "report_sha256": "1b27d9571c43cd062fea56bf90f05f2de06ad9ecfd028a1cac18fbd157cecb27"
+  },
+  "held_out_test": {
+    "taco": {
+      "images": 216,
+      "precision_ultralytics": 0.7035989365634034,
+      "recall_ultralytics": 0.44639718804920914,
+      "map50": 0.4741395819593606,
+      "map50_95": 0.31629709067633827,
+      "fixed_iou50_f1": 0.524822695035461,
+      "fixed_iou50_report_sha256": "30c27d1742235b445119d4d930ed67ccaf00fbbc83aa476b7975bc83ae807c2a",
+      "ultralytics_benchmark_report_sha256": "e407bc4cdb12b7e26c0ac3fc06b4cb963ba7c0427d228dc9cc03988fb024e348"
+    },
+    "rolid": {
+      "images": 2373,
+      "precision_ultralytics": 0.629452614100571,
+      "recall_ultralytics": 0.45343839541547276,
+      "map50": 0.47145158923985886,
+      "map50_95": 0.15255331056440471,
+      "fixed_iou50_f1": 0.48197692229143263,
+      "fixed_iou50_report_sha256": "6cfba78ef7c8ce43662276314f2d9659a5f6021f92e32ee2f1637511a8b97968",
+      "ultralytics_benchmark_report_sha256": "ebbe6ad562df5c4807ed93abe0af1fd61bc22b80d75995f4c2bcc810255a48de"
+    }
+  },
+  "eligibility": {
+    "meets_95_percent_claim": false,
+    "s100p_hbm_runtime_verified": false,
+    "target_vehicle_domain_verified": false,
+    "eligible_to_emit_map_clean_point": false,
+    "eligible_for_vehicle_motion": false
+  },
+  "warning": "This is a development candidate for protocol and deployment work. It does not meet the competition accuracy target and must not be described as production-ready."
+}

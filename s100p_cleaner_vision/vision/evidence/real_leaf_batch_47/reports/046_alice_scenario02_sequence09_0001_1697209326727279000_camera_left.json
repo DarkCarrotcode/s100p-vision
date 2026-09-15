@@ -1,0 +1,547 @@
+{
+  "schema": "cleaner.vision-leaf-onnx-real-image-replay/1.0",
+  "input": {
+    "path": "H:\\00000shijue\\data\\goose_ex_leaf_external_val_v1\\images\\alice_scenario02\\alice_scenario02_sequence09_0001_1697209326727279000_camera_left.png.png",
+    "sha256": "1c633f1a27ecbcab9d3f66f6dc95f74219db3b516161b781815e655c416d0388",
+    "width": 2048,
+    "height": 1536
+  },
+  "threshold": 0.65,
+  "minimum_component_area_px": 400,
+  "detections": 3,
+  "map_candidate_detections": 0,
+  "event": {
+    "protocol": "cleaner.vision-detections/1.0",
+    "source": "offline_real_image",
+    "frame_id": "camera_front_optical_frame",
+    "frame_seq": 0,
+    "capture_monotonic_ns": 27241406000000,
+    "publish_monotonic_ns": 27241687000000,
+    "image": {
+      "width": 2048,
+      "height": 1536
+    },
+    "model": {
+      "name": "sanitation_leaf_coverage_lraspp_expanded_holdout_384x640-fallen_leaf_patch",
+      "version": "onnx-host-development",
+      "input_width": 640,
+      "input_height": 384,
+      "runtime": "onnxruntime-cpu-binary-semantic",
+      "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b"
+    },
+    "detections": [
+      {
+        "track_id": "track-1000001",
+        "class_id": 1,
+        "class_name": "fallen_leaf_patch",
+        "score": 0.8949095010757446,
+        "bbox_xyxy_px": [
+          1393.0,
+          388.0,
+          1640.0,
+          448.0
+        ],
+        "bbox_xyxy_norm": [
+          0.68017578125,
+          0.2526041666666667,
+          0.80078125,
+          0.2916666666666667
+        ],
+        "position": {
+          "valid": false,
+          "method": "camera_calibration_or_depth_unavailable"
+        },
+        "polygon_xy_px": [
+          [
+            1393.0,
+            397.0
+          ],
+          [
+            1397.0,
+            403.0
+          ],
+          [
+            1423.0,
+            407.0
+          ],
+          [
+            1451.0,
+            419.0
+          ],
+          [
+            1471.0,
+            431.0
+          ],
+          [
+            1497.0,
+            431.0
+          ],
+          [
+            1517.0,
+            438.0
+          ],
+          [
+            1546.0,
+            444.0
+          ],
+          [
+            1576.0,
+            443.0
+          ],
+          [
+            1606.0,
+            447.0
+          ],
+          [
+            1629.0,
+            443.0
+          ],
+          [
+            1639.0,
+            434.0
+          ],
+          [
+            1636.0,
+            429.0
+          ],
+          [
+            1627.0,
+            424.0
+          ],
+          [
+            1597.0,
+            419.0
+          ],
+          [
+            1585.0,
+            412.0
+          ],
+          [
+            1574.0,
+            401.0
+          ],
+          [
+            1529.0,
+            393.0
+          ],
+          [
+            1504.0,
+            393.0
+          ],
+          [
+            1452.0,
+            388.0
+          ],
+          [
+            1407.0,
+            390.0
+          ],
+          [
+            1398.0,
+            392.0
+          ]
+        ],
+        "polygon_xy_norm": [
+          [
+            0.68017578125,
+            0.2584635416666667
+          ],
+          [
+            0.68212890625,
+            0.2623697916666667
+          ],
+          [
+            0.69482421875,
+            0.2649739583333333
+          ],
+          [
+            0.70849609375,
+            0.2727864583333333
+          ],
+          [
+            0.71826171875,
+            0.2805989583333333
+          ],
+          [
+            0.73095703125,
+            0.2805989583333333
+          ],
+          [
+            0.74072265625,
+            0.28515625
+          ],
+          [
+            0.7548828125,
+            0.2890625
+          ],
+          [
+            0.76953125,
+            0.2884114583333333
+          ],
+          [
+            0.7841796875,
+            0.291015625
+          ],
+          [
+            0.79541015625,
+            0.2884114583333333
+          ],
+          [
+            0.80029296875,
+            0.2825520833333333
+          ],
+          [
+            0.798828125,
+            0.279296875
+          ],
+          [
+            0.79443359375,
+            0.2760416666666667
+          ],
+          [
+            0.77978515625,
+            0.2727864583333333
+          ],
+          [
+            0.77392578125,
+            0.2682291666666667
+          ],
+          [
+            0.7685546875,
+            0.2610677083333333
+          ],
+          [
+            0.74658203125,
+            0.255859375
+          ],
+          [
+            0.734375,
+            0.255859375
+          ],
+          [
+            0.708984375,
+            0.2526041666666667
+          ],
+          [
+            0.68701171875,
+            0.25390625
+          ],
+          [
+            0.6826171875,
+            0.2552083333333333
+          ]
+        ]
+      },
+      {
+        "track_id": "track-1000002",
+        "class_id": 1,
+        "class_name": "fallen_leaf_patch",
+        "score": 0.8794664740562439,
+        "bbox_xyxy_px": [
+          1682.0,
+          1500.0,
+          1727.0,
+          1536.0
+        ],
+        "bbox_xyxy_norm": [
+          0.8212890625,
+          0.9765625,
+          0.84326171875,
+          1.0
+        ],
+        "position": {
+          "valid": false,
+          "method": "camera_calibration_or_depth_unavailable"
+        },
+        "polygon_xy_px": [
+          [
+            1684.0,
+            1514.0
+          ],
+          [
+            1682.0,
+            1535.0
+          ],
+          [
+            1726.0,
+            1535.0
+          ],
+          [
+            1725.0,
+            1518.0
+          ],
+          [
+            1706.0,
+            1501.0
+          ],
+          [
+            1699.0,
+            1500.0
+          ],
+          [
+            1695.0,
+            1502.0
+          ]
+        ],
+        "polygon_xy_norm": [
+          [
+            0.822265625,
+            0.9856770833333334
+          ],
+          [
+            0.8212890625,
+            0.9993489583333334
+          ],
+          [
+            0.8427734375,
+            0.9993489583333334
+          ],
+          [
+            0.84228515625,
+            0.98828125
+          ],
+          [
+            0.8330078125,
+            0.9772135416666666
+          ],
+          [
+            0.82958984375,
+            0.9765625
+          ],
+          [
+            0.82763671875,
+            0.9778645833333334
+          ]
+        ]
+      },
+      {
+        "track_id": "track-1000003",
+        "class_id": 1,
+        "class_name": "fallen_leaf_patch",
+        "score": 0.8495417237281799,
+        "bbox_xyxy_px": [
+          1143.0,
+          1280.0,
+          1256.0,
+          1375.0
+        ],
+        "bbox_xyxy_norm": [
+          0.55810546875,
+          0.8333333333333334,
+          0.61328125,
+          0.8951822916666666
+        ],
+        "position": {
+          "valid": false,
+          "method": "camera_calibration_or_depth_unavailable"
+        },
+        "polygon_xy_px": [
+          [
+            1145.0,
+            1294.0
+          ],
+          [
+            1143.0,
+            1298.0
+          ],
+          [
+            1152.0,
+            1331.0
+          ],
+          [
+            1168.0,
+            1352.0
+          ],
+          [
+            1172.0,
+            1361.0
+          ],
+          [
+            1185.0,
+            1372.0
+          ],
+          [
+            1196.0,
+            1374.0
+          ],
+          [
+            1215.0,
+            1369.0
+          ],
+          [
+            1243.0,
+            1370.0
+          ],
+          [
+            1254.0,
+            1362.0
+          ],
+          [
+            1254.0,
+            1348.0
+          ],
+          [
+            1250.0,
+            1336.0
+          ],
+          [
+            1242.0,
+            1324.0
+          ],
+          [
+            1215.0,
+            1326.0
+          ],
+          [
+            1205.0,
+            1317.0
+          ],
+          [
+            1183.0,
+            1306.0
+          ],
+          [
+            1163.0,
+            1280.0
+          ]
+        ],
+        "polygon_xy_norm": [
+          [
+            0.55908203125,
+            0.8424479166666666
+          ],
+          [
+            0.55810546875,
+            0.8450520833333334
+          ],
+          [
+            0.5625,
+            0.8665364583333334
+          ],
+          [
+            0.5703125,
+            0.8802083333333334
+          ],
+          [
+            0.572265625,
+            0.8860677083333334
+          ],
+          [
+            0.57861328125,
+            0.8932291666666666
+          ],
+          [
+            0.583984375,
+            0.89453125
+          ],
+          [
+            0.59326171875,
+            0.8912760416666666
+          ],
+          [
+            0.60693359375,
+            0.8919270833333334
+          ],
+          [
+            0.6123046875,
+            0.88671875
+          ],
+          [
+            0.6123046875,
+            0.8776041666666666
+          ],
+          [
+            0.6103515625,
+            0.8697916666666666
+          ],
+          [
+            0.6064453125,
+            0.8619791666666666
+          ],
+          [
+            0.59326171875,
+            0.86328125
+          ],
+          [
+            0.58837890625,
+            0.857421875
+          ],
+          [
+            0.57763671875,
+            0.8502604166666666
+          ],
+          [
+            0.56787109375,
+            0.8333333333333334
+          ]
+        ]
+      }
+    ],
+    "timing_ms": {
+      "preprocess": 110.6037,
+      "inference": 76.1357,
+      "postprocess": 17.1055,
+      "tracking": 0.1574,
+      "total": 280.4082
+    }
+  },
+  "surface_gate": {
+    "schema": "cleaner.vision-leaf-surface-gate/1.0",
+    "evaluated": 3,
+    "accepted": 0,
+    "rejected": 3,
+    "minimum_traversable_probability": 0.8,
+    "minimum_valid_contact_fraction": 0.8,
+    "surface_model": "sanitation_traversable_surface_lraspp_384x640",
+    "surface_model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+    "surface_timing_ms": {
+      "preprocess": 85.3426,
+      "inference": 55.5703,
+      "postprocess": 9.8742,
+      "total": 150.7871
+    },
+    "evidence": [
+      {
+        "target_id": "track-1000001",
+        "source": "offline_real_image",
+        "frame_seq": 0,
+        "capture_monotonic_ns": 27241406000000,
+        "model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+        "traversable_probability": 0.37799046066107683,
+        "valid_contact_fraction": 1.0
+      },
+      {
+        "target_id": "track-1000002",
+        "source": "offline_real_image",
+        "frame_seq": 0,
+        "capture_monotonic_ns": 27241406000000,
+        "model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+        "traversable_probability": 0.011741751486051407,
+        "valid_contact_fraction": 1.0
+      },
+      {
+        "target_id": "track-1000003",
+        "source": "offline_real_image",
+        "frame_seq": 0,
+        "capture_monotonic_ns": 27241406000000,
+        "model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+        "traversable_probability": 0.28561040746040844,
+        "valid_contact_fraction": 1.0
+      }
+    ],
+    "motion_authorized": false
+  },
+  "overlay": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\real_leaf_batch_47\\overlays\\046_alice_scenario02_sequence09_0001_1697209326727279000_camera_left.jpg",
+    "sha256": "b4d95aab982f0bcbfaaf4c688c7ac37d058bb604b0f8bb11849afe86d1048606"
+  },
+  "claims": {
+    "real_public_image": true,
+    "host_onnx_inference": true,
+    "same_frame_surface_gate": true,
+    "target_vehicle_validation": false,
+    "s100p_hbm_validation": false,
+    "map_localization_validation": false,
+    "motion_authorized": false
+  }
+}

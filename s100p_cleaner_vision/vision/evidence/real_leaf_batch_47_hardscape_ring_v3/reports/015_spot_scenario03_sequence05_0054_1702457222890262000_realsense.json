@@ -1,0 +1,76 @@
+{
+  "schema": "cleaner.vision-leaf-onnx-real-image-replay/1.0",
+  "input": {
+    "path": "H:\\00000shijue\\data\\goose_ex_leaf_external_val_v1\\images\\spot_scenario03\\spot_scenario03_sequence05_0054_1702457222890262000_realsense.png.png",
+    "sha256": "bc1ada88832760f1ae4bbd1e41a1812e2f4a515590a5f75d0a4e20a04b286cb9",
+    "width": 1920,
+    "height": 1080
+  },
+  "threshold": 0.65,
+  "minimum_component_area_px": 400,
+  "detections": 0,
+  "map_candidate_detections": 0,
+  "event": {
+    "protocol": "cleaner.vision-detections/1.0",
+    "source": "offline_real_image",
+    "frame_id": "camera_front_optical_frame",
+    "frame_seq": 0,
+    "capture_monotonic_ns": 29628250000000,
+    "publish_monotonic_ns": 29628453000000,
+    "image": {
+      "width": 1920,
+      "height": 1080
+    },
+    "model": {
+      "name": "sanitation_leaf_coverage_lraspp_expanded_holdout_384x640-fallen_leaf_patch",
+      "version": "onnx-host-development",
+      "input_width": 640,
+      "input_height": 384,
+      "runtime": "onnxruntime-cpu-binary-semantic",
+      "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b"
+    },
+    "detections": [],
+    "timing_ms": {
+      "preprocess": 66.7858,
+      "inference": 89.5012,
+      "postprocess": 13.4777,
+      "tracking": 0.0317,
+      "total": 193.8464
+    }
+  },
+  "surface_gate": {
+    "schema": "cleaner.vision-leaf-surface-gate/1.0",
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "minimum_traversable_probability": 0.65,
+    "minimum_valid_contact_fraction": 0.8,
+    "sampling_method": "outside_polygon_context_ring",
+    "context_ring_fraction": 0.1,
+    "context_ring_min_px": 6,
+    "context_ring_max_px": 48,
+    "surface_model": "sanitation_sweepable_hardscape_context_lraspp_384x640",
+    "surface_model_sha256": "3a6a36965722a65a499e4f7c4db3bc59c37d5c8d46886f994773460425fb045d",
+    "surface_timing_ms": {
+      "preprocess": 62.2513,
+      "inference": 85.5844,
+      "postprocess": 14.288,
+      "total": 162.1237
+    },
+    "evidence": [],
+    "motion_authorized": false
+  },
+  "overlay": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\real_leaf_batch_47_hardscape_ring_v3\\overlays\\015_spot_scenario03_sequence05_0054_1702457222890262000_realsense.jpg",
+    "sha256": "54a330bf8676c7c77ef40f0470f857a875c1b159752d70af5836c20740b86340"
+  },
+  "claims": {
+    "real_public_image": true,
+    "host_onnx_inference": true,
+    "same_frame_surface_gate": true,
+    "target_vehicle_validation": false,
+    "s100p_hbm_validation": false,
+    "map_localization_validation": false,
+    "motion_authorized": false
+  }
+}

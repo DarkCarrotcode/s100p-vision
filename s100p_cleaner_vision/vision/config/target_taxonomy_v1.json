@@ -1,0 +1,33 @@
+{
+  "schema": "cleaner.vision-training-taxonomy/1.0",
+  "version": "garbage-taxonomy-2026-09-08",
+  "positive_classes": [
+    "fallen_leaf",
+    "leaf_pile",
+    "paper_cardboard",
+    "plastic_bottle_cup",
+    "metal_can",
+    "plastic_bag_film",
+    "cigarette_butt",
+    "other_sweepable_litter"
+  ],
+  "obstacle_outputs": [
+    "static_obstacle",
+    "person",
+    "vehicle",
+    "animal"
+  ],
+  "hard_negative_classes": [
+    "road_marking",
+    "manhole_cover",
+    "puddle_reflection",
+    "shadow",
+    "wet_asphalt",
+    "grass_and_planted_leaves",
+    "curb_texture",
+    "drain_grate",
+    "stone_embedded_in_road",
+    "vehicle_body_occlusion"
+  ],
+  "release_gate": "No target taxonomy class is considered deployed until sequence-split real-data metrics and S100P runtime results are attached."
+}

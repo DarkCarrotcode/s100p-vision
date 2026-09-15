@@ -1,0 +1,46 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "ROADWork",
+    "homepage": "https://www.cs.cmu.edu/~ILIM/roadwork_dataset/",
+    "license": "Open Data Commons Attribution License v1.0",
+    "license_url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "source_class": {
+    "name": "Police Officer, Police Vehicle, Work Vehicle, Worker",
+    "definition": "Four ROADWork instance-mask classes whose members can move unexpectedly. The mapping is dynamic-capable; the single-image labels do not themselves provide velocity.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://github.com/anuragxel/roadwork-dataset",
+      "https://www.cs.cmu.edu/~ILIM/roadwork_dataset/"
+    ]
+  },
+  "target": {
+    "role": "dynamic_obstacle",
+    "ontology_path": "sanitation_dynamic_obstacle_v1.json",
+    "ontology_sha256": "704e5077f13f330f6385b5306113ece9ff8aca0b5a25a6a3c3858963f2011a91"
+  },
+  "requested_uses": [
+    "cross_domain_obstacle_pretraining",
+    "obstacle_occupancy_mapping"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-07T10:15:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "The four source classes are suitable candidates for dynamic-capable obstacle pretraining, with 8,793 train and 3,818 validation instances. However, the full image archive has not been decode/visual audited, GPS metadata is absent on 2,338 training images, and GPS train/validation share 194 videos and 222 sequences. A target sweeper split must remain independent, and runtime velocity still requires temporal tracking rather than class labels.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "measured object velocity from a single ROADWork mask",
+      "target sweeper dynamic-obstacle accuracy",
+      "motion authorization without temporal and geometric safety evidence"
+    ]
+  },
+  "sample_audit": {
+    "annotation_archive_sha256": "34d54b0a68648f901ac5f5e095b0e2fa82aa8177e80bb27b28c0f9b92efdde11",
+    "official_repository_commit": "f32fd3ce00acf379862d6e6abd10a015c534644b",
+    "official_montage_scenes_reviewed": 3,
+    "full_resolution_archive_downloaded": false,
+    "notes": "Official montage visibly includes workers and work vehicles, but it cannot establish target-camera performance or object motion."
+  }
+}

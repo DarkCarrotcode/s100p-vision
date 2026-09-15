@@ -1,0 +1,57 @@
+{
+  "schema": "cleaner.vision-target-capture-metadata-preflight/1.0",
+  "date": "2026-09-08",
+  "scope": "Synthetic two-capture transaction fixture used only to prove metadata preflight behavior; not target-vehicle data, annotation, model accuracy, HBM performance, or deployment qualification.",
+  "inputs": {
+    "capture_manifest": "H:\\00000shijue\\output\\capture_merge_demo_v1\\merged\\dataset_manifest.json",
+    "capture_manifest_sha256": "60b41fcc24ded337d8adda50eaace53c54ac6a19860c295605454741ec069049",
+    "dataset_fingerprint_schema": "sanitation-target-capture-fingerprint/2",
+    "dataset_fingerprint_sha256": "a6f8baaea22a0376992b73bada0fab55e9d2cc6877587ff57295fa8ff103569a",
+    "group_splits": "H:\\00000shijue\\output\\capture_merge_demo_v1\\merged\\metadata_coverage_group_splits_v1.json",
+    "group_splits_sha256": "46f48be426a85d549f623137b7ed4a7b7ad0c8a7a2fcdaa85a110cc833e1a9dd"
+  },
+  "implementation": {
+    "path": "H:\\00000shijue\\tools\\audit_vehicle_capture_metadata_coverage.py",
+    "sha256": "a6180c8a6e2e04c3006c859a050eec339c0734e423e2d860f524496c36008b13",
+    "entrypoint": "python -m tools.audit_vehicle_capture_metadata_coverage",
+    "unit_tests_passed": 6
+  },
+  "report": {
+    "path": "H:\\00000shijue\\output\\capture_merge_demo_v1\\merged\\metadata_coverage_report_v1.json",
+    "sha256": "6a9af91a26387df54ad4daf2f1ac7ea34af8bcfbfc7e00bf7a7db861d5c4d6be",
+    "test_metadata_coverage_passed": false,
+    "observed": {
+      "test_frames": 2,
+      "test_capture_groups": 2,
+      "test_sessions": 2,
+      "test_routes": 2,
+      "backlight_frames_groups": [0, 0],
+      "wet_frames_groups": [0, 0],
+      "leaf_pile_frames_groups": [0, 0],
+      "shadow_frames_groups": [0, 0]
+    },
+    "minimum_additional": {
+      "test_frames": 998,
+      "test_capture_groups": 8,
+      "test_sessions": 1,
+      "test_routes": 1,
+      "each_required_condition_frames": 50,
+      "each_required_condition_capture_groups": 3
+    },
+    "annotation_dependent_gates_evaluated": false
+  },
+  "integrity_behavior": {
+    "legacy_manifest_without_fingerprint_schema_rejected": true,
+    "fingerprint_tamper_rejected": true,
+    "incomplete_or_extra_group_split_rejected": true,
+    "within_group_provenance_drift_rejected": true,
+    "output_overwrite_allowed": false
+  },
+  "qualification": {
+    "target_vehicle_data_collected": false,
+    "human_annotations_completed": false,
+    "metadata_coverage_passed": false,
+    "target_vehicle_qualified": false,
+    "motion_authorized": false
+  }
+}

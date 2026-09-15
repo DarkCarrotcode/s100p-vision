@@ -1,0 +1,42 @@
+{
+  "schema": "cleaner.vision-leaf-hbm-interface-candidate/1.0",
+  "claim_scope": "OpenExplorer and S100P runtime interface evidence; explicitly not a deployable model",
+  "source_float_onnx_sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b",
+  "openexplorer_onnx": {
+    "sha256": "a9282818bc06a173acb881ae29a0a91b6544c772ae108d852be8a8494b5b66a5",
+    "rewrite_report_sha256": "c95349d43ef010970d5f46b6c7e692c1bc79a47156f4128de17bbcea66234eed",
+    "rewrite_scope": "one numerically dead first MobileNetV3 squeeze-excitation branch",
+    "frozen_equivalence_samples": 12,
+    "maximum_abs_logit_error": 0.0,
+    "maximum_abs_probability_error": 0.0,
+    "threshold_disagreement_pixels": 0
+  },
+  "hbm": {
+    "board_path": "/opt/cleaner-vision/releases/20260909_vision_022/models/sanitation_leaf_coverage_lraspp_384x640_nv12.hbm",
+    "bytes": 6715728,
+    "sha256": "c7df1195573c5a976867eb0a31a62869389f8fe8e7600ab057250b30d84b5d1e",
+    "toolchain": {"hb_compile": "3.5.3", "hbdk": "4.7.5", "hmct": "2.6.5", "march": "nash-m"},
+    "input_y": [1, 384, 640, 1],
+    "input_uv": [1, 192, 320, 2],
+    "output_logits": [1, 2, 384, 640]
+  },
+  "accuracy_gate": {
+    "passed": false,
+    "frozen_threshold": 0.65,
+    "sequence_holdout_recall": 0.005108497129935641,
+    "sequence_holdout_f1": 0.010052530300388602,
+    "validation_only_selected_threshold": 0.34,
+    "sequence_holdout_once_recall": 0.011916202817881371,
+    "sequence_holdout_once_f1": 0.02276189101662235
+  },
+  "blind_test_incident": {
+    "evidence": "leaf_hbm_blind_test_isolation_incident_20260910.json",
+    "affected_image_sha256": "f2a37d30079cedfae62dd2bcdbd9379da488c48a79e751ab6e1aff6e27d2383a",
+    "affected_image_future_blind_test_eligible": false
+  },
+  "production_activated": false,
+  "target_vehicle_accuracy_qualified": false,
+  "mapping_or_planning_authorized": false,
+  "motion_authorized": false,
+  "next_action": "Use a quantization-friendlier compact segmentation architecture or QAT, then repeat public and target-vehicle frozen evaluation."
+}

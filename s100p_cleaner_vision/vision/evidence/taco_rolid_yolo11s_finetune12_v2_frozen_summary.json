@@ -1,0 +1,71 @@
+{
+  "schema": "cleaner.litter-frozen-evaluation/1.0",
+  "artifact_scope": "small board-side audit summary; selected PyTorch checkpoint remains host-only and inactive",
+  "model": "H:/00000shijue/output/training/taco_rolid_balanced_clean_yolo11s_finetune12_v2_retry1/weights/epoch11.pt",
+  "model_sha256": "ce020d7be644832aedf2a77c23b0fe8e7129dd916f7fc5933c12c383c9d34f54",
+  "checkpoint_selection": {
+    "split": "val",
+    "report": "checkpoint_selection_val.json",
+    "report_sha256": "898cb714d6296dfbf5b2f9c4496904a353926d2bbd7c8394aa8ab2e2c416b974",
+    "baseline_minimum_domain_map50_95": 0.192944558746126,
+    "selected_minimum_domain_map50_95": 0.204192695982871,
+    "strict_improvement": true,
+    "taco_map50_95": 0.367564464259,
+    "rolid_map50_95": 0.204192695982871
+  },
+  "threshold_selection": {
+    "split": "val",
+    "report": "threshold_selection_val.json",
+    "report_sha256": "34bab833c6dc4689609c62d1cf7f677d9578d8c7a0eeeb2069bd51ddb4190e6c",
+    "confidence": 0.3,
+    "iou": 0.5,
+    "nms_iou": 0.55,
+    "target_minimum_recall": 0.5,
+    "taco": {
+      "precision": 0.6339468302658486,
+      "recall": 0.5,
+      "f1": 0.5590622182146078
+    },
+    "rolid": {
+      "precision": 0.73224043715847,
+      "recall": 0.5124282982791587,
+      "f1": 0.6029246344206974
+    }
+  },
+  "held_out_test": {
+    "opened_after_model_and_threshold_freeze": true,
+    "used_for_retuning": false,
+    "minimum_recall_gate": 0.5,
+    "gate_satisfied": false,
+    "taco": {
+      "report": "frozen_threshold_test_taco.json",
+      "report_sha256": "d02b12413c653f0394def44299f308d0021653715f63bed53b0fd36e73d327db",
+      "precision": 0.6497584541062802,
+      "recall": 0.4727592267135325,
+      "f1": 0.5473041709053916
+    },
+    "rolid": {
+      "report": "frozen_threshold_test_rolid.json",
+      "report_sha256": "a223289a8d104e23b580dff9f5c995d006d9d00bb00a56c946685c09978f7496",
+      "precision": 0.7285968028419183,
+      "recall": 0.4897325692454632,
+      "f1": 0.5857489647294016
+    }
+  },
+  "comparison_to_previous_frozen_public_test": {
+    "previous_model_sha256": "ba7ef0e4dee4d95a3b0f261400632a76165bb074a9e8555a96beb10d4bef60ff",
+    "taco_f1_previous": 0.5114155251,
+    "taco_f1_current": 0.5473041709053916,
+    "rolid_f1_previous": 0.5550426633,
+    "rolid_f1_current": 0.5857489647294016,
+    "interpretation": "Precision and F1 improved in both public domains, but the predeclared recall gate still failed."
+  },
+  "qualification": {
+    "public_validation_improved": true,
+    "public_frozen_test_recall_gate_passed": false,
+    "target_camera_accuracy": "not_run",
+    "hbm_export_recommended_now": false,
+    "authorized_for_autonomous_cleaning": false
+  },
+  "next_valid_accuracy_step": "Collect grouped train/validation/test frames from the final mounted target cameras. Do not reuse these public tests for further tuning."
+}

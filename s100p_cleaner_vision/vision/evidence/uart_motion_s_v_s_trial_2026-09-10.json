@@ -1,0 +1,65 @@
+{
+  "test": "Direct S100P-to-Jetson V/P/S text-protocol motion trial",
+  "timestamp_local_date": "2026-09-10",
+  "physical_motion_observation": "PENDING_USER_CONFIRMATION",
+  "s100p": {
+    "host": "root@192.168.137.10",
+    "port": "/dev/ttyS2",
+    "settings": "115200 8N1 no-flow-control"
+  },
+  "sequence": [
+    {
+      "at_ms": 16.031,
+      "sent": "S\\n",
+      "sent_bytes": 2,
+      "observation_window_seconds": 2.0,
+      "received": [
+        "ACK,S",
+        "4 HEARTBEAT lines"
+      ],
+      "expected_ack_found": true
+    },
+    {
+      "at_ms": 2028.025,
+      "sent": "V,0.05,0.0\\n",
+      "sent_bytes": 11,
+      "observation_window_seconds": 2.0,
+      "received": [
+        "4 HEARTBEAT lines"
+      ],
+      "expected_ack": "ACK,V,0.050000,0.000000",
+      "expected_ack_found": false
+    },
+    {
+      "at_ms": 4040.052,
+      "sent": "S\\n",
+      "sent_bytes": 2,
+      "observation_window_seconds": 3.0,
+      "received": [
+        "ACK,S",
+        "6 HEARTBEAT lines"
+      ],
+      "expected_ack_found": true
+    }
+  ],
+  "uart_counters": {
+    "before": {
+      "tx": 113,
+      "rx": 2025
+    },
+    "after": {
+      "tx": 128,
+      "rx": 2373
+    },
+    "tx_delta": 15,
+    "rx_delta": 348
+  },
+  "result": {
+    "initial_stop_acknowledged": true,
+    "velocity_acknowledged": false,
+    "final_stop_sent": true,
+    "final_stop_acknowledged": true,
+    "heartbeat_lines_received": 14,
+    "interpretation": "The Jetson text receiver recognizes and acknowledges S. The complete V line was transmitted but produced neither ACK nor NACK during its two-second window. The final S was acknowledged. Whether V reached /cmd_vel must be determined from Jetson ROS logs or the user's wheel observation."
+  }
+}

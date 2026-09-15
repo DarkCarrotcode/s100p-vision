@@ -1,0 +1,95 @@
+{
+  "schema": "cleaner.vision-regression-evidence/1.0",
+  "captured_at": "2026-09-10",
+  "scope": "three-camera duplicate-part role binding, HBN fail-closed topology, and route-controller preview",
+  "camera_role_binding": {
+    "source": "operator explicit statement and operator-authorized integrator assignment",
+    "bindings": [
+      {"port": "J2100_A", "part_number": "704001945AA", "role": "front"},
+      {"port": "J2100_B", "part_number": "702000865AA", "role": "front_left"},
+      {"port": "J2100_C", "part_number": "702000865AA", "role": "front_right"}
+    ],
+    "unused_port": "J2100_D",
+    "service_control": "Label both 702000865AA housings and cables left/right before vehicle installation and verify after cable service."
+  },
+  "implementation": {
+    "duplicate_part_number_fix": "camera rig and HBN topology now identify physical instances by channel/port evidence; symmetric camera part numbers may repeat while channel IDs, link ports and VCs remain unique",
+    "new_hbn_state": "physically_bound_unverified preserves an operator role receipt without claiming link, supplier profile or stream qualification",
+    "route_preview": "strict turn/drive/set_cleaner/target_reached/stop validation bridged to existing follow_route opcode 0x0103 with execute=false and dispatch=null"
+  },
+  "target_board": {
+    "host": "root@192.168.137.10",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "production_release_unchanged": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "cleaner_ai_active": true,
+    "cleaner_ai_restarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_restarts": 0,
+    "free_space_gib_approx": 15
+  },
+  "tests": {
+    "host_focused": {
+      "camera_rig": {"ran": 5, "passed": 5},
+      "hbn_camera_topology": {"ran": 8, "passed": 8},
+      "hbn_preflight": {"ran": 9, "passed": 8, "skipped": 1, "skip_reason": "POSIX mode-bit contract runs on board"}
+    },
+    "board_focused": {"ran": 28, "passed": 28, "skipped": 0},
+    "board_full_vision": {"ran": 241, "passed": 239, "skipped": 2, "failed": 0},
+    "section_15_cleaner_ai": {"ran": 17, "passed": 17, "failed": 0},
+    "section_15_semantic": {"scenarios": 8, "errors": 0, "all_preview_only": true, "model_cancel_total_ms": 3336.048},
+    "section_15_audio": {
+      "asr_text": "取消当前任务。",
+      "asr_inference_ms": 160.0,
+      "action": "cancel_task",
+      "opcode": "0x0402",
+      "preview": true,
+      "semantic_total_ms": 3321.087
+    },
+    "section_15_visual_route": {
+      "opcode": "0x0103",
+      "preview": true,
+      "dispatch": null,
+      "outbox_written": false
+    }
+  },
+  "role_bound_preflight": {
+    "gate_passed": false,
+    "three_camera_capture_ready": false,
+    "roles_complete": true,
+    "duplicate_702000865AA_accepted": true,
+    "remaining_failures": [
+      "J2100_A/B/C stable streams are not verified",
+      "three unique GMSL link bindings are not verified",
+      "three unique virtual channel bindings are not verified",
+      "VIN hardware timestamps are not verified",
+      "multi-camera pairing skew has not been measured"
+    ],
+    "live_camera_accessed": false,
+    "map_write_allowed": false,
+    "motion_authorized": false
+  },
+  "candidate_hashes": {
+    "camera_rig.py": "2d1f1119ab0c06d2ebfb31f2b317179274c61ff7a0720110db58c0f037fdf3c0",
+    "hbn_camera_topology.py": "d4195d0f8ae8ee51978e9324ddc7dc4c2af99df425df2b9d75a023f4d1540e63",
+    "hbn_preflight.py": "e6bc72428cbf3cb6c8af6bbeea660706e39c4524d4156058e973d9e3d764bed1",
+    "route_primitive_preview.py": "ca219bfad6dba8eef2c54583bb026aaa0d88f0f06d7dbed54462d118ce5598e1",
+    "role_bound_camera_rig": "8264f13800b99855f1ad4a46409ebf2c9fed6b8b0a839846ff7781cc32e89592",
+    "role_bound_hbn_topology": "3bb8926f575feedf9088f64cdb7aa2501ab2c1da3f27b4c1ba03330db242cc10",
+    "operator_receipt": "9f9ef8bf99b37f53c91a284b25b91455f5dbd5d2a7be1982f6beda5fdb12c7d5"
+  },
+  "hardware_probe_decision": {
+    "requested_probe": "J2100_B / 702000865AA using the single installed LCE IMX623 extra_mode 2 profile",
+    "executed": false,
+    "reason": "The probe performs real SerDes and Sensor configuration writes. Explicit operator authorization for that hardware-writing operation is required before execution.",
+    "planned_bounds": "one port, one known installed profile, no emode sweep, 15-second timeout, no DTS change, no reboot"
+  },
+  "safety": {
+    "production_activation_changed": false,
+    "boot_files_modified": false,
+    "rebooted": false,
+    "unknown_i2c_writes": false,
+    "camera_profile_probe_executed": false,
+    "map_write_allowed": false,
+    "motion_authorized": false
+  }
+}

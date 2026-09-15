@@ -1,0 +1,12 @@
+{
+  "_note": "Public pLitterStreet software smoke projection only. Intrinsics are a scaled illustrative pinhole model, not a calibrated target-vehicle camera and never authorize motion.",
+  "width": 2704,
+  "height": 1520,
+  "fx": 1732.25,
+  "fy": 1732.25,
+  "cx": 1352.0,
+  "cy": 760.0,
+  "camera_height_m": 1.05,
+  "pitch_down_deg": 22.0,
+  "max_ground_range_m": 20.0
+}

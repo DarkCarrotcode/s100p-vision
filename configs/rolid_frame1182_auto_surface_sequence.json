@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp_s": 0.0,
+    "image": "../data/rolid11k_yolo/images/test/20220605231713_000098_Trim_frame1182.jpg",
+    "pose": {"x_m": 0.0, "y_m": 0.0, "yaw_deg": 0.0},
+    "detections": [
+      {
+        "label": "litter",
+        "score": 1.0,
+        "bbox_xyxy": [665.99904, 480.00006, 679.00032, 496.00026]
+      }
+    ]
+  }
+]

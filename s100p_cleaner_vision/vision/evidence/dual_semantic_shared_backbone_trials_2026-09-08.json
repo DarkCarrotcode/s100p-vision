@@ -1,0 +1,39 @@
+{
+  "schema": "cleaner.vision-dual-semantic-shared-backbone-trials/1.0",
+  "date": "2026-09-08",
+  "architecture": "one MobileNetV3-Large backbone with separate leaf and hardscape LR-ASPP heads",
+  "parameter_comparison": {
+    "two_independent_models": 6436616,
+    "shared_backbone_dual_head": 3464664,
+    "parameter_reduction_fraction": 0.4616949217
+  },
+  "independent_leaf_baseline": {
+    "validation_f1": 0.5625754347,
+    "internal_holdout_f1": 0.5016812402
+  },
+  "trial_v1_equal_loss": {
+    "report": "H:\\00000shijue\\output\\training\\goose_dual_leaf_hardscape_lraspp_v1\\report.json",
+    "bytes": 4098,
+    "sha256": "ba4257778f97288ddf72dd18d7a8bd1c28933e399e213ad61430775eea54c2f8",
+    "leaf_validation_f1": 0.5295308613,
+    "leaf_internal_holdout_f1": 0.3875371037,
+    "surface_internal_holdout_f1": 0.9304366784,
+    "accepted": false
+  },
+  "trial_v2_leaf_loss_weight_2": {
+    "report": "H:\\00000shijue\\output\\training\\goose_dual_leaf_hardscape_lraspp_leaf2_v2\\report.json",
+    "bytes": 4134,
+    "sha256": "e7b3117c363f7174ee51962b4210a991b8419854df0edcbba50b83235baa68fe",
+    "leaf_validation_f1": 0.5291019956,
+    "leaf_internal_holdout_f1": 0.4008557624,
+    "surface_internal_holdout_f1": 0.9016615454,
+    "accepted": false
+  },
+  "decision": "Reject both shared-backbone weights because leaf holdout degradation is too large. Do not export or register them as deployment candidates. Preserve separate semantic models and use measured scheduling or future teacher distillation instead of trading away recall.",
+  "qualification": {
+    "shared_model_deployable": false,
+    "hbm_compiled": false,
+    "s100p_measured": false,
+    "motion_authorized": false
+  }
+}

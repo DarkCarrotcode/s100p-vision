@@ -1,0 +1,59 @@
+{
+  "schema": "cleaner.vision-surface-gate-semantic-correction/1.0",
+  "date": "2026-09-08",
+  "problem": {
+    "old_support_sampling": "inside_leaf_polygon",
+    "old_positive_surface_ids": [3, 7, 9, 11, 21, 23, 24, 31],
+    "contradictions": [
+      "A dense leaf patch occludes the road and is label ID 5, so inside-polygon sampling asks a visible-surface model to recognize hidden road.",
+      "GOOSE soil and gravel mean an off-road robot can traverse them, not that a road sweeper should clean construction soil or loose gravel.",
+      "The external 47-frame visual audit found construction soil and grass-related candidates passing the old gate."
+    ]
+  },
+  "correction": {
+    "support_sampling": "outside_polygon_context_ring",
+    "default_ring_fraction": 0.10,
+    "ring_radius_bounds_px": [6, 48],
+    "missing_polygon_policy": "fail_closed_with_zero_probability_and_zero_valid_fraction",
+    "image_border_policy": "out_of_frame_ring_samples_count_as_invalid_context",
+    "hardscape_positive_ids": [3, 7, 9, 11, 21, 23],
+    "hardscape_negative_includes": [5, 24, 31],
+    "production_average_probability_gate_remains": 0.80
+  },
+  "new_dataset": {
+    "path": "H:\\00000shijue\\data\\goose_sweepable_hardscape_context_v2\\conversion_report.json",
+    "bytes": 269783,
+    "sha256": "627520476f4ff133e64c48e72a93021398563d7fb51eb94374f3d86c637bbf6a",
+    "train_images": 250,
+    "validation_images": 32,
+    "sequence_overlap": 0,
+    "content_sha256_overlap": 0
+  },
+  "new_model": {
+    "onnx": "H:\\00000shijue\\models\\s100p\\sanitation_sweepable_hardscape_context_lraspp_384x640.onnx",
+    "bytes": 12875462,
+    "sha256": "3a6a36965722a65a499e4f7c4db3bc59c37d5c8d46886f994773460425fb045d",
+    "onnx_equivalence_passed": true,
+    "threshold_disagreement_pixels": 0,
+    "internal_holdout_f1": 0.9544978146,
+    "internal_holdout_non_sweepable_recall": 0.9903452850
+  },
+  "external_47_frame_diagnostic": {
+    "old_inside_polygon_gate": {"positive_frames": "6/23", "negative_frames": "6/24"},
+    "old_model_context_ring": {"positive_frames": "5/23", "negative_frames": "6/24"},
+    "hardscape_model_context_ring_at_0_65_development_gate": {"positive_frames": "1/23", "negative_frames": "0/24"},
+    "ground_truth_context": {
+      "positive_frames_hardscape_at_least_0_50": "7/23",
+      "positive_frames_hardscape_at_least_0_80": "0/23"
+    },
+    "manual_audit": "The sole accepted hardscape-model prediction is on grass and is unsafe; no positive target-vehicle claim is made."
+  },
+  "qualification": {
+    "software_semantic_contract_corrected": true,
+    "new_model_is_current_candidate": false,
+    "target_vehicle_accuracy": false,
+    "s100p_hbm_validated": false,
+    "map_authorized": false,
+    "motion_authorized": false
+  }
+}

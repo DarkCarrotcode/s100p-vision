@@ -1,0 +1,13 @@
+{
+  "schema": "cleaner.vision-map-class-roles/1.0",
+  "version": "multimodel-template-not-validated-2026-09-08",
+  "candidate_litter_classes": ["litter"],
+  "static_obstacle_classes": ["static_obstacle"],
+  "dynamic_obstacle_classes": ["dynamic_obstacle"],
+  "minimum_position_confidence": 0.70,
+  "maximum_event_age_ms": 250.0,
+  "maximum_abs_ground_z_m": 0.50,
+  "maximum_promoted_position_std_m": 0.25,
+  "require_obstacle_footprints": true,
+  "policy": "TEMPLATE ONLY. Segmented obstacles require same-frame calibrated lower-envelope footprints; bbox center fallback is forbidden. No motion authorization."
+}

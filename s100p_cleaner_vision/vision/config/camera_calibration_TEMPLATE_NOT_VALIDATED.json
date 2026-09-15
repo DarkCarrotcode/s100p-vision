@@ -1,0 +1,27 @@
+{
+  "protocol": "cleaner.camera-ground-calibration/1.0",
+  "source_name": "TEMPLATE_NOT_VALIDATED_DO_NOT_DEPLOY",
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fx": 500.0,
+    "fy": 500.0,
+    "cx": 320.0,
+    "cy": 240.0,
+    "camera_height_m": 0.8,
+    "pitch_down_deg": 30.0,
+    "max_ground_range_m": 10.0
+  },
+  "ground_plane": {
+    "normal_vehicle_xyz": [0.0, 0.0, 1.0],
+    "offset_m": 0.0,
+    "confidence": 0.0,
+    "source": "TEMPLATE_NOT_MEASURED"
+  },
+  "validation": {
+    "mean_error_m": 999.0,
+    "p95_error_m": 999.0,
+    "max_error_m": 999.0,
+    "independent_points": 0
+  }
+}

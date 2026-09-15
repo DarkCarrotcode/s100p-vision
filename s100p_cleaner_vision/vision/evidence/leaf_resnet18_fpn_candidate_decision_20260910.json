@@ -1,0 +1,57 @@
+{
+  "schema": "cleaner.vision-leaf-candidate-decision/1.0",
+  "candidate": "ResNet18-FPN 384x640 Nash-M PTQ-oriented float experiment",
+  "decision": "reject_before_onnx_and_hbm",
+  "reason": "The validation-selected checkpoint and threshold reached public validation F1 0.5301, but sequence-isolated holdout F1 was only 0.1980 with recall 0.1153, worse than the already rejected MobileNetV2-FPN float holdout F1 0.2443.",
+  "bindings": {
+    "dataset_lock_sha256": "44a6e4d35917a52b99f207cb46348ff5e20767676664fccfea3234807064bc00",
+    "training_report_sha256": "8dd7995be24be4d806e79364b43b8496ac3550785b4d0b4cae3b1263f2bc1ca3",
+    "best_checkpoint_sha256": "8fde7c00c0107d4ab555785551af15b3d43e6c7dbd896f1b5863128fb9baf8bb",
+    "last_checkpoint_sha256": "9261ebd2cbaf86397455f2e668e9fbacd797593f0cfa697d0562d4ba2951816e",
+    "training_log_sha256": "0f7bd0eac8dd82b2d9424ae3144bee10dccffe2daab95f59e970dc4803c86b5e",
+    "model_source_sha256": "ba2d4abe40d22715e2031e4b00435b7d6eda00f71a5a6176692cf4e5815d32c2",
+    "training_source_sha256": "dce1094beee079c6081d97307523e87d12bef5ae041fffa348ce4bac2105324b"
+  },
+  "dataset": {
+    "train_images": 250,
+    "validation_images": 15,
+    "sequence_holdout_images": 17,
+    "sequence_overlap": [],
+    "target_vehicle": false
+  },
+  "training": {
+    "parameters": 11491026,
+    "completed_epochs": 27,
+    "best_epoch": 18,
+    "early_stopped": true,
+    "selected_threshold_from_validation_only": 0.4
+  },
+  "float_public_validation": {
+    "precision": 0.49087720981763144,
+    "recall": 0.5760979180637532,
+    "iou": 0.36062217009699776,
+    "f1": 0.5300842188559801,
+    "nontraversable_recall": 0.99617613998757
+  },
+  "float_public_sequence_holdout": {
+    "precision": 0.703307128404153,
+    "recall": 0.11525156548965038,
+    "iou": 0.10990791675392561,
+    "f1": 0.19804871214067207,
+    "nontraversable_recall": 0.998680617509476
+  },
+  "comparison": {
+    "already_rejected_mobilenetv2_fpn_float_holdout_f1": 0.24427914762873318,
+    "resnet18_fpn_relative_f1": 0.8107524410599803,
+    "interpretation": "Standard convolutions avoid the known MobileNetV3 SE conversion issue, but they do not solve public cross-sequence leaf generalization. HBM compilation cannot repair this float-model failure."
+  },
+  "onnx_exported": false,
+  "hbm_compiled": false,
+  "target_vehicle_evidence": false,
+  "annotation_enabled": false,
+  "mapping_enabled": false,
+  "planning_enabled": false,
+  "production_activated": false,
+  "motion_authorized": false,
+  "next_valid_action": "Use correctly initialized live target cameras to collect group-isolated target train/validation/test data. Preserve target test until a threshold and checkpoint are frozen on target validation."
+}

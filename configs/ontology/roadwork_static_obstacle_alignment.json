@@ -1,0 +1,46 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "ROADWork",
+    "homepage": "https://www.cs.cmu.edu/~ILIM/roadwork_dataset/",
+    "license": "Open Data Commons Attribution License v1.0",
+    "license_url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "source_class": {
+    "name": "Cone, Fence, Drum, Barricade, Barrier, Vertical Panel, Tubular Marker, Arrow Board, Work Equipment, Temporary Traffic Control Message Board, Temporary Traffic Control Sign",
+    "definition": "Eleven ROADWork instance-mask classes representing raised roadwork devices, structures or equipment. Bike Lane is excluded as surface context and Other Roadwork Objects is excluded as an ambiguous catch-all.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://github.com/anuragxel/roadwork-dataset",
+      "https://kilthub.cmu.edu/articles/dataset/ROADWork_Data/26093197"
+    ]
+  },
+  "target": {
+    "role": "static_obstacle",
+    "ontology_path": "sanitation_static_obstacle_v1.json",
+    "ontology_sha256": "76531ab896c63a12a6470172fd3b7da999120bf3a22f82f91e65c48860561e2f"
+  },
+  "requested_uses": [
+    "cross_domain_obstacle_pretraining",
+    "obstacle_occupancy_mapping"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-07T10:15:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "The official annotations and repository class definitions align with conservative static obstacle pretraining, but the downloaded validation JSON contains one degenerate zero-width Fence annotation (id 17793), 2,338 training images have no GPS metadata, and the 10.6 GB image archive has not been decode-audited. The source is also a US roadwork dash-camera domain rather than the target low-mounted sweeper domain. Keep it pending until a deterministic filtered manifest and visual/decode audit exist; even then, target-camera validation is required before occupancy mapping use.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "target sweeper static-obstacle accuracy",
+      "motion-authorizing free-space evidence",
+      "target vehicle obstacle occupancy qualification"
+    ]
+  },
+  "sample_audit": {
+    "annotation_archive_sha256": "34d54b0a68648f901ac5f5e095b0e2fa82aa8177e80bb27b28c0f9b92efdde11",
+    "official_repository_commit": "f32fd3ce00acf379862d6e6abd10a015c534644b",
+    "official_montage_scenes_reviewed": 3,
+    "full_resolution_archive_downloaded": false,
+    "notes": "Official montage visibly supports cone, drum, tubular-marker, barrier, sign, work-vehicle and worker semantics. This is qualitative evidence only."
+  }
+}

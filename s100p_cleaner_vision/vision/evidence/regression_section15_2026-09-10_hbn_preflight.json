@@ -1,0 +1,93 @@
+{
+  "schema": "cleaner.vision-section15-regression/1.1",
+  "captured_at": "2026-09-10",
+  "scope": "post HBN frame IPC, strict camera topology and fail-closed service preflight",
+  "connection": {
+    "transport": "USB RNDIS SSH",
+    "board": "root@192.168.137.10:22",
+    "public_key_authentication": true,
+    "verified": true
+  },
+  "hbn_candidate": {
+    "release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "focused_tests": {"passed": 22, "failed": 0},
+    "full_tests": {"passed": 212, "failed": 0, "skipped": 3},
+    "native_writer_unit_test": "pass",
+    "native_python_pipe_frames": 2,
+    "native_python_af_unix_frames": 2,
+    "af_unix_socket_mode": "0600",
+    "preflight_audit_exit": 0,
+    "preflight_capture_exit": 2,
+    "preflight_capture_gate_passed": false,
+    "live_camera_accessed": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "evidence_sha256": "cc31f32a6df1f0833dafa0f21b8101f52a1ec21e2eaa947b4e008359b91d5785"
+  },
+  "section_15_1_board_unit_tests": {
+    "result": "pass",
+    "passed": 17,
+    "failed": 0
+  },
+  "section_15_2_health": {
+    "status": "ok",
+    "sensevoice_ready": true,
+    "sensevoice_model": "SenseVoiceSmall-int8",
+    "qwen_ready": true,
+    "qwen_model": "Qwen2.5-1.5B-Instruct-q8-S100P",
+    "startup_errors": {},
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0
+  },
+  "section_15_3_semantic": {
+    "result": "pass",
+    "scenarios": 8,
+    "errors_empty": 8,
+    "preview_only": 8,
+    "qwen_model_scenario": {
+      "prefill_tps": 1946.77,
+      "decode_tps": 21.54,
+      "total_ms": 3328.05
+    }
+  },
+  "section_15_4_audio_to_lower_envelope": {
+    "result": "pass",
+    "asr_text": "取消当前任务。",
+    "asr_inference_ms": 160.1,
+    "asr_rtf": 0.0713,
+    "semantic_total_ms": 3336.092,
+    "semantic_decode_tps": 21.51,
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0402",
+    "preview": true
+  },
+  "section_15_5_visual_to_action_preview_contract": {
+    "result": "pass_board_integrated_test_not_skipped",
+    "test": "tests.test_preview_bridge.PreviewBridgeTests.test_existing_cleaner_ai_builds_only_0102_preview",
+    "pythonpath": ".:/opt/cleaner-ai/current:/opt/cleaner-ai/python",
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0102",
+    "preview": true,
+    "dispatch": null,
+    "outbox_created": false,
+    "live_visual_service_deployed": false
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "candidate_activated": false,
+    "hbn_systemd_drop_in_installed": false,
+    "board_root_free_bytes": 16001036288
+  },
+  "qualification": {
+    "existing_services_regressed": true,
+    "camera_mode_bound_to_physical_part": false,
+    "camera_stream_verified": false,
+    "camera_intrinsics_available": false,
+    "three_camera_live_scheduler_verified": false,
+    "production_activated": false,
+    "motion_authorized": false
+  }
+}

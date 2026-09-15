@@ -1,0 +1,62 @@
+{
+  "schema": "cleaner.integration-evidence/1.0",
+  "created_at_local": "2026-09-10",
+  "scope": "four-camera role binding and fail-closed Jetson-Orin-Nano to RDK-S100P UART bridge",
+  "camera_binding": {
+    "J2100_A": {"part_number": "704001945AA", "role": "front"},
+    "J2100_B": {"part_number": "702000865AA", "role": "front_left"},
+    "J2100_C": {"part_number": "702000865AA", "role": "front_right"},
+    "J2100_D": {"part_number": "704001942AA", "role": "rear"},
+    "live_stream_validated": false,
+    "rear_sensor_profile_inferred": false
+  },
+  "interboard": {
+    "release": "/opt/cleaner-interboard/releases/20260910_uart_4cam_001",
+    "current": "/opt/cleaner-interboard/releases/20260910_uart_4cam_001",
+    "service_enabled": false,
+    "service_active": false,
+    "device": "/dev/ttyS2",
+    "baud": 115200,
+    "preflight": {
+      "exists": true,
+      "character_device": true,
+      "console_conflict": false,
+      "kernel_uart_registered": false,
+      "ready": false
+    },
+    "cleaner_ai_modified": false,
+    "motion_authorized": false
+  },
+  "deployment": {
+    "candidate": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "production_link": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "backup": "/opt/cleaner-vision/backups/20260910_pre_4cam_uart"
+  },
+  "regression": {
+    "candidate_pytest": {"passed": 309, "skipped": 4, "failed": 0},
+    "cleaner_ai_unittest": {"passed": 17, "failed": 0},
+    "semantic_cases": {"passed": 8, "errors": 0, "preview_only": true},
+    "audio_cancel": {
+      "text": "取消当前任务。",
+      "action": "cancel_task",
+      "opcode": "0x0402",
+      "preview": true
+    },
+    "vision_action_preview": {"passed": 9, "skipped": 2, "failed": 0},
+    "cleaner_ai_health": "ok",
+    "cleaner_ai_restarts": 0
+  },
+  "files": [
+    {"path": "cleaner_vision/interboard_protocol.py", "sha256": "c166ffdb4590d867076b8724b5df89799e9119dda7cfb23765904ea8d464a0b5"},
+    {"path": "cleaner_vision/interboard_bridge.py", "sha256": "55fe8cfb22164cda59bab35374c8616935cb29e1771812476387886743063e56"},
+    {"path": "cleaner_vision/hbn_camera_topology.py", "sha256": "03ccc316e03df53793cfc38ffb5ccd7facfc6cc45e626880dcddd08b71057262"},
+    {"path": "cleaner_vision/multi_camera_scheduler.py", "sha256": "a8e4b89e37d24e16a4e08bd3b458db9e28cdded751e6702211925ae19566b9fc"},
+    {"path": "config/exeed_hbn_topology_ROLE_BOUND_NOT_STREAM_VALIDATED_20260910.json", "sha256": "9386b9e0ef7f76253f52a071f11d7fb1681cf1c04067afe9c4ec4f14b442ae2a"},
+    {"path": "config/exeed_four_camera_rig_ROLE_BOUND_NOT_STREAM_VALIDATED_20260910.json", "sha256": "37a213e124bbb0c842a5ff49676608349abe56fab8c6e5f11f66449e3573f80c"},
+    {"path": "systemd/cleaner-interboard.service", "sha256": "3d0e4733883469e78ce1fd5d7f00bf5885628f1dedeb5df0439420672d928dde"},
+    {"path": "docs/JETSON_S100P_UART.md", "sha256": "b76e6b6e625e351df2a2611570e2d926ff7136af5d5eb64e0989be7c74cfe79d"}
+  ],
+  "remaining_physical_gate": "power off both boards, set S100P SW6 40-PIN selector to UART2, enable uart@394C0000 in the matching RDK OS 4.0.5 device tree, reboot only with explicit authorization, then loopback-test both boards before cross-connecting",
+  "map_write_allowed": false,
+  "motion_authorized": false
+}

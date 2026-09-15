@@ -1,0 +1,46 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "DETECT LEAVES (Zenodo 20090333)",
+    "homepage": "https://zenodo.org/records/20090333",
+    "license": "No dataset license displayed on the official Zenodo record at review time",
+    "license_url": "https://zenodo.org/records/20090333"
+  },
+  "source_class": {
+    "name": "leaf",
+    "definition": "Individual botanical leaf blades drawn from grapevine, cotton and other plant morphology collections; the publisher describes blade and vein annotation, cultivar/species metadata, specimen-oriented processing and full 360-degree rotation augmentation.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://zenodo.org/records/20090333"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "leaf_search_detection",
+    "leaf_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "rejected",
+    "reviewed_at": "2026-09-07T16:30:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "The official record defines a botanical morphology task over individual plant leaf blades and veins, not detached fallen leaves located on sweepable road surfaces. The record also displays no dataset license at review time. Domain appearance, camera geometry, hard negatives and target ontology are therefore incompatible with sanitation leaf claims even though polygon masks and nano segmentation weights are available.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "sanitation fallen-leaf training source",
+      "road-surface leaf segmentation",
+      "target-vehicle accuracy",
+      "production deployment readiness"
+    ]
+  },
+  "sample_audit": {
+    "positive_images_reviewed": 0,
+    "negative_images_reviewed": 0,
+    "official_archive_size_gb": 9.6,
+    "official_training_split_method": "random 80/10/10 after heterogeneous botanical dataset consolidation",
+    "notes": "Official record metadata and methodology were reviewed. No archive was downloaded because the published source ontology is already incompatible with the sanitation target and no data license is displayed."
+  }
+}

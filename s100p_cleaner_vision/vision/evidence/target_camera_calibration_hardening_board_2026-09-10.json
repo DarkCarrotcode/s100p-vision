@@ -1,0 +1,153 @@
+{
+  "schema": "cleaner.vision-evidence/1.0",
+  "date": "2026-09-10",
+  "scope": "candidate-only calibration hardening, camera role binding and section-15 regression",
+  "camera_role_binding": {
+    "operator_decision": true,
+    "ports": [
+      {
+        "port": "J2100_A",
+        "part_number": "704001945AA",
+        "role": "front",
+        "status": "operator-confirmed"
+      },
+      {
+        "port": "J2100_B",
+        "part_number": "702000865AA",
+        "role": "front_left",
+        "status": "operator-authorized logical assignment"
+      },
+      {
+        "port": "J2100_C",
+        "part_number": "702000865AA",
+        "role": "front_right",
+        "status": "operator-authorized logical assignment"
+      }
+    ],
+    "unused_port": "J2100_D",
+    "service_control": "Durably label both identical 702000865AA camera housings and both cable ends before vehicle installation. Swapping B and C invalidates their extrinsics."
+  },
+  "deployment": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "production_changed": false,
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0
+  },
+  "calibration_hardening": {
+    "intrinsics": [
+      "Brown-Conrady and OpenCV fisheye models remain supported",
+      "fit and validation directories must be disjoint",
+      "duplicate image content is rejected within either split and across splits even after file rename",
+      "an existing report or deployable rectification sibling fails before input processing",
+      "only reviewed target_vehicle evidence passing numerical and coverage gates publishes a rectification file"
+    ],
+    "ground_extrinsics": [
+      "input schema upgraded to cleaner.ground-control-calibration-input/1.1",
+      "hand-entered fx/fy/cx/cy are no longer accepted",
+      "the tool loads a qualified cleaner.camera-rectification/1.0 artifact and verifies its exact SHA-256",
+      "rectification camera_id must equal the ground-control camera_id",
+      "the rectified image size and matrix are the only intrinsics supplied to planar PnP",
+      "published camera output records the rectification SHA-256 and immutable report SHA-256",
+      "all reports keep map_write_allowed=false and motion_authorized=false"
+    ],
+    "candidate_sha256": {
+      "cleaner_vision/ground_extrinsics_calibration.py": "34c30aa2adf63fffaaf6d4e5cfa0fbdeed2fb5389a4030fc0b37ae927a6699b9",
+      "cleaner_vision/intrinsic_calibration.py": "d9c19bda0a3df70d75184282e40ce4043acda1adf85e1f8a182fd4c28974054c"
+    },
+    "rollback_backup": "/opt/cleaner-vision/backups/20260910_pre_calibration_hardening"
+  },
+  "board_tests": {
+    "focused_calibration": {
+      "ran": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "candidate_full": {
+      "ran": 256,
+      "passed": 252,
+      "failed": 0,
+      "skipped": 4,
+      "seconds": 5.070
+    },
+    "cleaner_ai_section_15_1": {
+      "ran": 17,
+      "passed": 17,
+      "failed": 0,
+      "seconds": 0.022
+    },
+    "vision_action_preview_section_15_5": {
+      "ran": 11,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 2,
+      "covered": [
+        "leaf polygon to stable target and obstacle-aware energy route",
+        "clean_point to cleaner.lower-command/1.0 opcode 0x0102 preview",
+        "route primitives to opcode 0x0103 preview",
+        "preview=true, dispatch=null, execute=false, confirmed=false",
+        "route identity, map revision and tamper rejection"
+      ]
+    }
+  },
+  "section_15_runtime": {
+    "health": {
+      "status": "ok",
+      "asr_ready": true,
+      "asr_model": "SenseVoiceSmall-int8",
+      "semantic_ready": true,
+      "semantic_model": "Qwen2.5-1.5B-Instruct-q8-S100P",
+      "startup_errors": {}
+    },
+    "semantic": {
+      "scenarios": 8,
+      "all_errors_empty": true,
+      "all_preview_only": true,
+      "qwen_measured_total_ms": 3322.272
+    },
+    "audio_to_lower_preview": {
+      "recognized_text": "取消当前任务。",
+      "asr_inference_ms": 160.8,
+      "rtf": 0.0716,
+      "action": "cancel_task",
+      "protocol": "cleaner.lower-command/1.0",
+      "opcode": "0x0402",
+      "preview": true
+    }
+  },
+  "read_only_camera_inventory_after_replug": {
+    "hbn_modules_loaded": true,
+    "video_nodes": 0,
+    "media_nodes": 0,
+    "v4l_subdev_nodes": 0,
+    "new_kernel_camera_events": [],
+    "filesystem_available": "15G",
+    "interpretation": "The proprietary HBN camera stack is present, but replug alone does not create V4L2 nodes or prove any stream. A bounded supplier-profile initialization is still required before a real frame can be tested."
+  },
+  "camera_preflight": {
+    "role_bound_topology_audit_passed": true,
+    "j2100_b_probe_gate_passed": false,
+    "failure": "J2100_B is not verified for an explicit supplier-profile probe",
+    "live_camera_accessed": false,
+    "topology_sha256": "3bb8926f575feedf9088f64cdb7aa2501ab2c1da3f27b4c1ba03330db242cc10",
+    "catalog_sha256": "ef72289fff55f9ecab7f635f9e4052a6c7c5a5636c787eae7cd630c74726e628"
+  },
+  "host_space_transfer": {
+    "host_duplicate": "H:\\00000shijue\\rolid_val_only.tar.gz",
+    "host_duplicate_present": false,
+    "verified_board_copy": "/opt/cleaner-vision/incoming/rolid_val_only.tar.gz",
+    "board_copy_sha256": "a9099e14104571b8c6063545167662ac6ea3a03f5779a69395eec71b6f3672fb"
+  },
+  "safety_state": {
+    "camera_register_write_performed_in_this_step": false,
+    "camera_stream_claimed": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "rebooted": false,
+    "flashed": false
+  },
+  "next_bounded_hardware_step": "With explicit operator authorization, try exactly one LCE IMX623 extra_mode=2 supplier-profile initialization on J2100_B/702000865AA for at most 15 seconds; do not enumerate modes, edit DTS, reboot, or authorize motion, and stop after the first failure for log analysis."
+}

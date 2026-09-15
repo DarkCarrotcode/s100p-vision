@@ -1,0 +1,23 @@
+{
+  "schema": "sanitation-target-ontology/1",
+  "role": "leaf",
+  "canonical_name": "fallen_leaf_litter",
+  "definition": "Detached or fallen plant leaves lying on a traversable ground surface and intended to be collected by the sweeper.",
+  "include": [
+    "single detached leaves on pavement or road surface",
+    "piles or continuous cover of detached leaves on traversable ground",
+    "wet fallen leaves when they remain physically sweepable"
+  ],
+  "exclude": [
+    "leaves attached to trees, bushes, crops, grass or other living vegetation",
+    "tree canopy, roadside vegetation and landscaped planting beds",
+    "non-traversable vegetation outside the cleaning surface",
+    "standing water, shadows, road markings and soil without detached leaves"
+  ],
+  "required_annotation_uses": {
+    "leaf_search_detection": ["box", "polygon", "semantic_mask", "instance_mask"],
+    "leaf_coverage_segmentation": ["polygon", "semantic_mask", "instance_mask"],
+    "fallen_leaf_patch_pretraining": ["polygon", "semantic_mask", "instance_mask"]
+  },
+  "operational_note": "Only pixels on the sweepable ground surface contribute to coverage planning. Living vegetation must never create a cleaning target. The fallen_leaf_patch_pretraining use is narrower than release training: it may seed coverage features, but cannot by itself qualify single-leaf recall, target-vehicle accuracy, deployment, or motion."
+}

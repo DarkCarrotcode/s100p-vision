@@ -1,0 +1,12 @@
+{
+  "_note": "Legacy centered/no-roll/no-yaw example only. Production should use versioned output from tools/calibrate_camera_ground.py.",
+  "width": 1280,
+  "height": 720,
+  "fx": 820.0,
+  "fy": 820.0,
+  "cx": 640.0,
+  "cy": 360.0,
+  "camera_height_m": 1.05,
+  "pitch_down_deg": 22.0,
+  "max_ground_range_m": 20.0
+}

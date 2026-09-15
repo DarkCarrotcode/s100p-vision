@@ -1,0 +1,54 @@
+{
+  "protocol": "cleaner.hbn-camera-topology/1.0",
+  "topology_id": "exeed_s100p_945_front_865_left_right_942_rear_20260910",
+  "catalog": {"path": "installed_camera_extra_modes_20260910.json", "sha256": "ef72289fff55f9ecab7f635f9e4052a6c7c5a5636c787eae7cd630c74726e628"},
+  "ports": [
+    {
+      "port": "J2100_A", "connection_status": "connected_bound",
+      "part_number": "704001945AA", "assigned_role": "front",
+      "physical_mapping_evidence": "operator confirmed J2100_A=704001945AA=front on 2026-09-10",
+      "serializer": "MAX96717F Rev6 DEV_ID 0xC8",
+      "sensor_plugin": null, "extra_mode": null, "mode_name": null,
+      "profile_evidence": null, "link_port": null, "virtual_channel": null,
+      "native_input_format": null, "normalized_output_format": null,
+      "width": null, "height": null, "fps": null,
+      "qualification": {"electrical_link_verified": true, "physical_mapping_verified": true, "supplier_profile_verified": false, "stable_stream_verified": false}
+    },
+    {
+      "port": "J2100_B", "connection_status": "physically_bound_unverified",
+      "part_number": "702000865AA", "assigned_role": "front_left",
+      "physical_mapping_evidence": "operator authorized logical assignment J2100_B=front_left on 2026-09-10",
+      "serializer": null, "sensor_plugin": null, "extra_mode": null, "mode_name": null,
+      "profile_evidence": null, "link_port": null, "virtual_channel": null,
+      "native_input_format": null, "normalized_output_format": null,
+      "width": null, "height": null, "fps": null,
+      "qualification": {"electrical_link_verified": false, "physical_mapping_verified": false, "supplier_profile_verified": false, "stable_stream_verified": false}
+    },
+    {
+      "port": "J2100_C", "connection_status": "physically_bound_unverified",
+      "part_number": "702000865AA", "assigned_role": "front_right",
+      "physical_mapping_evidence": "operator authorized logical assignment J2100_C=front_right on 2026-09-10",
+      "serializer": null, "sensor_plugin": null, "extra_mode": null, "mode_name": null,
+      "profile_evidence": null, "link_port": null, "virtual_channel": null,
+      "native_input_format": null, "normalized_output_format": null,
+      "width": null, "height": null, "fps": null,
+      "qualification": {"electrical_link_verified": false, "physical_mapping_verified": false, "supplier_profile_verified": false, "stable_stream_verified": false}
+    },
+    {
+      "port": "J2100_D", "connection_status": "physically_bound_unverified",
+      "part_number": "704001942AA", "assigned_role": "rear",
+      "physical_mapping_evidence": "operator confirmed fourth 704001942AA camera as rear on J2100_D on 2026-09-10",
+      "serializer": null, "sensor_plugin": null, "extra_mode": null, "mode_name": null,
+      "profile_evidence": null, "link_port": null, "virtual_channel": null,
+      "native_input_format": null, "normalized_output_format": null,
+      "width": null, "height": null, "fps": null,
+      "qualification": {"electrical_link_verified": false, "physical_mapping_verified": false, "supplier_profile_verified": false, "stable_stream_verified": false}
+    }
+  ],
+  "synchronization": {"timestamp_source": "unresolved", "hardware_fsync_verified": false, "maximum_pairing_skew_ms": null},
+  "notes": [
+    "Role binding is operator-authorized; capture remains closed.",
+    "B/C/D link lock, all sensor profiles, VC routing, streams and synchronization are unresolved.",
+    "J2100_D is physically bound to rear 704001942AA; this does not claim ISX031 identity or a working stream."
+  ]
+}

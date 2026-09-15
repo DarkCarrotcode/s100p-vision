@@ -1,0 +1,52 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "share2code99/leaf_detection_yolo11_c3k2_faster_cglu",
+    "homepage": "https://github.com/share2code99/leaf_detection_yolo11_c3k2_faster_cglu",
+    "license": "repository has no LICENSE; README's public-domain assertion is not accompanied by source artifact terms",
+    "license_url": "https://github.com/share2code99/leaf_detection_yolo11_c3k2_faster_cglu"
+  },
+  "source_class": {
+    "name": "leaf",
+    "definition": "README claims a road fallen-leaf dataset on concrete and asphalt, but the repository contains only rendered example/result images and prose.",
+    "annotation_type": "box",
+    "evidence_urls": [
+      "https://github.com/share2code99/leaf_detection_yolo11_c3k2_faster_cglu",
+      "https://kdocs.cn/l/cszuIiCKVNis"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "leaf_search_detection"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-07T20:30:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "Commit 9e8b1a7 has 18 non-git files: six apparent result/example images plus diagrams and Markdown, but no Python implementation, YOLO labels, dataset YAML, weights or LICENSE. The text inconsistently claims 408 and 5000 images and points to the same KDocs URL as Qunmasj-Vision-Studio/Fallen_leaf218. Its quoted metrics and public-domain statement are not independently reproducible or tied to downloadable data bytes.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "downloadable open dataset",
+      "reproduced 0.923 mAP result",
+      "qualified sanitation fallen-leaf training source",
+      "commercial or production readiness"
+    ]
+  },
+  "sample_audit": {
+    "repository_commit": "9e8b1a78e9efd68b9564e6086989811a3bf5fb1e",
+    "non_git_files": 18,
+    "apparent_sample_or_result_images": 6,
+    "python_files": 0,
+    "yolo_label_files": 0,
+    "dataset_yaml_files": 0,
+    "weight_files": 0,
+    "license_files": 0,
+    "positive_images_reviewed": 0,
+    "negative_images_reviewed": 0,
+    "notes": "Rendered effect images are not source image/annotation pairs and were excluded from semantic sample counts."
+  }
+}

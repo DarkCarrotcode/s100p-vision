@@ -1,0 +1,160 @@
+{
+  "schema": "cleaner.vision-plitterstreet-hbm-candidate-comparison/2.0",
+  "status": "research_only_not_deployment_eligible",
+  "scope": "Public pLitterStreet four-class refinement candidates for flat paved sanitation scenes. These models are not obstacle-safety sources and cannot authorize cleaning or motion.",
+  "classes": [
+    "candidate_plastic",
+    "candidate_pile",
+    "candidate_face_mask",
+    "bin"
+  ],
+  "dataset": {
+    "yaml_sha256": "cd73c21789640bf0ecabece70eb9ad04e940e3cbaf51519b4f80040640019cce",
+    "report_sha256": "21bc1096c9916a63227c343a14529b11e4191dbd0aa5a29b7996c1f4931fd567",
+    "validation_images": 46,
+    "validation_instances": 151,
+    "test_images": 30,
+    "test_instances": 87,
+    "test_policy": "Each pre-existing candidate used validation-selected thresholds for one frozen test evaluation. Post-test tuning is prohibited."
+  },
+  "quantization": {
+    "target": "nash-m",
+    "input": "NV12",
+    "optimization_level": "O2",
+    "calibration_type": "default",
+    "selected_method": "max-percentile=0.99995",
+    "calibration_images": 40,
+    "calibration_split": "train_only",
+    "calibration_manifest_sha256": "212eb1b2a75bb7ba7e227c0e3b9d7f30bb32fc7af6bef547b0f33ed2c9e2f8a3",
+    "letterbox_pad_value": 127
+  },
+  "candidates": {
+    "640": {
+      "source_onnx_sha256": "8e210c7205be1886f30104a8079f56ba566e68dac80bd293e193c28f824cdde1",
+      "hbm_path": "/opt/cleaner-vision/models/plitterstreet_candidate_yolo11n_640_default_nv12.hbm",
+      "hbm_sha256": "0bace0a1cf76fe1812ad4fcac26e5c0c3ae64c4d96672d6dde14a636b73b7e3b",
+      "validation": {
+        "thresholds": {
+          "candidate_plastic": 0.12,
+          "candidate_pile": 0.49,
+          "candidate_face_mask": 0.24,
+          "bin": 0.54
+        },
+        "all_recall_constraints_met": true,
+        "micro": {
+          "precision": 0.5337837837837838,
+          "recall": 0.5231788079470199,
+          "f1": 0.5284280936454849
+        },
+        "effective_fps": 25.121,
+        "report": "evidence/plitterstreet_candidate_hbm_default_validation_thresholds_v2.json",
+        "report_sha256": "6650ccfdeef67b525e0aea07345ad5d57b321610c18c88f7689c9f5fcc96f6c6",
+        "predictions": "evidence/plitterstreet_candidate_hbm_default_validation_predictions_v2.jsonl",
+        "predictions_sha256": "df1cb7849fa81ef63cfe45774197137f7f2916a539cf7e3fcc8eb47fecee6bdb"
+      },
+      "frozen_test": {
+        "micro": {
+          "tp": 33,
+          "fp": 62,
+          "fn": 54,
+          "precision": 0.3473684210526316,
+          "recall": 0.3793103448275862,
+          "f1": 0.3626373626373626
+        },
+        "effective_fps": 23.0541114769649,
+        "report": "evidence/plitterstreet_candidate_hbm_default_frozen_test_v2.json",
+        "report_sha256": "56db87c1102b6e73ba362e4f0bebd75ed80d26b0ad2aba986feeccfcfec92969",
+        "predictions": "evidence/plitterstreet_candidate_hbm_default_frozen_test_predictions_v2.jsonl",
+        "predictions_sha256": "2005f2f688fd48ef5fc4573b53b68858bbe36180a3163b1f3a4bc2596da3d099"
+      },
+      "decision": "rejected_for_runtime_refinement_due_to_weak_frozen_test"
+    },
+    "960": {
+      "source_onnx_sha256": "107cc94c4c5e9965fed9957530ea61ca724fb046d53c8e792d6764b7a8754a71",
+      "hbm_path": "/opt/cleaner-vision/models/plitterstreet_candidate_yolo11n_960_default_nv12.hbm",
+      "hbm_sha256": "e5e7c3ee245b48419f24ef7164f4f6d3ec6b3a1d57b5067c58f7caaef9824110",
+      "compiler_estimate_not_board_end_to_end": {
+        "fps": 768.31,
+        "latency_us": 1301.6,
+        "ddr_bytes": 25317440
+      },
+      "quantized_output_cosine": {
+        "output0": 0.999446,
+        "478": 0.977447,
+        "492": 0.999377,
+        "500": 0.983333,
+        "514": 0.999232,
+        "522": 0.987629
+      },
+      "validation": {
+        "thresholds": {
+          "candidate_plastic": 0.16,
+          "candidate_pile": 0.8,
+          "candidate_face_mask": 0.31,
+          "bin": 0.73
+        },
+        "all_recall_constraints_met": true,
+        "micro": {
+          "precision": 0.5225806451612903,
+          "recall": 0.5364238410596026,
+          "f1": 0.5294117647058824
+        },
+        "effective_fps": 22.16773964751198,
+        "report": "evidence/plitterstreet_candidate_960_hbm_default_validation_thresholds_v1.json",
+        "report_sha256": "2b02e4dc87a6e50a5b76b98a39a9820e3f46ddc817205dab157627beaab3499b",
+        "predictions": "evidence/plitterstreet_candidate_960_hbm_default_validation_predictions_v1.jsonl",
+        "predictions_sha256": "fa2db70975947ec4c0145fd5396fd006c7b25de1ccf6dca472887e70d3857133"
+      },
+      "frozen_test": {
+        "micro": {
+          "tp": 40,
+          "fp": 70,
+          "fn": 47,
+          "precision": 0.36363636363636365,
+          "recall": 0.45977011494252873,
+          "f1": 0.40609137055837563
+        },
+        "effective_fps": 21.6814687258184,
+        "report": "evidence/plitterstreet_candidate_960_hbm_default_frozen_test_v1.json",
+        "report_sha256": "5dd982e4a1455c629682f2ff15b7fd81a3969509d65b3f8b9f708cd347421d20",
+        "predictions": "evidence/plitterstreet_candidate_960_hbm_default_frozen_test_predictions_v1.jsonl",
+        "predictions_sha256": "b601ba888eced489a32d8209cf325c1b91a16f6a1aa352b008fc1d8f6545aaf3"
+      },
+      "active_qwen_benchmark": {
+        "iterations": 100,
+        "loop_fps": 21.28815396670129,
+        "total_mean_ms": 46.414764999999996,
+        "total_p99_ms": 46.909525,
+        "bpu_inference_mean_ms": 2.92862375,
+        "qwen_process_present_before_and_after": true,
+        "evidence": "evidence/plitterstreet_candidate_960_hbm_active_qwen_benchmark_v1.json",
+        "evidence_sha256": "02ad19c0438c3716eca69e273bc2ad9a97b38673e458d47b3dd7bdd978561a34"
+      },
+      "decision": "retain_only_as_low_rate_non_safety_research_candidate"
+    }
+  },
+  "comparison": {
+    "validation_f1_gain_960_minus_640": 0.0009836710603975,
+    "frozen_test_f1_gain_960_minus_640": 0.04345400792101303,
+    "conclusion": "960 improves held-out recall and F1 but remains too weak for autonomous cleaning target promotion. The small validation gain does not justify putting it in the continuous obstacle-critical path."
+  },
+  "flat_ground_runtime_policy": {
+    "obstacle_pipeline_unchanged": true,
+    "obstacle_priority_higher_than_litter_refinement": true,
+    "run_960_continuously": false,
+    "run_960_as_optional_low_rate_refinement": false,
+    "reason_optional_refinement_is_disabled": "No target-camera validation and frozen public test precision/recall are insufficient.",
+    "complex_surface_semantics_required": false
+  },
+  "decision": {
+    "active_service_registered": false,
+    "scheduled_in_flat_ground_pipeline": false,
+    "map_write_allowed": false,
+    "bin_obstacle_write_allowed": false,
+    "cleaning_target_promotion_allowed": false,
+    "target_vehicle_qualified": false,
+    "deployment_eligible": false,
+    "post_test_tuning_allowed": false,
+    "motion_authorized": false
+  }
+}

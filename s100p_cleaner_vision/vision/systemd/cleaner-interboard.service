@@ -1,0 +1,31 @@
+[Unit]
+Description=Jetson to S100P fail-closed UART bridge
+After=cleaner-ai.service
+Requires=cleaner-ai.service
+ConditionPathExists=/dev/ttyS2
+
+[Service]
+Type=simple
+User=cleaner-ai
+Group=cleaner-ai
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/cleaner-interboard/current
+Environment=PYTHONPATH=/opt/cleaner-interboard/current
+EnvironmentFile=/etc/cleaner-ai.env
+EnvironmentFile=/etc/cleaner-interboard.env
+ExecStartPre=/usr/bin/python3 -m cleaner_vision.interboard_bridge --preflight-only
+ExecStart=/usr/bin/python3 -m cleaner_vision.interboard_bridge
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

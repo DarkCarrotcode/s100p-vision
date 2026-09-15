@@ -1,0 +1,87 @@
+{
+  "schema": "cleaner.vision-optional-model-candidate/1.0",
+  "role": "leaf_coverage",
+  "status": "hbm_interface_passed_public_int8_accuracy_failed_not_deployable",
+  "task": "semantic_binary",
+  "classes": ["background", "fallen_leaf_patch"],
+  "architecture": "MobileNetV2 ImageNet backbone plus Conv/BN/ReLU FPN decoder; no squeeze-excitation or hard-swish",
+  "parameters": 2486450,
+  "input_shape_nchw": [1, 3, 384, 640],
+  "outputs": 1,
+  "training": {
+    "report": "H:\\00000shijue\\output\\training\\goose_leaf_mnv2_fpn_ptq_v1\\report.json",
+    "report_sha256": "e46541cd38f260767d30494e16038327f7e68f611759b65a648cdc32084a474b",
+    "best_checkpoint": "H:\\00000shijue\\output\\training\\goose_leaf_mnv2_fpn_ptq_v1\\best.pt",
+    "best_checkpoint_sha256": "e81964b064c8e55bb82506fd97a0c85e6f4ba4ebc84132482d2f39d1318f39a4",
+    "best_epoch": 33,
+    "dataset_lock_sha256": "44a6e4d35917a52b99f207cb46348ff5e20767676664fccfea3234807064bc00",
+    "sequence_overlap": [],
+    "frozen_threshold": 0.7,
+    "float_public_validation_f1": 0.4375359588127018,
+    "float_public_sequence_holdout_f1": 0.24427914762873318,
+    "target_vehicle_data": false
+  },
+  "onnx": {
+    "path": "H:\\00000shijue\\models\\s100p\\sanitation_leaf_coverage_mnv2_fpn_384x640.onnx",
+    "bytes": 9920472,
+    "sha256": "6bd887d9afde713f2471c27d7eb3eae31913119689fc5b42a302c5640dd25d43",
+    "verification_sha256": "6e65104948f63fe61f907818066ec0d5d30ba39281bcfd1f53598f7826215cc7",
+    "samples": 12,
+    "maximum_abs_logit_error": 0.00013446807861328125,
+    "maximum_abs_leaf_probability_error": 0.000013649463653564453,
+    "threshold_disagreement_pixels": 0,
+    "strict_initial_gate_retained": {
+      "report": "models/s100p/sanitation_leaf_coverage_mnv2_fpn_384x640.failed_strict_fp_gate.onnx.verification.json",
+      "report_sha256": "be21d954e8f7d9f74d1bbaa02c6ee5961905c516c6cacc5c79fde47b53d59aa",
+      "reason": "initial 1e-4 logit and 1e-5 probability tolerances were slightly exceeded; the artifact was retained rather than overwritten"
+    }
+  },
+  "hbm_interface_candidate": {
+    "board_path": "/opt/cleaner-vision/releases/20260909_vision_022/models/sanitation_leaf_coverage_mnv2_fpn_384x640_nv12.hbm",
+    "bytes": 5516464,
+    "sha256": "3afe4f85bbdf03e396fa1603e50245519493afee19e77e537199e0d1565de039",
+    "toolchain": {"hb_compile": "3.5.3", "hbdk": "4.7.5", "hmct": "2.6.5", "march": "nash-m"},
+    "inputs": [[1, 384, 640, 1], [1, 192, 320, 2]],
+    "output": [1, 2, 384, 640],
+    "compiler_estimate_not_board_fps": {
+      "latency_us": 407.9,
+      "fps": 2451.43,
+      "ddr_bytes": 8108288,
+      "minimum_memory_bytes": 8342704
+    }
+  },
+  "board_public_int8_evaluation": {
+    "evidence": "evidence/leaf_mnv2_fpn_hbm_public_evaluation_20260910.json",
+    "evidence_sha256": "7774db339b8d88266359838c5bcc886f47119a77b8d4c356846999d16dd95103",
+    "fixed_threshold": 0.7,
+    "validation": {"images": 15, "precision": 0.3155914696585192, "recall": 0.14514684126195948, "iou": 0.11039686649509221, "f1": 0.1988421794516657},
+    "sequence_holdout": {"images": 17, "precision": 0.4611717684773671, "recall": 0.048169246825534875, "iou": 0.04560270643849532, "f1": 0.08722759831757909},
+    "fixed_threshold_holdout_f1_retention_vs_float": 0.35708163862660786,
+    "validation_selected_threshold_diagnostic": {
+      "selected_threshold": 0.19,
+      "validation_f1": 0.283275899092982,
+      "holdout_once_precision": 0.254547780193868,
+      "holdout_once_recall": 0.0995194816489824,
+      "holdout_once_f1": 0.143094072058187,
+      "holdout_f1_retention_vs_float": 0.5857809536639944,
+      "conclusion": "not a simple threshold shift; public INT8 accuracy gate failed"
+    },
+    "end_to_end_large_public_images_latency_ms": {
+      "mean": 66.38917265625,
+      "median": 65.866925,
+      "minimum": 59.042675,
+      "maximum": 70.93585,
+      "scope": "decode + direct resize + NV12 conversion + HBM + softmax + original-size resize"
+    }
+  },
+  "runtime_policy": "Retain only as an HBM interface and PTQ research artifact. It must not enter annotation, mapping, planning or production. Use target-camera data for the next valid train/validation/test cycle; QAT is optional research, not a substitute for real-camera qualification.",
+  "qualification": {
+    "hbm_compiled": true,
+    "hbm_runtime_interface": true,
+    "int8_accuracy": false,
+    "target_vehicle_accuracy": false,
+    "map_cleaning_target_authorized": false,
+    "autonomous_motion_authorized": false,
+    "production_activated": false
+  }
+}

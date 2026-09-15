@@ -1,0 +1,92 @@
+{
+  "schema": "cleaner.vision-external-data-source-audit/1.0",
+  "audit_date": "2026-09-08",
+  "purpose": "Find a semantically valid fallen-leaf seed set without treating public examples as target-vehicle evidence.",
+  "sources": [
+    {
+      "name": "GOOSE and GOOSE-Ex label ID 5 leaves",
+      "url": "https://goose-dataset.de/",
+      "official_labeling_policy": "https://goose-dataset.de/docs/resources/labeling_policy.pdf",
+      "declared_task": "semantic_segmentation",
+      "declared_license": "CC BY-SA 4.0",
+      "official_semantics": "Fallen-leaf patches on trails or roads where the underlying surface is not clearly recognizable.",
+      "minimum_annotated_patch_area_px2": 400,
+      "local_data_available": true,
+      "local_onnx_available": true,
+      "decision": "qualified_for_fallen_leaf_patch_pretraining_only",
+      "limitations": [
+        "Does not require annotation of sparse or individual leaves below 400 px2.",
+        "Reviewed GOOSE-Ex samples include ambiguous or attached-vegetation contamination relative to the sanitation ontology.",
+        "No target-sweeper imagery is present, and external Alice F1 is only 0.243."
+      ]
+    },
+    {
+      "name": "Roboflow Universe kwonyongjae/fallen-leaves v1",
+      "url": "https://universe.roboflow.com/kwonyongjae/fallen-leaves/dataset/1",
+      "declared_task": "instance_segmentation",
+      "declared_class_names": ["fallen-leaves"],
+      "declared_license": "CC BY 4.0",
+      "declared_split_images": {"train": 41, "valid": 12, "test": 6, "total": 59},
+      "declared_preprocessing": ["auto_orient", "stretch_640x640"],
+      "declared_augmentations": [],
+      "download_status": "blocked_by_account_login",
+      "public_preview_images": [
+        {
+          "path": "H:\\00000shijue\\data\\fallen_leaves_roboflow_preview\\example_01.jpg",
+          "sha256": "3c2e942c53544c2c47e564fd330a5a3fb66958e0637010bd9e318d058d41ecff",
+          "size_px": [200, 150]
+        },
+        {
+          "path": "H:\\00000shijue\\data\\fallen_leaves_roboflow_preview\\example_02.jpg",
+          "sha256": "c9c8be7d6d90233fd3a6bf63ded4d4fdbe80ce112bcf47217027ff70e69d7d99",
+          "size_px": [200, 150]
+        },
+        {
+          "path": "H:\\00000shijue\\data\\fallen_leaves_roboflow_preview\\example_03.jpg",
+          "sha256": "c220f4b95d127d5b1bc12c722b67826737393bef5a918f57bc7422ef2e72d7f6",
+          "size_px": [200, 150]
+        }
+      ],
+      "visual_audit": "All three public previews show staged attached foliage on white paper/table surfaces, not fallen road leaves.",
+      "decision": "reject_for_training_and_validation",
+      "reason": "The downloadable annotation archive was not obtained, and the only auditable images are both low-resolution and outside the target road domain."
+    },
+    {
+      "name": "ilyalyovwork/leaves",
+      "url": "https://github.com/ilyalyovwork/leaves",
+      "audited_commit": "2c4ee4111a08ece91c172d782b01351e1d240603",
+      "repository_license": "MIT",
+      "declared_private_source_images": 36,
+      "repository_tree_files": 29,
+      "repository_contains_raw_dataset": false,
+      "repository_contains_ground_truth_masks": false,
+      "repository_contains_model_checkpoint": false,
+      "repository_contains_prediction_figures": 13,
+      "qualitative_contact_sheet": {
+        "path": "H:\\00000shijue\\data\\ilyalyovwork_leaves_predictions_contact.jpg",
+        "sha256": "1bf59c0df0bd1f233f833f69e92f5e3a06d667f4c86096a07eb01133bf1619cd"
+      },
+      "visual_audit": "Prediction figures contain genuine pavement, grass, asphalt and vehicle-edge scenes with sparse leaves, but already include colored predictions and plot furniture.",
+      "decision": "qualitative_domain_reference_only",
+      "reason": "No raw images, masks or weights are present, so reported Jaccard cannot be independently reproduced and the figures cannot be used for quantitative evaluation."
+    },
+    {
+      "name": "Qunmasj-Vision-Studio/Fallen_leaf218",
+      "url": "https://github.com/Qunmasj-Vision-Studio/Fallen_leaf218",
+      "audited_commit": "c01d93f66e25c7b55960d1f4c079f1f90ce3a248",
+      "repository_tree_files": 23,
+      "repository_contains_raw_dataset": false,
+      "repository_contains_annotation_labels": false,
+      "repository_contains_model_weights": false,
+      "decision": "reject_as_reproducible_data_or_model_source",
+      "reason": "The Git tree contains screenshots, README files and application scripts only; it does not contain the declared 408-image segmentation dataset or a trained weight file."
+    }
+  ],
+  "conclusion": {
+    "fallen_leaf_patch_pretraining_source_available": true,
+    "fine_grained_fallen_leaf_training_set_available": false,
+    "target_vehicle_evidence_available": false,
+    "target_vehicle_collection_required": true,
+    "motion_authorized": false
+  }
+}

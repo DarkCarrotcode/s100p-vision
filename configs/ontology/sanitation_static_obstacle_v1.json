@@ -1,0 +1,31 @@
+{
+  "schema": "sanitation-target-ontology/1",
+  "role": "static_obstacle",
+  "canonical_name": "nontraversable_static_or_quasi_static_object",
+  "definition": "A physical object or structure that occupies the sweeper's path and should be treated as stationary unless temporal evidence proves otherwise.",
+  "include": [
+    "barriers, barricades, fences, cones, drums, posts, poles and traffic-control panels with physical extent",
+    "parked construction equipment and other stationary solid objects that the vehicle cannot safely overrun",
+    "temporary signs and message boards including their support structure when they intrude into the driving or cleaning corridor"
+  ],
+  "exclude": [
+    "road, sidewalk, bike-lane paint, shadows and other surface appearance without a raised physical obstacle",
+    "workers, pedestrians, animals and vehicles or machinery capable of moving unexpectedly",
+    "ambiguous catch-all labels whose physical extent and traversability were not reviewed",
+    "garbage or fallen leaves that are within the cleaning mechanism's qualified capacity"
+  ],
+  "required_annotation_uses": {
+    "cross_domain_obstacle_pretraining": [
+      "box",
+      "polygon",
+      "semantic_mask",
+      "instance_mask"
+    ],
+    "obstacle_occupancy_mapping": [
+      "polygon",
+      "semantic_mask",
+      "instance_mask"
+    ]
+  },
+  "operational_note": "A visual label is only a conservative occupancy seed. Vehicle-frame projection, geometric free-space evidence, obstacle inflation and independent emergency sensors remain mandatory before motion."
+}

@@ -1,0 +1,17 @@
+{
+  "vehicle_radius_m": 0.35,
+  "safety_margin_m": 0.10,
+  "perception_mapping_error_m": 0.10,
+  "vehicle_localization_error_m": 0.10,
+  "control_tracking_error_m": 0.10,
+  "dynamic_motion_allowance_m": 1.10,
+  "provenance": {
+    "qualified_for_target_vehicle": false,
+    "note": "Format example only. Generate the deployment file from target-vehicle reports with tools/build_spatial_safety_envelope.py."
+  },
+  "schema": "sanitation-spatial-safety-envelope/1",
+  "composition": "additive_conservative",
+  "uncertainty_allowance_m": 0.30,
+  "static_required_clearance_m": 0.75,
+  "dynamic_required_clearance_m": 1.85
+}

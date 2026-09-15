@@ -1,0 +1,46 @@
+{
+  "pose_samples": [
+    {
+      "timestamp_s": 1.0,
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "timestamp_s": 1.1,
+      "x_m": 0.1,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    }
+  ],
+  "ground_plane_samples": [
+    {
+      "timestamp_s": 1.0,
+      "normal_vehicle_xyz": [
+        0.1045284633,
+        0.0,
+        0.9945218954
+      ],
+      "offset_m": 0.0,
+      "confidence": 0.94,
+      "source": "lidar_plane"
+    },
+    {
+      "timestamp_s": 1.1,
+      "normal_vehicle_xyz": [
+        0.1736481777,
+        0.0,
+        0.9848077530
+      ],
+      "offset_m": 0.0,
+      "confidence": 0.96,
+      "source": "lidar_plane"
+    }
+  ],
+  "frames": [
+    {
+      "timestamp_s": 1.05,
+      "detections": []
+    }
+  ]
+}

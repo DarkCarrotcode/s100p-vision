@@ -1,0 +1,41 @@
+{
+  "schema": "cleaner.vision-vendored-runtime/1.0",
+  "source_root": "H:\\00000shijue\\sanitation_vision",
+  "purpose": "Minimal S100P HBM preprocessing and decoder subset for the independent cleaner-vision process",
+  "files": [
+    {
+      "path": "cleaner_vision/vendor_runtime/detectors.py",
+      "sha256": "7c8b2beaf38e423d676c8eeedd49174f80dd56f32679322beefb21527076da81"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/types.py",
+      "sha256": "cd1795a8822fab73f065587379067287b873d7b6ddd19ed2c93e5f142d304b28"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/taxonomy.py",
+      "sha256": "ff7b91f3c4f83e1c27ffdd90be61d0b93ed4490b94d1792ac5d361a0c76a5af1"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/geometry.py",
+      "sha256": "1e25b9fc4a8bec60fa2fb92dee484bce4c47a4c88b89a0446edee4be84efc1df"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/mapping.py",
+      "sha256": "429725f70ab60d4a0411978dc30755a15c0509eeb254228142cedf63224420ef"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/planning.py",
+      "sha256": "96bcc044c1fcfade455df6ffdd8f2fe247a582782aea42f6532d736b2d02673c"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/safety.py",
+      "sha256": "d25755375a972cd138ca6c313471879fc36d9f18cf35d34a73acefcf4c998808"
+    },
+    {
+      "path": "cleaner_vision/vendor_runtime/pose_buffer.py",
+      "sha256": "04f225fb643fef91b1b104687775262f06527dd4763bb8e13d04001fb9762baf"
+    }
+  ],
+  "scope": "phase_b_image_replay_and_offline_map_route_preview",
+  "deployment_claim": "not_deployed_not_board_verified"
+}

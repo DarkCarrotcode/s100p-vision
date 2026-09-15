@@ -1,0 +1,136 @@
+{
+  "schema": "cleaner.vision-optional-model-candidate/1.0",
+  "role": "road_hazard_research",
+  "status": "float_onnx_verified_public_cross_domain_not_hbm_noncommercial_not_target_qualified",
+  "task": "single_class_instance_segmentation",
+  "classes": ["road_hazard"],
+  "source_checkpoint": {
+    "path": "H:\\00000shijue\\output\\training\\lost_and_found_road_hazard_yolo11n_rect_v1\\weights\\epoch47.pt",
+    "bytes": 23344380,
+    "sha256": "0a4c37e1df463fff2a284cdd53325e9c6d2be8ec357f70554f07de4fa3938fa1",
+    "frozen_confidence": 0.2,
+    "frozen_nms_iou": 0.6
+  },
+  "license_boundary": {
+    "dataset": "LostAndFound",
+    "use": "noncommercial_research_and_competition_evaluation_only",
+    "redistribution": false,
+    "commercial_training_or_deployment": false,
+    "derivative_commercial_use": false,
+    "reason": "LostAndFound terms prohibit commercial use and redistribution of the data and derivatives; this candidate is physically and logically isolated from production candidates."
+  },
+  "variants": [
+    {
+      "name": "low_compute_square",
+      "input_shape_nchw": [1, 3, 640, 640],
+      "theoretical_gflops": 9.6,
+      "input_pixels": 409600,
+      "host_source": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_hazard_yolo11n_seg_split_head_640x640.onnx",
+      "bytes": 11409966,
+      "sha256": "02ef4318c62a55f7b7bd8175285a734abde3c7de431df07041d9215460b21286",
+      "equivalence": {
+        "path": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_hazard_yolo11n_seg_split_head_640x640.equivalence.json",
+        "bytes": 7998,
+        "sha256": "68923d4c042a2ba2452948a343c0bf522026f83449311dfa356db3b2d5cf9cb5",
+        "passed": true
+      },
+      "public_cross_domain_diagnostic": {
+        "dataset": "RoadObstacle21_public_validation",
+        "images": 30,
+        "truth_components": 45,
+        "pixel_precision": 0.7145986373,
+        "pixel_recall": 0.4549783483,
+        "pixel_f1": 0.5559735044,
+        "pixel_iou": 0.3850161380,
+        "component_recalled_iou_0_25": 18,
+        "component_recalled_iou_0_50": 14,
+        "predicted_components_without_truth_overlap": 5,
+        "report": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_obstacle21_640x640_v2\\report.json",
+        "report_sha256": "9a855fcf9aeaa9d61d9af37501a1682928402874091ce02f76e6c3d75af4a379",
+        "host_onnxruntime_cpu_mean_ms": 26.1660066666,
+        "host_latency_is_not_s100p": true
+      },
+      "board_measurement_priority": 1,
+      "activation": "disabled_until_hbm_quantized_accuracy_s100p_concurrency_and_target_vehicle_validation"
+    },
+    {
+      "name": "conditional_recall_rectangular",
+      "input_shape_nchw": [1, 3, 640, 1024],
+      "theoretical_gflops": 15.5,
+      "input_pixels": 655360,
+      "host_source": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_hazard_yolo11n_seg_split_head_640x1024.onnx",
+      "bytes": 11409970,
+      "sha256": "960102960b0fcb73a076d52250b8118e690cc398f3e24e630f0c687540389f00",
+      "equivalence": {
+        "path": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_hazard_yolo11n_seg_split_head_640x1024.equivalence.json",
+        "bytes": 8006,
+        "sha256": "b045758230adba975ca944dbe7a667f0ea0712633153134d95e3713a592fb31b",
+        "passed": true
+      },
+      "public_cross_domain_diagnostic": {
+        "dataset": "RoadObstacle21_public_validation",
+        "images": 30,
+        "truth_components": 45,
+        "pixel_precision": 0.8094909556,
+        "pixel_recall": 0.4972261176,
+        "pixel_f1": 0.6160477327,
+        "pixel_iou": 0.4451365464,
+        "component_recalled_iou_0_25": 21,
+        "component_recalled_iou_0_50": 20,
+        "predicted_components_without_truth_overlap": 3,
+        "report": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_obstacle21_640x1024\\report.json",
+        "report_sha256": "d3b757898c439e02b28a99387c7edc07f22ee70ab64b59a8330e0da4aea65347",
+        "host_onnxruntime_cpu_mean_ms": 39.6253033330,
+        "host_latency_is_not_s100p": true
+      },
+      "board_measurement_priority": 2,
+      "activation": "disabled_unless_hbm_and_concurrent_power_budget_pass_and_target_validation_justifies_extra_compute"
+    }
+  ],
+  "baseline_rejected_for_camera_shape": {
+    "input_shape_nchw": [1, 3, 384, 1024],
+    "input_pixels": 393216,
+    "reason": "The landscape RoadObstacle21 camera diagnostic recalled only 13/45 truth components at IoU>=0.25, versus 18/45 for 640x640 at nearly the same pixel count. This does not invalidate the original LostAndFound road-band experiment; it rejects silently assuming that crop geometry for the target camera."
+  },
+  "decision": {
+    "preferred_first_board_measurement": "low_compute_square",
+    "conditional_second_measurement": "conditional_recall_rectangular",
+    "replaces_primary_obstacle_model": false,
+    "reason": "640x640 is the lowest-compute fixed shape with a material cross-domain gain. 640x1024 is retained only to measure the accuracy/compute frontier. Neither candidate has sufficient recall or a commercial license."
+  },
+  "rejected_runtime_strategies": [
+    {
+      "name": "full_plus_two_overlapping_horizontal_640x640_views",
+      "model_calls_per_landscape_frame": 3,
+      "nominal_theoretical_gflops": 28.8,
+      "public_cross_domain_pixel_f1": 0.5681860533,
+      "public_cross_domain_component_recalled_iou_0_25": 21,
+      "public_cross_domain_component_recalled_iou_0_50": 16,
+      "host_total_view_pipeline_mean_ms": 132.9293500000,
+      "steady_state_candidate": false,
+      "conditional_board_candidate": false,
+      "reason": "It matches the 640x1024 variant at IoU>=0.25 component recall but has lower pixel F1, lower IoU>=0.50 component recall and 85.8% more theoretical compute, so it conflicts with the high-speed low-energy objective."
+    }
+  ],
+  "evidence": {
+    "summary": "evidence/road_obstacle21_input_shape_ablation_2026-09-08.json",
+    "component_strata": "H:\\00000shijue\\output\\evaluation\\road_obstacle21_input_shape_component_strata_v4.json",
+    "component_strata_sha256": "80ef1a3392d481760a7f460311765a240270097cc76cb8c5195e088dd4599ee7",
+    "tiled_ablation": "evidence/road_obstacle21_tiled_inference_ablation_2026-09-08.json",
+    "usage": "already_opened_public_validation_post_hoc_diagnostic_only",
+    "candidate_training_eligible": false,
+    "threshold_selection_eligible": false
+  },
+  "qualification": {
+    "enabled_in_runtime": false,
+    "commercial_training_or_deployment": false,
+    "replaces_current_obstacle_candidate": false,
+    "hbm_compiled": false,
+    "int8_accuracy": false,
+    "target_vehicle_accuracy": false,
+    "depth_or_redundant_safety_sensor": false,
+    "s100p_qwen_sensevoice_concurrency": false,
+    "map_collision_safety_authorized": false,
+    "motion_authorized": false
+  }
+}

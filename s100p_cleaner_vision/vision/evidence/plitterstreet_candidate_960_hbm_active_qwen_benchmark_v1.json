@@ -1,0 +1,336 @@
+{
+  "schema": "cleaner.vision-s100p-single-hbm-benchmark/1.0",
+  "status": "completed",
+  "claim_scope": "S100P public-dataset HBM replay and timing only; not target-camera accuracy, power, map, or motion qualification",
+  "model": {
+    "name": "plitterstreet_candidate_yolo11n_960_default_nv12",
+    "sha256": "e5e7c3ee245b48419f24ef7164f4f6d3ec6b3a1d57b5067c58f7caaef9824110",
+    "runtime": "drobotics-hbm-runtime",
+    "input_size_wh": [
+      960,
+      960
+    ],
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "plitterstreet_candidate_yolo11n_960_default_nv12",
+      "task": "detection",
+      "class_names": [
+        "candidate_plastic",
+        "candidate_pile",
+        "candidate_face_mask",
+        "bin"
+      ],
+      "included_class_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_size_wh": [
+        960,
+        960
+      ],
+      "letterbox_pad_value_bgr": [
+        127,
+        127,
+        127
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            960,
+            960,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            480,
+            480,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            120,
+            120,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "478",
+          "shape": [
+            1,
+            120,
+            120,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "492",
+          "shape": [
+            1,
+            60,
+            60,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "500",
+          "shape": [
+            1,
+            60,
+            60,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "514",
+          "shape": [
+            1,
+            30,
+            30,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "522",
+          "shape": [
+            1,
+            30,
+            30,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "478",
+        "492",
+        "500",
+        "514",
+        "522"
+      ]
+    }
+  },
+  "warmup": {
+    "count": 10,
+    "mean_ms": 49.888225,
+    "p50_ms": 46.304175,
+    "p95_ms": 82.545675,
+    "p99_ms": 82.545675,
+    "max_ms": 82.545675
+  },
+  "iterations": 100,
+  "unique_images": 1,
+  "timing_ms": {
+    "preprocess": {
+      "count": 100,
+      "mean_ms": 41.654808249999995,
+      "p50_ms": 41.6343,
+      "p95_ms": 41.810625,
+      "p99_ms": 41.889425,
+      "max_ms": 41.9153
+    },
+    "inference": {
+      "count": 100,
+      "mean_ms": 2.92862375,
+      "p50_ms": 2.847625,
+      "p95_ms": 3.153025,
+      "p99_ms": 3.285925,
+      "max_ms": 3.4675
+    },
+    "postprocess": {
+      "count": 100,
+      "mean_ms": 1.8313329999999999,
+      "p50_ms": 1.801875,
+      "p95_ms": 1.93335,
+      "p99_ms": 2.013525,
+      "max_ms": 2.029
+    },
+    "total": {
+      "count": 100,
+      "mean_ms": 46.414764999999996,
+      "p50_ms": 46.380175,
+      "p95_ms": 46.71645,
+      "p99_ms": 46.909525,
+      "max_ms": 46.939675
+    }
+  },
+  "measured_loop_elapsed_ms": 4697.448175,
+  "measured_loop_fps": 21.28815396670129,
+  "first_pass_predictions": [
+    {
+      "path": "/opt/cleaner-vision/datasets/plitterstreet_candidate_yolo/images/val/Chiangrai_2021_GH010138_279.jpg",
+      "sha256": "c29ebad005d163f72295bd4e81a29665bafa28c1af7651590c8a5c6575759895",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "candidate_plastic",
+          "score": 0.07867678254842758,
+          "bbox_xyxy_px": [
+            2415.8251953125,
+            1340.4942626953125,
+            2454.74365234375,
+            1368.6627197265625
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "candidate_plastic",
+          "score": 0.06686386466026306,
+          "bbox_xyxy_px": [
+            422.2025146484375,
+            1318.2515869140625,
+            497.9951477050781,
+            1359.96435546875
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 2,
+          "class_name": "candidate_face_mask",
+          "score": 0.05806945264339447,
+          "bbox_xyxy_px": [
+            404.8162841796875,
+            1027.4969482421875,
+            481.0867614746094,
+            1063.12890625
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "candidate_plastic",
+          "score": 0.03451162949204445,
+          "bbox_xyxy_px": [
+            2482.871337890625,
+            1117.66796875,
+            2504.664306640625,
+            1133.722412109375
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "candidate_plastic",
+          "score": 0.029507333412766457,
+          "bbox_xyxy_px": [
+            2131.34033203125,
+            1306.8980712890625,
+            2199.196533203125,
+            1380.036376953125
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 2,
+          "class_name": "candidate_face_mask",
+          "score": 0.02577192895114422,
+          "bbox_xyxy_px": [
+            452.31292724609375,
+            710.4641723632812,
+            490.17431640625,
+            748.9396362304688
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "candidate_plastic",
+          "score": 0.01993114873766899,
+          "bbox_xyxy_px": [
+            403.99920654296875,
+            1028.70654296875,
+            483.50970458984375,
+            1063.8779296875
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    }
+  ],
+  "required_process_patterns": [
+    "oellm_run_deterministic"
+  ],
+  "process_presence": {
+    "before": {
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "after": {
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "present_before_and_after": true
+  },
+  "resources": {
+    "before": {
+      "capture_monotonic_ns": 58243709937625,
+      "loadavg": [
+        5.52,
+        5.81,
+        5.83
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14082432,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 47.287,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 45.637,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 43.986,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 42.701,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 44.901
+      },
+      "power_w": {}
+    },
+    "after": {
+      "capture_monotonic_ns": 58248950047175,
+      "loadavg": [
+        5.88,
+        5.88,
+        5.86
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14069568,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 47.287,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 47.107,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 44.721,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 43.436,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 45.637
+      },
+      "power_w": {}
+    }
+  },
+  "qualification_updated": false,
+  "motion_authorized": false,
+  "model_load_ms": 130.07385
+}

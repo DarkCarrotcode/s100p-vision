@@ -1,0 +1,49 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "kwonyongjae/fallen-leaves v1",
+    "homepage": "https://universe.roboflow.com/kwonyongjae/fallen-leaves/dataset/1",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_class": {
+    "name": "fallen-leaves",
+    "definition": "The publisher names the instance-segmentation class fallen-leaves but provides no textual class definition.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://universe.roboflow.com/kwonyongjae/fallen-leaves",
+      "https://universe.roboflow.com/kwonyongjae/fallen-leaves/dataset/1"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "leaf_search_detection",
+    "leaf_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-06T18:20:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "The class name, CC BY 4.0 license and instance masks are promising, but the publisher supplies no textual ontology. The 59 images and masks must be downloaded through the publisher's login flow, hash-locked and visually audited against living vegetation and other hard negatives before qualification.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "qualified sanitation fallen-leaf training source",
+      "target-vehicle accuracy",
+      "production deployment readiness"
+    ]
+  },
+  "sample_audit": {
+    "positive_images_reviewed": 0,
+    "negative_images_reviewed": 0,
+    "published_split": {
+      "train": 41,
+      "validation": 12,
+      "test": 6
+    },
+    "notes": "Public metadata is sufficient to shortlist the source, not to qualify its pixel semantics or domain coverage."
+  }
+}

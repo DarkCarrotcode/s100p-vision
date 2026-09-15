@@ -1,0 +1,156 @@
+{
+  "schema": "cleaner.vision-engineering-evidence/1.0",
+  "date": "2026-09-10",
+  "scope": "single-plan identity binding from semantic map route to controller primitives and existing follow_route preview",
+  "previous_goal_turn_classification": "progress",
+  "implementation": {
+    "api": "cleaner_vision.map_bridge.build_route_planning_preview_bundle",
+    "output_schema": "cleaner.route-planning-preview-bundle/1.0",
+    "properties": [
+      "one EnergyAwarePlanner invocation supplies all preview views",
+      "energy route, controller primitives and follow_route request share one route_id",
+      "energy route and controller primitives share one full-plan SHA-256",
+      "map lineage and revision are bound at bundle creation",
+      "turn, drive, cleaner actuator, target checkpoint and final stop remain strict ACK-audited preview primitives",
+      "execute, confirmed and motion_authorized are false and dispatch is null"
+    ],
+    "files_sha256": {
+      "cleaner_vision/map_bridge.py": "ec691d8731a0460db8d1c772d70695b6b67f396268932f2a45b8f30998a5b01a",
+      "tests/test_route_primitive_preview.py": "041aefc71b32c8683c63b6ae5c26d51b4e0fe693dee2e27dd25fed268e05416e",
+      "tests/test_leaf_map_route_integration.py": "74e2a7d5e4c291d20cf975d80607c3815092687910961170949fbdb43de92dfb",
+      "docs/map-route-api.md": "6e48c66279bcc6b030a87a8a5612143d9ee902562f75a414908b93ef3276bd59",
+      "docs/vision-api.md": "282edc379e86c7aaaff956a32a46d388343bebbdc401b47e6d4a791be87248b2",
+      "docs/HBN_CAPTURE_IPC.md": "d3a50e1bbe5dba5aa3fbf0a480b4c957828babd5a201d9a1eeb40e771fa05f80",
+      "README.md": "0ac958f070ebdc171effde36b18df40268504f976844c1876590bbc87a2b58b5"
+    }
+  },
+  "end_to_end_test_scope": [
+    "fallen-leaf polygon candidate",
+    "same-frame hardscape context gate",
+    "stable track identity",
+    "map localization evidence",
+    "static obstacle occupancy",
+    "candidate promotion",
+    "obstacle-avoiding energy-aware A-star route",
+    "turn/drive/set_cleaner/target_reached/stop primitive preview",
+    "existing follow_route opcode 0x0103 preview request",
+    "existing clean_point opcode 0x0102 preview request"
+  ],
+  "board": {
+    "host": "root@192.168.137.10",
+    "architecture": "aarch64",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "production_symlink_target": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_backups": {
+      "pre_route_bundle": {
+        "path": "evidence/pre_route_bundle_20260910T140000CST.tar.gz",
+        "sha256": "c8dde940e905e78dce625d02cb2be3b736293f258ad047fb7858677024f62ff2"
+      },
+      "pre_leaf_route_e2e": {
+        "path": "evidence/pre_leaf_route_e2e_20260910T143000CST.tar.gz",
+        "sha256": "2860883c980bcdf3de02a4b7bb97bc717f87daa76b3c5db8d0027e89053410ca"
+      }
+    },
+    "vision_full_regression": {
+      "ran": 242,
+      "passed": 238,
+      "failed": 0,
+      "skipped": 4,
+      "elapsed_s": 4.165
+    },
+    "focused_route_map_leaf_regression": {
+      "ran": 20,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 1
+    },
+    "cleaner_ai_regression": {
+      "ran": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "integrated_follow_route_preview": {
+      "passed": true,
+      "protocol": "cleaner.lower-command/1.0",
+      "opcode": "0x0103",
+      "preview": true,
+      "dispatch": null,
+      "outbox_created": false
+    },
+    "section15_semantic": {
+      "scenarios": 8,
+      "all_errors_empty": true,
+      "all_preview_only": true,
+      "qwen_total_ms": 3335.256
+    },
+    "section15_audio": {
+      "recognized_text": "取消当前任务。",
+      "asr_inference_ms": 160.2,
+      "asr_rtf": 0.0713,
+      "action": "cancel_task",
+      "opcode": "0x0402",
+      "preview": true,
+      "qwen_total_ms": 3332.307
+    },
+    "services_after_regression": {
+      "cleaner-ai": {
+        "active": true,
+        "nrestarts": 0
+      },
+      "cleaner-vision": {
+        "active": false,
+        "nrestarts": 0
+      }
+    },
+    "root_filesystem": {
+      "size_gib_display": 45,
+      "used_gib_display": 28,
+      "available_gib_display": 15,
+      "use_percent": 66
+    },
+    "staging_directories_remaining": 0
+  },
+  "camera_role_binding": {
+    "J2100_A": {
+      "part_number": "704001945AA",
+      "role": "front"
+    },
+    "J2100_B": {
+      "part_number": "702000865AA",
+      "role": "front_left"
+    },
+    "J2100_C": {
+      "part_number": "702000865AA",
+      "role": "front_right"
+    },
+    "J2100_D": {
+      "role": null,
+      "status": "empty"
+    }
+  },
+  "camera_capture_gate": {
+    "gate_passed": false,
+    "live_camera_accessed": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "failures": [
+      "J2100_A is not verified for stable capture",
+      "J2100_B is not verified for stable capture",
+      "J2100_C is not verified for stable capture",
+      "three unique GMSL link bindings are required",
+      "three unique virtual channel bindings are required",
+      "three-camera capture requires VIN hardware timestamps",
+      "multi-camera pairing skew has not been measured"
+    ]
+  },
+  "hardware_actions": {
+    "camera_profile_write_executed": false,
+    "vin_stream_started": false,
+    "i2c_write_executed": false,
+    "dts_modified": false,
+    "board_rebooted": false,
+    "production_activated": false,
+    "vehicle_motion_requested": false
+  },
+  "remaining_blocker_for_stage_c": "explicit operator authorization is required before the bounded supplier-profile register write on J2100_B"
+}

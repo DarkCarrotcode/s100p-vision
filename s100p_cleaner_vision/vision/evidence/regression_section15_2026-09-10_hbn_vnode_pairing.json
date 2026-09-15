@@ -1,0 +1,107 @@
+{
+  "schema": "cleaner.vision-section15-regression/1.1",
+  "captured_at": "2026-09-10",
+  "scope": "post HBN vnode adapter, topology-derived capture manifest and VIN timestamp triplet gate",
+  "connection": {
+    "transport": "USB RNDIS SSH",
+    "board": "root@192.168.137.10:22",
+    "public_key_authentication": true,
+    "verified": true
+  },
+  "hbn_candidate": {
+    "release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "full_tests": {"passed": 222, "failed": 0, "skipped": 3},
+    "pairing_topology_preflight_focused": {"passed": 19, "failed": 0},
+    "capture_manifest_focused": {"passed": 8, "failed": 0},
+    "native_writer_unit_test": "pass",
+    "native_vnode_adapter_unit_test": "pass",
+    "libvpf_abi_link": "pass",
+    "hobot_multimedia_dev": "4.0.5-20260317191728",
+    "libvpf": "libvpf.so.1.0.0",
+    "native_python_pipe_frames": 2,
+    "native_python_af_unix_frames": 2,
+    "timestamp_source_required_for_map_pairing": "vin_hardware",
+    "maximum_map_pairing_skew_ms": 20.0,
+    "capture_manifest_mode": "0600",
+    "capture_manifest_overwrite_allowed": false,
+    "unvalidated_topology_manifest_written": false,
+    "live_camera_accessed": false,
+    "live_vnode_created": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "hbn_evidence_sha256": "c4306ef3fee310a5d27ab201bddbaeba83c65016295d4341d76581c9e3cbfd5e"
+  },
+  "section_15_1_board_unit_tests": {
+    "result": "pass",
+    "passed": 17,
+    "failed": 0
+  },
+  "section_15_2_health": {
+    "status": "ok",
+    "sensevoice_ready": true,
+    "sensevoice_model": "SenseVoiceSmall-int8",
+    "qwen_ready": true,
+    "qwen_model": "Qwen2.5-1.5B-Instruct-q8-S100P",
+    "startup_errors": {},
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0
+  },
+  "section_15_3_semantic": {
+    "result": "pass",
+    "scenarios": 8,
+    "errors_empty": 8,
+    "preview_only": 8,
+    "qwen_model_scenario": {
+      "prefill_tps": 1939.39,
+      "decode_tps": 21.54,
+      "total_ms": 3329.71
+    }
+  },
+  "section_15_4_audio_to_lower_envelope": {
+    "result": "pass",
+    "asr_text": "取消当前任务。",
+    "asr_inference_ms": 160.8,
+    "asr_rtf": 0.0716,
+    "semantic_total_ms": 3337.347,
+    "semantic_decode_tps": 21.51,
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0402",
+    "preview": true
+  },
+  "section_15_5_visual_to_action_preview_contract": {
+    "result": "pass_board_integrated_test_not_skipped",
+    "test": "tests.test_preview_bridge.PreviewBridgeTests.test_existing_cleaner_ai_builds_only_0102_preview",
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0102",
+    "preview": true,
+    "dispatch": null,
+    "outbox_created": false,
+    "live_visual_service_deployed": false
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "candidate_activated": false,
+    "hbn_systemd_drop_in_installed": false,
+    "board_root_free_bytes": 15982260224
+  },
+  "remaining_real_camera_gates": {
+    "j2100_port_to_part_and_role_receipt": false,
+    "supplier_sensor_initialization_match": false,
+    "stable_single_camera_stream": false,
+    "stable_three_camera_stream": false,
+    "target_camera_intrinsics_and_distortion": false,
+    "mounted_extrinsics": false,
+    "live_pairing_skew_measured": false,
+    "target_camera_detection_validation": false
+  },
+  "qualification": {
+    "existing_services_regressed": true,
+    "camera_capture_ready": false,
+    "multi_camera_map_fusion_ready": false,
+    "production_activated": false,
+    "motion_authorized": false
+  }
+}

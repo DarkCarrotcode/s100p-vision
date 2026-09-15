@@ -1,0 +1,142 @@
+{
+  "baseline": {
+    "controller_commands_withheld": 25,
+    "estimated_energy_wh": 24.748798015750985,
+    "estimated_time_s": 34.71457493105154,
+    "method": "beam_width_1_greedy_like",
+    "optimization_score": 25.443089514372016,
+    "path_length_m": 30.700104321081508,
+    "plan_id": "e78ce78512334b6b",
+    "route_search": {
+      "astar_cache_entries": 10,
+      "beam_ranking": "partial_energy_wh_plus_time_priority_minus_discounted_service_reward",
+      "beam_width": 1,
+      "deferred_target_count": 0,
+      "exact_max_targets": 4,
+      "expanded_states": 5,
+      "generated_branches": 10,
+      "litter_threshold": 0.4,
+      "mapped_target_count": 4,
+      "maximum_frontier": 1,
+      "minimum_litter_observations": 1,
+      "optimality": "bounded_executable_objective_beam_heuristic",
+      "precheck_unreachable_target_count": 0,
+      "reachability_precheck_applied": false,
+      "requested_mode": "beam",
+      "schema": "sanitation-route-search/2",
+      "selected_target_count": 4,
+      "target_count": 4,
+      "terminal_states": 1,
+      "used_mode": "beam"
+    },
+    "target_order": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "total_turn_deg": 328.0697153327417
+  },
+  "controller_commands_exposed": false,
+  "energy_model_qualified_for_target_vehicle": false,
+  "improvement": {
+    "distance_fraction": 0.18584748005404916,
+    "distance_percent": 18.584748005404915,
+    "energy_fraction": 0.18125160094222592,
+    "energy_percent": 18.125160094222593
+  },
+  "motion_authorized": false,
+  "obstacle_avoidance": {
+    "barrier_x_m": 5.0,
+    "barrier_y_range_m": [
+      -1.0,
+      1.0
+    ],
+    "blocked_path_cells": 0,
+    "blocked_smoothed_segments": 0,
+    "controller_commands_withheld": 11,
+    "direct_line_blocked": true,
+    "estimated_energy_wh": 7.786490987867347,
+    "extra_clearance_m": 0.1,
+    "maximum_lateral_deviation_m": 1.85,
+    "path_length_m": 9.80135902030517,
+    "plan_id": "7ea5e281c8388383",
+    "route_cells": 3,
+    "safety_margin_m": 0.2,
+    "scope": "deterministic synthetic inflated-occupancy regression",
+    "vehicle_radius_m": 0.3
+  },
+  "optimized": {
+    "controller_commands_withheld": 25,
+    "estimated_energy_wh": 20.263038754000334,
+    "estimated_time_s": 29.261539425365502,
+    "method": "energy_objective_beam_width_24",
+    "optimization_score": 20.848269542507644,
+    "path_length_m": 24.994567295612082,
+    "plan_id": "f4bf605c6102479b",
+    "route_search": {
+      "astar_cache_entries": 31,
+      "beam_ranking": "partial_energy_wh_plus_time_priority_minus_discounted_service_reward",
+      "beam_width": 24,
+      "deferred_target_count": 0,
+      "exact_max_targets": 4,
+      "expanded_states": 42,
+      "generated_branches": 58,
+      "litter_threshold": 0.4,
+      "mapped_target_count": 4,
+      "maximum_frontier": 18,
+      "minimum_litter_observations": 1,
+      "optimality": "bounded_executable_objective_beam_heuristic",
+      "precheck_unreachable_target_count": 0,
+      "reachability_precheck_applied": false,
+      "requested_mode": "beam",
+      "schema": "sanitation-route-search/2",
+      "selected_target_count": 4,
+      "target_count": 4,
+      "terminal_states": 7,
+      "used_mode": "beam"
+    },
+    "target_order": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "total_turn_deg": 279.18022308710226
+  },
+  "scenario": {
+    "map": {
+      "height_m": 24.0,
+      "obstacles": [],
+      "resolution_m": 0.25,
+      "width_m": 24.0
+    },
+    "scope": "deterministic synthetic route-order regression; not target-vehicle energy calibration",
+    "start": {
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    },
+    "targets_xy_m": [
+      [
+        5.0,
+        8.0
+      ],
+      [
+        4.0,
+        3.0
+      ],
+      [
+        5.0,
+        -1.0
+      ],
+      [
+        2.0,
+        -8.0
+      ]
+    ]
+  },
+  "scenario_sha256": "896f7ac2d26d93df8fae49420ac614b1ee99b91939d8e3aa0f3585d3c1929988",
+  "schema": "cleaner.vision-route-efficiency-benchmark/1.0",
+  "status": "completed"
+}

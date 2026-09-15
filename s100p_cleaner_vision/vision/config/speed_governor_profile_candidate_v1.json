@@ -1,0 +1,25 @@
+{
+  "schema": "cleaner.vision-speed-governor-profile/1.0",
+  "perception_rate_hz": 7.5,
+  "perception_p99_s": 0.143988725,
+  "command_latency_s": 0.15,
+  "braking_deceleration_mps2": 0.8,
+  "fixed_clearance_m": 0.6,
+  "maximum_cruise_speed_mps": 1.2,
+  "maximum_observation_age_s": 0.25,
+  "provenance": {
+    "perception_rate_source": "single-camera public-image three-HBM benchmark with active Qwen",
+    "perception_evidence": "evidence/flat_ground_fused_three_hbm_capped_active_qwen_300.json",
+    "command_latency_source": "engineering_placeholder_not_target_vehicle_measured",
+    "braking_deceleration_source": "engineering_placeholder_not_target_vehicle_measured",
+    "clearance_source": "vehicle radius 0.35 m plus provisional 0.25 m margin",
+    "three_camera_validated": false
+  },
+  "qualification": {
+    "target_camera_calibration": false,
+    "target_vehicle_perception_latency": false,
+    "target_vehicle_braking_curve": false,
+    "independent_collision_sensor": false,
+    "motion_authorized": false
+  }
+}

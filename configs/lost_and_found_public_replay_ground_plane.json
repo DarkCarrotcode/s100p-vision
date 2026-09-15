@@ -1,0 +1,6 @@
+{
+  "normal_vehicle_xyz": [0.0, 0.0, 1.0],
+  "offset_m": 0.0,
+  "confidence": 0.0,
+  "source": "development_flat_road_assumption_not_measured"
+}

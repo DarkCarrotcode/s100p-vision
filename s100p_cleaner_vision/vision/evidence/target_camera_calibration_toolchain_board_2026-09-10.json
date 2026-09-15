@@ -1,0 +1,186 @@
+{
+  "schema": "cleaner.vision-engineering-evidence/1.0",
+  "date": "2026-09-10",
+  "scope": "independent on-board target-camera intrinsic, distortion and camera-to-base_link calibration toolchain",
+  "previous_goal_turn_classification": "progress",
+  "implemented": {
+    "intrinsics": {
+      "module": "cleaner_vision.intrinsic_calibration",
+      "supports": [
+        "brown_conrady",
+        "opencv_fisheye"
+      ],
+      "input": "disjoint native-resolution checkerboard calibration and validation directories",
+      "gates": [
+        "per-image SHA-256 dataset identity",
+        "same native resolution",
+        "minimum 15 calibration and 5 independent validation views",
+        "training RMS",
+        "independent validation mean/P95/maximum",
+        "at least 65 percent horizontal and vertical image coverage",
+        "target_vehicle evidence scope",
+        "non-empty human reviewer"
+      ],
+      "qualified_output_protocol": "cleaner.camera-rectification/1.0",
+      "map_write_allowed": false,
+      "motion_authorized": false
+    },
+    "extrinsics": {
+      "module": "cleaner_vision.ground_extrinsics_calibration",
+      "method": "OpenCV solvePnPRansac plus solvePnPRefineLM on undistorted ground-control pixels",
+      "coordinate_frame": "base_link x-forward y-left z-up",
+      "gates": [
+        "strict input schema without preloaded extrinsics",
+        "unique disjoint fit and independent validation observations",
+        "minimum 8 fit and 4 independent validation points",
+        "RANSAC inlier count and fraction",
+        "ground and image coverage",
+        "physically plausible camera height and positive depth",
+        "independent pixel P95",
+        "independent ground RMSE and P95",
+        "target_vehicle evidence scope"
+      ],
+      "qualified_intermediate_schema": "sanitation-camera-ground-calibration/1",
+      "runtime_publish_protocol": "cleaner.camera-ground-calibration/1.0",
+      "map_write_allowed": false,
+      "motion_authorized": false
+    }
+  },
+  "files_sha256": {
+    "cleaner_vision/ground_extrinsics_calibration.py": "09f73a5467c777a8b644cdc8b71305b8b41b6bc593bdccc90d0f7762302ba662",
+    "tests/test_ground_extrinsics_calibration.py": "7cc358196609772fcd320a1454a0ffe93fc0b44df5217719ba25268f4f56ee95",
+    "cleaner_vision/intrinsic_calibration.py": "095f80590852ea77fd4ba10cb1482f97d1286d1afd457b68aabbf97758d9bec3",
+    "tests/test_intrinsic_calibration.py": "28e169ec01b947cf7018a2858ede029639f46714bb0ecedc8ed4fb97c77e1fe7",
+    "config/ground_control_calibration_input_TEMPLATE_NOT_TARGET_VEHICLE.json": "36c9611b349ca4c0f3e1504ec1981c59359a822c419032cc3318f480e90e3f93",
+    "docs/TARGET_CAMERA_CALIBRATION.md": "aedb67786a82ed977d17703e06c846a1acb4b3c7f773e9eaf25d1d3e0003cd58",
+    "pyproject.toml": "838c607da14e25c337e5cfdd45126926268c5a8abe24f79ab6eb546567eb8895",
+    "README.md": "73d2b32f87fac2cdfe19baa33543f324f67be1b350da369d3d3d2e8c8e31e0cd",
+    "docs/IMPLEMENTATION_PLAN.md": "c8ed96976c6c3c4d79b097c06bc3215bee3032a69a3ba7f7fdb284338b7c62fe"
+  },
+  "board_validation": {
+    "host": "root@192.168.137.10",
+    "architecture": "aarch64",
+    "opencv_version_baseline": "4.11.0",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "production_symlink_target": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "ground_extrinsics_tests": {
+      "ran": 6,
+      "passed": 6,
+      "failed": 0,
+      "coverage": [
+        "full camera pose recovery",
+        "bad independent validation rejection",
+        "synthetic evidence cannot publish",
+        "target_vehicle hash-bound immutable publication",
+        "strict parser",
+        "preloaded extrinsics and unknown input fields rejected"
+      ]
+    },
+    "intrinsic_tests": {
+      "ran": 6,
+      "passed": 6,
+      "failed": 0,
+      "coverage": [
+        "Brown-Conrady numerical calibration and runtime schema",
+        "OpenCV fisheye numerical calibration and runtime schema",
+        "calibration-validation overlap rejection",
+        "synthetic and unreviewed output rejection",
+        "empty directory rejection before output",
+        "checkerboard geometry validation"
+      ]
+    },
+    "full_vision_regression": {
+      "ran": 254,
+      "passed": 250,
+      "skipped": 4,
+      "failed": 0,
+      "elapsed_s": 4.978
+    },
+    "cleaner_ai_regression": {
+      "ran": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    "section15_semantic": {
+      "scenarios": 8,
+      "all_errors_empty": true,
+      "all_preview_only": true,
+      "qwen_total_ms": 3335.083
+    },
+    "section15_audio": {
+      "recognized_text": "取消当前任务。",
+      "asr_inference_ms": 160.1,
+      "asr_rtf": 0.0713,
+      "action": "cancel_task",
+      "opcode": "0x0402",
+      "preview": true,
+      "qwen_total_ms": 3329.159
+    },
+    "services_after_regression": {
+      "cleaner-ai": {
+        "active": true,
+        "nrestarts": 0
+      },
+      "cleaner-vision": {
+        "active": false,
+        "nrestarts": 0
+      }
+    },
+    "root_filesystem": {
+      "size_gib_display": 45,
+      "used_gib_display": 28,
+      "available_gib_display": 15,
+      "use_percent": 66
+    }
+  },
+  "defect_found_and_fixed_on_board": {
+    "symptom": "strict JSON encoding rejected numpy.bool_ camera-height gate values",
+    "root_cause": "one comparison mixed NumPy and Python scalar types",
+    "fix": "normalize every qualification gate to native Python bool before protocol serialization",
+    "first_numeric_test": {
+      "ran": 6,
+      "passed": 3,
+      "errors": 3
+    },
+    "post_fix_numeric_test": {
+      "ran": 6,
+      "passed": 6,
+      "errors": 0
+    }
+  },
+  "candidate_backups": {
+    "pre_ground_calibration_tool": {
+      "path": "evidence/pre_ground_calibration_tool_20260910T150000CST.tar.gz",
+      "sha256": "73a467ac6908d54c834785ae585cf7db33601d786e530887647df79767101544"
+    },
+    "pre_ground_bool_fix": {
+      "path": "evidence/pre_ground_bool_fix_20260910T153000CST.tar.gz",
+      "sha256": "18b51072de5ca56653be2b865fab33c13af847c163bf0c8c7622112e5bb3adc6"
+    },
+    "pre_intrinsic_calibration_tool": {
+      "path": "evidence/pre_intrinsic_calibration_tool_20260910T160000CST.tar.gz",
+      "sha256": "cc745e621b5da28a54cf09b0fb90d1083936f2b513897fd81c9cf5a1d83cb0d1"
+    },
+    "pre_intrinsic_fisheye_test": {
+      "path": "evidence/pre_intrinsic_fisheye_test_20260910T163000CST.tar.gz",
+      "sha256": "7ed3e7b3a567246473978a53b04c111a14958688864f85ed066726000e58f62b"
+    }
+  },
+  "hardware_actions": {
+    "live_camera_accessed": false,
+    "camera_profile_write_executed": false,
+    "vin_stream_started": false,
+    "i2c_write_executed": false,
+    "dts_modified": false,
+    "board_rebooted": false,
+    "production_activated": false,
+    "vehicle_motion_requested": false
+  },
+  "remaining_real_data_requirements": [
+    "bring up stable J2100_A/B/C streams",
+    "capture target-camera checkerboard images at final native stream settings",
+    "run intrinsic and distortion calibration for all three physical cameras",
+    "collect independent measured ground-control points and solve three camera-to-base_link transforms",
+    "validate time-aligned map localization on held-out vehicle sequences"
+  ]
+}

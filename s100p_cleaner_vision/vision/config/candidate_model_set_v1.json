@@ -1,0 +1,132 @@
+{
+  "schema": "cleaner.vision-candidate-model-set/1.0",
+  "version": "phase-a-2026-09-09",
+  "status": "candidates_not_deployable",
+  "models": [
+    {
+      "role": "obstacle",
+      "description": "ROADWork two-class static/dynamic obstacle segmentation candidate",
+      "classes": ["static_obstacle", "dynamic_obstacle"],
+      "input_shape_nchw": [1, 3, 640, 640],
+      "outputs": 10,
+      "host_source": "H:\\00000shijue\\output\\deployment\\roadwork_obstacle_765_epoch21_v2\\roadwork_obstacle_765_epoch21_candidate.onnx",
+      "bytes": 11410772,
+      "sha256": "2f99b26567994a18b5e9869187dd2bbe833396bf76258d3df47d81793ca07947",
+      "runtime_policy": "highest_priority_auxiliary_map_evidence",
+      "limitations": "Source-domain construction obstacles only; frozen validation is weak and not a collision-safety claim.",
+      "s100p_hbm": {
+        "path": "/opt/cleaner-vision/models/roadwork_obstacle_yolo11n_seg_640_nv12.hbm",
+        "bytes": 8601072,
+        "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9",
+        "runtime_verified": true,
+        "accuracy_status": "public_validation_diagnostic_only",
+        "target_vehicle_qualified": false
+      }
+    },
+    {
+      "role": "search",
+      "description": "Generic single-class litter detector for broad candidate recall",
+      "classes": ["litter"],
+      "input_shape_nchw": [1, 3, 640, 640],
+      "outputs": 6,
+      "host_source": "H:\\00000shijue\\models\\s100p\\sanitation_litter_yolo11n.onnx",
+      "bytes": 10392349,
+      "sha256": "f42592a7fbc43493cb82516c973d73c5f1d2bbaf96dc3540ae1588a3c4c7e356",
+      "runtime_policy": "continuous_candidate_search",
+      "limitations": "Cannot distinguish leaves, bottles, cans, paper or bags; HBM validation shows candidate-recall and confirmation precision require separate thresholds.",
+      "s100p_hbm": {
+        "path": "/opt/cleaner-vision/models/sanitation_litter_yolo11n_640_nv12.hbm",
+        "bytes": 6964824,
+        "sha256": "2216679cf36bfaba5b1aa6399537fd2dec4b38d4181eb026d635f46e8621d37c",
+        "runtime_verified": true,
+        "accuracy_status": "public_validation_and_test_diagnostic_only",
+        "target_vehicle_qualified": false
+      }
+    },
+    {
+      "role": "refine",
+      "description": "pLitterStreet four-class candidate semantics and bin obstacle candidate",
+      "classes": ["candidate_plastic", "candidate_pile", "candidate_face_mask", "bin"],
+      "input_shape_nchw": [1, 3, 640, 640],
+      "outputs": 6,
+      "host_source": "H:\\00000shijue\\output\\training\\plitterstreet_candidate_balanced_yolo11n_50\\weights\\epoch46.onnx",
+      "bytes": 10394794,
+      "sha256": "8e210c7205be1886f30104a8079f56ba566e68dac80bd293e193c28f824cdde1",
+      "runtime_policy": "disabled_research_only_after_hbm_validation_failure",
+      "limitations": "The Nash-M INT8 HBM misses the 0.50 recall floor for every class on validation. Test remains sealed; no output may enter the runtime map or authorize cleaning.",
+      "s100p_hbm": {
+        "path": "/opt/cleaner-vision/models/plitterstreet_candidate_yolo11n_640_nv12.hbm",
+        "bytes": 6845696,
+        "sha256": "8d8258753b49ffda97e7975796fa5762b7651be2caef53f1a96947ced13426e5",
+        "runtime_verified": true,
+        "accuracy_status": "rejected_after_public_validation",
+        "validation_micro_recall": 0.18543046357615894,
+        "all_class_recall_constraints_met": false,
+        "public_test_opened": false,
+        "manifest": "plitterstreet_candidate_hbm_candidate_v1.json",
+        "target_vehicle_qualified": false
+      }
+    },
+    {
+      "role": "surface",
+      "description": "Binary traversable-surface semantic gate",
+      "classes": ["nontraversable", "traversable"],
+      "input_shape_nchw": [1, 3, 384, 640],
+      "outputs": 1,
+      "host_source": "H:\\00000shijue\\models\\s100p\\sanitation_traversable_surface_lraspp_384x640.onnx",
+      "bytes": 12875462,
+      "sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+      "runtime_policy": "candidate_triggered_low_rate_surface_gate",
+      "limitations": "Legacy generic off-road traversability candidate includes soil/gravel and is deprecated for leaf-map support gating; it remains listed only for compatibility and has not passed target-camera validation."
+    }
+  ],
+  "scheduler_hypothesis": {
+    "status": "must_be_replaced_by_s100p_qwen_concurrency_measurement",
+    "queue_capacity_frames": 1,
+    "maximum_jobs_per_frame": 3,
+    "synchronization_policy": "Any future REFINE or SURFACE may run only with SEARCH on the exact same capture frame; the present pLitterStreet HBM REFINE candidate is disabled after validation failure. Normally OBSTACLE+SEARCH+one qualified alternating auxiliary.",
+    "nominal_fps": {"obstacle": 15.0, "search": 10.0, "refine": 5.0, "surface": 2.5},
+    "degraded_fps": {"obstacle": 15.0, "search": 7.5, "refine": 2.0, "surface": 1.0},
+    "critical_fps": {"obstacle": 15.0, "search": 5.0, "refine": 0.0, "surface": 0.0},
+    "speed_policy": {
+      "status": "development_limits_must_be_replaced_by_target_vehicle_validation",
+      "maximum_auxiliary_speed_mps": 0.6,
+      "maximum_speed_sample_age_ms": 150.0,
+      "maximum_obstacle_travel_per_sample_m": 0.1,
+      "maximum_supported_speed_mps": 5.0,
+      "high_or_stale_speed_behavior": "suppress refine/leaf/surface; preserve obstacle and search",
+      "obstacle_rate_rule": "max(active obstacle fps, abs(vehicle speed)/maximum obstacle travel per sample)",
+      "stale_speed_behavior": "suppress_optional_models_and_request_obstacle_rate_for_maximum_supported_speed",
+      "target_vehicle_qualified": false
+    }
+  },
+  "optional_candidates": [
+    {
+      "role": "leaf_coverage",
+      "manifest": "optional_leaf_coverage_candidate_v1.json",
+      "activation": "disabled_until_target_accuracy_hbm_conversion_and_five-role_board_concurrency_measurement",
+      "reason": "Official GOOSE semantics support dense fallen-leaf patch pretraining, but not single-leaf or target-vehicle qualification."
+    },
+    {
+      "role": "surface_context",
+      "manifest": "experimental_hardscape_context_candidate_v1.json",
+      "activation": "disabled_until_target_camera_accuracy_hbm_and_board_concurrency_measurement",
+      "reason": "Corrected hardscape-only context semantics remove soil/gravel, but the sole accepted external prediction was still on grass, so the candidate does not replace the compatibility surface model."
+    },
+    {
+      "role": "road_hazard_research",
+      "manifest": "experimental_road_hazard_candidate_v1.json",
+      "activation": "disabled_until_hbm_quantized_accuracy_s100p_concurrency_target_vehicle_validation_and_commercially_licensed_retraining",
+      "reason": "LostAndFound nano fixed-shape variants improve public cross-domain small-obstacle recall, but remain noncommercial research artifacts, recall fewer than half of RoadObstacle21 components, and have no HBM, target-camera, redundant-sensor, or board concurrency evidence."
+    }
+  ],
+  "qualification": {
+    "fine_grained_fallen_leaf_model": false,
+    "openexplore_int8_hbm": false,
+    "quantized_accuracy": false,
+    "target_vehicle_accuracy": false,
+    "s100p_latency_power": false,
+    "qwen_sensevoice_concurrency": false,
+    "autonomous_motion_authorized": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "sanitation-mcu-protocol-test-vectors/1",
+  "endianness": "little",
+  "plan_id_hex": "0123456789abcdef",
+  "plan_tag_uint64": 81985529216486895,
+  "vectors": {
+    "drive_cleaning_command": {
+      "wire_hex": "5aa50102efcdab896745230107000000030000000000a03f6666e63e00000000c4090000c907cf14",
+      "bytes": 40,
+      "command_id": 7,
+      "action": "drive",
+      "requires_ack": true,
+      "cleaning": true,
+      "preempt": false,
+      "distance_m": 1.25,
+      "speed_mps": 0.45,
+      "timeout_ms": 2500
+    },
+    "drive_completed_ack": {
+      "wire_hex": "a55a0100efcdab89674523010700000002010000b66b61c5",
+      "bytes": 24,
+      "command_id": 7,
+      "action": "drive",
+      "status": "completed",
+      "cleaning": true,
+      "preempt": false,
+      "error_code": 0
+    },
+    "failed_stop_ack": {
+      "wire_hex": "a55a0101efcdab89674523010900000004000c0020c851df",
+      "bytes": 24,
+      "command_id": 9,
+      "action": "stop",
+      "status": "failed",
+      "cleaning": false,
+      "preempt": false,
+      "error_code": 12
+    },
+    "preempt_stop_command": {
+      "wire_hex": "5aa50104efcdab8967452301ffffffff05000000000000000000000000000000e80300000b338961",
+      "bytes": 40,
+      "command_id": 4294967295,
+      "action": "stop",
+      "requires_ack": true,
+      "cleaning": false,
+      "preempt": true,
+      "timeout_ms": 1000
+    },
+    "preempt_completed_ack": {
+      "wire_hex": "a55a0100efcdab8967452301ffffffff04020000bca35472",
+      "bytes": 24,
+      "command_id": 4294967295,
+      "action": "stop",
+      "status": "completed",
+      "cleaning": false,
+      "preempt": true,
+      "error_code": 0
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "KITTI-Materials",
+    "homepage": "https://vision.ist.i.kyoto-u.ac.jp/research/rgbrms/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_class": {
+    "name": "leaf",
+    "definition": "A dense per-pixel road-scene material category named leaf; the official project defines a 20-material benchmark rather than a detached-litter ontology.",
+    "annotation_type": "semantic_mask",
+    "evidence_urls": [
+      "https://vision.ist.i.kyoto-u.ac.jp/research/rgbrms/",
+      "https://github.com/kyotovision-public/RGB-Road-Scene-Material-Segmentation"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "leaf_search_detection",
+    "leaf_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "rejected",
+    "reviewed_at": "2026-09-07T14:05:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "The verified archive contains 1000/1000 leaf-positive frames and leaf occupies 132,958,061 pixels (34.17% of valid pixels). Full-resolution overlays of 53 unique frames spanning all 24 scenes, including the 16 masks with the lowest image position, show that the class covers attached tree canopy, hedges, bushes and potted plants. It does not isolate detached fallen leaves on a traversable cleaning surface; no reviewed mask provides a safely derivable ground-litter target.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "sanitation fallen-leaf accuracy",
+      "sanitation leaf training qualification",
+      "sanitation leaf pretraining qualification",
+      "sanitation leaf deployment candidate"
+    ]
+  },
+  "sample_audit": {
+    "archive_sha256": "aa69788f24b1dcf29668f8df8dc41db09cb4badc74289bd167da6f529a970d86",
+    "repository_commit": "fba7af75d22ce4376c28493caf7c2ea4a70dea42",
+    "manifest_sha256": "9cca815ee5cfd6081d70a44a778c1c1389226cf755dac580e1976636aa6b92cd",
+    "total_images": 1000,
+    "images_with_source_leaf": 1000,
+    "source_leaf_pixels": 132958061,
+    "source_leaf_valid_pixel_fraction": 0.34168909678682435,
+    "scenes": 24,
+    "review_panels": 56,
+    "review_unique_images": 53,
+    "notes": "See output/dataset_semantic_audit/kitti_materials_leaf_v2/report.json and review/*.jpg. Both official 800/200 splits are scene-disjoint, but correct splitting cannot repair the source/target semantic mismatch."
+  }
+}

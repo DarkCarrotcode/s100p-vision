@@ -1,0 +1,32 @@
+{
+  "schema": "sanitation-target-ontology/1",
+  "role": "litter",
+  "canonical_name": "sweepable_ground_litter",
+  "definition": "Loose human-made refuse lying on a traversable cleaning surface and intended to be collected by the sweeper; detached plant leaves are represented by the separate leaf role.",
+  "include": [
+    "paper, cardboard, plastic film, cups, bottles, cans and small packaging on road or pavement",
+    "small mixed or amorphous loose refuse on a traversable cleaning surface",
+    "loose overflow material beside a container only where the vehicle can safely sweep it"
+  ],
+  "exclude": [
+    "waste containers, bins and material still inside a container",
+    "large furniture, construction debris, hazardous objects or objects too large for the cleaning mechanism",
+    "refuse on walls, vehicles, planting beds or other non-traversable surfaces",
+    "living vegetation and detached fallen leaves assigned to the separate leaf role",
+    "shadows, road markings, stains, standing water and undifferentiated soil"
+  ],
+  "required_annotation_uses": {
+    "litter_search_detection": [
+      "box",
+      "polygon",
+      "semantic_mask",
+      "instance_mask"
+    ],
+    "litter_coverage_segmentation": [
+      "polygon",
+      "semantic_mask",
+      "instance_mask"
+    ]
+  },
+  "operational_note": "Only pixels on the sweepable ground surface become cleaning targets. A mask that merges a container, wall or non-traversable sidewalk region with loose refuse must be clipped or rejected during target-vehicle annotation review."
+}

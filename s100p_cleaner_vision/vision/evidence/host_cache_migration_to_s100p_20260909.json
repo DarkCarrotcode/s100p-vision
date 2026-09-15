@@ -1,0 +1,35 @@
+{
+  "schema": "cleaner.vision-host-cache-migration-receipt/1.0",
+  "status": "completed_and_verified",
+  "completed_date": "2026-09-09",
+  "scope": "Derived Ultralytics image cache only; original images, labels, weights and datasets remain on the host.",
+  "host_source": {
+    "directory": "H:\\00000shijue\\data\\plitterstreet_candidate_detection_subset_v2_balanced\\images\\train",
+    "selection": "direct child files with .npy extension",
+    "resolved_inside_workspace": true,
+    "file_count": 714,
+    "uncompressed_bytes": 6554978304,
+    "deleted_after_board_archive_verification": true,
+    "remaining_npy_files": 0,
+    "remaining_original_images": 774
+  },
+  "board_archive": {
+    "host": "root@192.168.137.10",
+    "path": "/opt/cleaner-vision/archive/host_cache_plitterstreet_train_npy_20260909.tar.gz",
+    "bytes": 5260691182,
+    "sha256": "9c5e7c5e37be46281dcacb015801cf683871ca5111703cbbec5e730cceff0a9e",
+    "listed_entries": 714,
+    "sha256_verified_on_host": true,
+    "sha256_verified_on_board": true,
+    "full_gzip_tar_listing_verified_on_host": true,
+    "full_gzip_tar_listing_verified_on_board": true
+  },
+  "host_after": {
+    "h_drive_free_bytes": 72488058880,
+    "temporary_archive_deleted": true
+  },
+  "restore_note": "Copy the archive from the board back to the host and extract it into the recorded host_source.directory only if the regenerable cache is needed again.",
+  "active_release_changed": false,
+  "service_changed": false,
+  "motion_authorized": false
+}

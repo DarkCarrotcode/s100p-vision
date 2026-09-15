@@ -1,0 +1,31 @@
+{
+  "schema": "cleaner.vision-real-image-visual-audit/1.0",
+  "audit_date": "2026-09-08",
+  "source": "GOOSE-Ex spot_scenario08 sequence08 frame0005",
+  "source_scope": "real public off-road robot image, not target sweeper",
+  "report": {
+    "path": "report_gated.json",
+    "bytes": 36382,
+    "sha256": "38daab9802d70923795b942f112e5547f95f45b43797e6b21fcc0d92493421ad"
+  },
+  "overlay": {
+    "path": "overlay_gated.jpg",
+    "bytes": 342644,
+    "sha256": "af8ad1f990c92e97855de42d6392e019359227fe7e79f1cd57bde975c19511f6"
+  },
+  "observations": [
+    "The leaf head produced eight polygon annotations, including one large dense leaf region.",
+    "The detections lie on or immediately beside the sloped right embankment rather than the central traversable road lane.",
+    "Polygon-area traversable probabilities ranged from 0.0255 to 0.3550, below the frozen 0.80 map-entry gate.",
+    "All eight annotations remain visible for diagnosis, while zero detections enter the candidate-litter map layer."
+  ],
+  "conclusion": "The same-frame surface gate prevents an obvious unsafe cleaning target on this frame. This is useful failure evidence, not proof of target-vehicle leaf recall or positive-map accuracy.",
+  "qualification": {
+    "real_image_pipeline_exercised": true,
+    "unsafe_embankment_candidates_rejected": true,
+    "target_vehicle_validated": false,
+    "positive_sweepable_leaf_case_validated": false,
+    "s100p_hbm_validated": false,
+    "motion_authorized": false
+  }
+}

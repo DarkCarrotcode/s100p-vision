@@ -1,0 +1,152 @@
+{
+  "schema": "cleaner.vision-flat-ground-obstacle-profile/1.0",
+  "status": "development_not_vehicle_qualified",
+  "operating_environment": ["paved_road", "sidewalk", "public_square"],
+  "geometry_assumption": {
+    "local_ground_model": "single_plane",
+    "maximum_unmodeled_grade_change": "must_be_set_from_target_vehicle_calibration",
+    "complex_terrain_semantics_required": false
+  },
+  "map_layers": {
+    "obstacle_occupancy": true,
+    "inflated_collision_cost": true,
+    "dynamic_obstacle_expiry": true,
+    "litter_candidate": true,
+    "dense_surface_semantics": false,
+    "visual_free_space_carving": false
+  },
+  "obstacle_policy": {
+    "classes": ["static_obstacle", "dynamic_obstacle", "person", "vehicle", "animal"],
+    "required_visual_geometry": "instance_polygon_lower_contact_envelope",
+    "minimum_temporal_confirmations": 2,
+    "unknown_or_stale_behavior": "occupied_or_stop",
+    "independent_collision_sensor_required_for_vehicle_motion": true,
+    "current_hbm_candidate": {
+      "artifact": "/opt/cleaner-vision/models/roadwork_obstacle_yolo11n_seg_640_nv12.hbm",
+      "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9",
+      "letterbox_pad_value": 114,
+      "static_best_f1_validation_threshold": 0.065,
+      "operating_threshold_with_coco_dynamic_auxiliary": 0.065,
+      "maximum_static_instances_per_frame": 24,
+      "dynamic_best_f1_validation_threshold": 0.03,
+      "static_recall_50_candidate_threshold": 0.015,
+      "dynamic_recall_50_candidate_available": false,
+      "use": "auxiliary_occupancy_evidence_only",
+      "validation_evidence": "evidence/roadwork_obstacle_hbm_validation_threshold_diagnostic.json"
+    },
+    "auxiliary_dynamic_hbm_candidate": {
+      "artifact": "/opt/cleaner-vision/models/yolo11n_coco_detect_640_nv12.hbm",
+      "sha256": "d85ac860665fcdce89daca949069eb858432521a1f74bfdab0a5e96b96af1625",
+      "source": "D-Robotics RDK Model Zoo S OpenExplore 3.7.0 Nash-M",
+      "source_family": "Ultralytics YOLO11n COCO80",
+      "license_notice": "AGPL-3.0; commercial distribution requires separate review/license",
+      "letterbox_pad_value": 114,
+      "class_collapse": {
+        "person": ["person"],
+        "vehicle": ["bicycle", "car", "motorcycle", "bus", "train", "truck"],
+        "animal": ["bird", "cat", "dog", "horse", "sheep", "cow", "elephant", "bear", "zebra", "giraffe"]
+      },
+      "candidate_generation_threshold": 0.05,
+      "validation_recall_at_candidate_threshold": 0.5094339622641509,
+      "validation_precision_at_candidate_threshold": 0.08150943396226415,
+      "best_f1_validation_threshold": 0.4,
+      "best_f1_validation": 0.2454728370221328,
+      "best_f1_validation_recall": 0.28773584905660377,
+      "best_f1_validation_precision": 0.21403508771929824,
+      "validation_evidence": "evidence/coco_dynamic_roadwork_val_threshold_diagnostic.json",
+      "use": "dynamic_obstacle_candidate_evidence_only"
+    },
+    "fusion": {
+      "backend": "roadwork_static_plus_coco_dynamic_v1",
+      "generic_dynamic_fallback_retained": false,
+      "decoder_channel_pruning": {
+        "roadwork_segmentation": ["static_obstacle"],
+        "coco_detection": ["person", "vehicle", "animal"],
+        "reason": "avoid constructing masks and NMS results for classes excluded from the flat-ground obstacle contract"
+      },
+      "duplicate_iou": 0.5,
+      "independent_collision_sensor_required": true
+    }
+  },
+  "litter_policy": {
+    "current_hbm_candidate": "/opt/cleaner-vision/models/sanitation_litter_yolo11n_640_nv12.hbm",
+    "sha256": "2216679cf36bfaba5b1aa6399537fd2dec4b38d4181eb026d635f46e8621d37c",
+    "letterbox_pad_value": 114,
+    "candidate_generation_threshold": 0.005,
+    "cross_domain_best_f1_confirmation_threshold": 0.072,
+    "promotion_threshold_test_evidence": "evidence/litter_hbm_frozen_0072_promotion_test_evaluation_pad114.json",
+    "candidate_generation_requires_temporal_confirmation_and_secondary_filter": true,
+    "never_interpret_litter_as_free_space": true,
+    "validation_evidence": "evidence/litter_hbm_cross_domain_validation_threshold_pad114_v2.json"
+  },
+  "rejected_optional_refinement": {
+    "model": "/opt/cleaner-vision/models/plitterstreet_candidate_yolo11n_640_nv12.hbm",
+    "manifest": "config/plitterstreet_candidate_hbm_candidate_v1.json",
+    "validation_micro_recall": 0.18543046357615894,
+    "all_class_recall_constraints_met": false,
+    "public_test_opened": false,
+    "scheduled": false,
+    "map_write_allowed": false,
+    "reason": "The four-class quantized candidate failed every class recall floor; keep the flat-ground runtime limited to the validated three-HBM candidate set."
+  },
+  "planning_policy": {
+    "space": "local_2d_occupancy_grid",
+    "objective": "collision_free_distance_plus_turn_plus_energy_cost",
+    "garbage_is_goal_not_free_space": true,
+    "speed_governor_profile": "config/speed_governor_profile_candidate_v1.json",
+    "speed_governor_semantics": "inverse stopping-distance cap from perception cadence, P99 latency, observation age, obstacle closing speed, command latency and braking deceleration",
+    "speed_envelope_evidence": "evidence/speed_envelope_flat_ground_candidate_v1.json",
+    "litter_promotion_internal_obstacle_clearance_m": 0.4,
+    "litter_promotion_obstacle_probability": 0.62,
+    "fail_closed_speed_mps_until_target_vehicle_gates_pass": 0.0,
+    "route_efficiency_candidate": {
+      "comparison": "energy_objective_beam_width_24_vs_beam_width_1_greedy_like",
+      "distance_reduction_percent": 18.584748005404915,
+      "estimated_energy_reduction_percent": 18.125160094222593,
+      "inflated_obstacle_route_blocked_cells": 0,
+      "inflated_obstacle_route_blocked_segments": 0,
+      "evidence": "evidence/route_efficiency_synthetic_candidate_v3.json",
+      "target_vehicle_energy_qualified": false
+    },
+    "preview_only_until_vehicle_gates_pass": true
+  },
+  "compute_policy": {
+    "queue_capacity_frames": 1,
+    "overflow": "drop_old_keep_latest",
+    "initial_obstacle_rate_hz": 7.5,
+    "initial_litter_rate_hz": 5.0,
+    "obstacle_priority_over_litter": true,
+    "dual_hbm_active_qwen_measurement": {
+      "cycles": 500,
+      "cycles_per_second": 7.787199953140991,
+      "model_jobs_per_second": 15.574399906281982,
+      "cycle_p99_ms": 249.823225,
+      "evidence": "evidence/flat_ground_dual_hbm_active_qwen_500.json",
+      "three_camera_validated": false
+    },
+    "fused_three_hbm_active_qwen_measurement": {
+      "status": "completed_public_image_replay",
+      "cycles": 300,
+      "hbm_jobs": 900,
+      "cycles_per_second": 9.488547198203873,
+      "model_jobs_per_second": 28.465641594611622,
+      "cycle_mean_ms": 105.38851608333333,
+      "cycle_p95_ms": 139.993825,
+      "cycle_p99_ms": 143.988725,
+      "cycle_max_ms": 148.0937,
+      "obstacle_total_mean_ms": 90.29704391666667,
+      "qwen_process_present_before_and_after": true,
+      "cleaner_ai_restarts": 0,
+      "evidence": "evidence/flat_ground_fused_three_hbm_capped_active_qwen_300.json",
+      "three_camera_validated": false
+    }
+  },
+  "qualification": {
+    "camera_calibrated": false,
+    "target_vehicle_obstacle_accuracy": false,
+    "independent_collision_sensor_integrated": false,
+    "stopping_distance_validated": false,
+    "roadwork_independent_test_split": false,
+    "motion_authorized": false
+  }
+}

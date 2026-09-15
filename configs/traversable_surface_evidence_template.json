@@ -1,0 +1,44 @@
+{
+  "schema": "sanitation-traversable-surface-test-evaluation/1",
+  "evidence_scope": "target_vehicle",
+  "qualified": false,
+  "test_frames": 0,
+  "test_capture_groups": 0,
+  "dataset_fingerprint_sha256": "REPLACE_WITH_64_HEX_SHA256",
+  "checks": {
+    "traversable_iou": false,
+    "nontraversable_recall": false,
+    "minimum_test_frames": false,
+    "minimum_test_capture_groups": false
+  },
+  "frozen_threshold": null,
+  "model_provenance": {
+    "path": "models/target/traversable_surface.hbm",
+    "sha256": "REPLACE_WITH_64_HEX_SHA256",
+    "runtime_backend": "s100p-hbm",
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "note": "Replace this object with the exact adapter runtime_contract output."
+    },
+    "runtime_contract_sha256": "REPLACE_WITH_CANONICAL_RUNTIME_CONTRACT_SHA256"
+  },
+  "metrics": {
+    "threshold": null,
+    "iou": null,
+    "nontraversable_recall": null
+  },
+  "requirements": {
+    "minimum_traversable_iou": null,
+    "minimum_nontraversable_recall": null,
+    "minimum_test_frames": 1000,
+    "minimum_test_capture_groups": 10
+  },
+  "inputs_sha256": {
+    "capture_manifest": "REPLACE_WITH_64_HEX_SHA256",
+    "group_splits": "REPLACE_WITH_64_HEX_SHA256",
+    "validation_evidence": "REPLACE_WITH_64_HEX_SHA256",
+    "test_annotations": "REPLACE_WITH_64_HEX_SHA256",
+    "test_predictions": "REPLACE_WITH_64_HEX_SHA256"
+  },
+  "note": "Template only. Do not hand-edit to qualified. Sequence target_vehicle authorization requires the actual qualified output of tools/evaluate_surface_test.py; validation evidence alone is rejected."
+}

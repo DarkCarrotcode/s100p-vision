@@ -1,0 +1,53 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "StreetView-Waste overflow segmentation",
+    "homepage": "https://streetview-waste.di.ubi.pt/",
+    "license": "Data license agreement required; repository MIT license does not establish dataset reuse terms",
+    "license_url": "https://github.com/DiogoJPaulo/StreetView-Waste#dataset-overview"
+  },
+  "source_class": {
+    "name": "overflowing waste / litter around containers",
+    "definition": "The official repository defines the instance-mask class as amorphous overflowing waste or litter around waste containers; it does not state that every labeled pixel lies on a surface traversable by a street sweeper.",
+    "annotation_type": "instance_mask",
+    "evidence_urls": [
+      "https://streetview-waste.di.ubi.pt/",
+      "https://github.com/DiogoJPaulo/StreetView-Waste",
+      "https://openaccess.thecvf.com/content/WACV2026/papers/Paulo_StreetView-Waste_A_Multi-Task_Dataset_for_Urban_Waste_Management_WACV_2026_paper.pdf"
+    ]
+  },
+  "target": {
+    "role": "litter",
+    "ontology_path": "sanitation_litter_v1.json",
+    "ontology_sha256": "6902ce513b1d7f31ff4f2ebd38d5740a8d14a68469fc07f80b5c799b892d6968"
+  },
+  "requested_uses": [
+    "litter_search_detection",
+    "litter_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-06T19:02:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "This is a strong vehicle-domain candidate: official metadata reports two fisheye cameras on a waste-collection vehicle, 7,230 segmentation images, 5,149 instance masks, 4,197 positive images and negative examples. However, the download endpoint currently requires authorization, the data-specific license agreement and raw files were not obtained, and the published overview shows overflow beside containers rather than representative small roadway litter. Qualification requires signed reuse terms, original images/masks/splits, hashes, duplicate/sequence leakage checks and full-resolution review that clips or rejects non-traversable surfaces and containers.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "downloaded or locally available dataset",
+      "MIT-licensed dataset",
+      "qualified sweeper-ground litter training source",
+      "fallen-leaf training source",
+      "target-vehicle accuracy or deployment readiness"
+    ]
+  },
+  "sample_audit": {
+    "raw_positive_images_reviewed": 0,
+    "raw_negative_images_reviewed": 0,
+    "publisher_overview_images_reviewed": 1,
+    "published_segmentation_images": 7230,
+    "published_positive_segmentation_images": 4197,
+    "published_instance_masks": 5149,
+    "camera_domain": "two 180-degree fisheye cameras on a waste-collection vehicle",
+    "domain_gap": "primarily overflow beside containers; small free roadway litter and detached fallen leaves are not established",
+    "notes": "Only official metadata, the repository README/LICENSE and its composite overview were available. No raw training member was inspected."
+  }
+}

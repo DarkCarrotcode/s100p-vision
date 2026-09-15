@@ -1,0 +1,71 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "CigWasteNet YOLOv8-OBB",
+    "homepage": "https://github.com/KabirAhmad4/Intelligent-Cigarette-Butt-Detection-and-Localization-Using-YOLOv8-Segmentation",
+    "license": "MIT (publisher states that the dataset is released under the repository license)",
+    "license_url": "https://github.com/KabirAhmad4/Intelligent-Cigarette-Butt-Detection-and-Localization-Using-YOLOv8-Segmentation/blob/45f7582a38f372c1c59d38303aa1c1f4ab0540f9/LICENSE"
+  },
+  "source_class": {
+    "name": "cig_butt (class 0; declared non_cig_butt class 1 has zero annotations)",
+    "definition": "One oriented bounding box around a cigarette butt in each 512x512 smartphone image. Audited scenes include concrete, asphalt, dirt and grass; the source does not label whether the surface is traversable or sweepable.",
+    "annotation_type": "box",
+    "evidence_urls": [
+      "https://github.com/KabirAhmad4/Intelligent-Cigarette-Butt-Detection-and-Localization-Using-YOLOv8-Segmentation",
+      "https://github.com/KabirAhmad4/Intelligent-Cigarette-Butt-Detection-and-Localization-Using-YOLOv8-Segmentation/blob/45f7582a38f372c1c59d38303aa1c1f4ab0540f9/README.md",
+      "https://github.com/KabirAhmad4/Intelligent-Cigarette-Butt-Detection-and-Localization-Using-YOLOv8-Segmentation/blob/45f7582a38f372c1c59d38303aa1c1f4ab0540f9/dataset/CigWasteNet.yolov8-obb/data.yaml"
+    ]
+  },
+  "target": {
+    "role": "litter",
+    "ontology_path": "sanitation_litter_v1.json",
+    "ontology_sha256": "6902ce513b1d7f31ff4f2ebd38d5740a8d14a68469fc07f80b5c799b892d6968"
+  },
+  "requested_uses": [
+    "litter_search_detection"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-07T18:30:00+08:00",
+    "reviewer": "project ontology and structural audit",
+    "rationale": "Commit 45f7582a was fully downloaded and structurally audited: all 2000 images decode, all 2000 OBB rows are finite and valid, and no exact image, Roboflow source key or dHash<=2 near duplicate crosses the published split. However, every image has exactly one class-0 annotation, class 1 is unused, contradicting the README claim of two populated classes and roughly five objects per image. Forty deterministic samples show close-range smartphone views with targets on both pavement and non-traversable grass/dirt. The OBBs are boxes rather than object contours and the dataset has no empty negative frames. It may be used for cross-domain diagnosis and, after explicit surface filtering, search pretraining; it is not yet qualified as sweepable-ground litter and is not a fallen-leaf source.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "fallen-leaf training source",
+      "instance-segmentation mask source",
+      "qualified sweepable-ground litter source without surface filtering",
+      "two populated semantic classes",
+      "target-vehicle accuracy or deployment readiness"
+    ]
+  },
+  "sample_audit": {
+    "repository_commit": "45f7582a38f372c1c59d38303aa1c1f4ab0540f9",
+    "downloaded_bytes": 157762655,
+    "images": 2000,
+    "obb_annotations": 2000,
+    "split_images": {
+      "train": 1508,
+      "validation": 392,
+      "test": 100
+    },
+    "instances_by_declared_class": {
+      "cig_butt": 2000,
+      "non_cig_butt": 0
+    },
+    "images_reviewed_with_overlays": 40,
+    "exact_cross_split_groups": 0,
+    "publisher_source_key_cross_split_groups": 0,
+    "dhash_distance_le_2_cross_split_pairs": 0,
+    "observed_domain_notes": [
+      "close-range smartphone crops rather than vehicle-mounted forward views",
+      "concrete, asphalt, gravel, dirt and grass backgrounds",
+      "some cigarette butts lie on non-traversable vegetation",
+      "OBBs generally localize the object but contain rectangular background margins",
+      "no qualified fallen-leaf positives and no empty negative frames"
+    ],
+    "artifacts": [
+      "output/dataset_semantic_audit/cigwastenet_v2/report.json",
+      "output/dataset_semantic_audit/cigwastenet_v2/contact_sheet_40.jpg"
+    ]
+  }
+}

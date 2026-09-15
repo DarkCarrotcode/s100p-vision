@@ -1,0 +1,51 @@
+{
+  "schema": "cleaner.vision-coco-dynamic-obstacle-hbm-candidate/1.0",
+  "status": "board_verified_public_validation_candidate_not_vehicle_qualified",
+  "artifact": {
+    "board_path": "/opt/cleaner-vision/models/yolo11n_coco_detect_640_nv12.hbm",
+    "bytes": 9443288,
+    "sha256": "d85ac860665fcdce89daca949069eb858432521a1f74bfdab0a5e96b96af1625"
+  },
+  "source": {
+    "provider": "D-Robotics RDK Model Zoo S",
+    "repository": "https://github.com/D-Robotics/rdk_model_zoo_s",
+    "official_listing": "https://archive.d-robotics.cc/downloads/rdk_model_zoo/rdk_s100/Ultralytics_YOLO_OE_3.7.0/nash-m/",
+    "download_url": "https://archive.d-robotics.cc/downloads/rdk_model_zoo/rdk_s100/Ultralytics_YOLO_OE_3.7.0/nash-m/yolo11n_detect_nashm_640x640_nv12.hbm",
+    "toolchain": "OpenExplore 3.7.0",
+    "march": "nash-m",
+    "model_family": "Ultralytics YOLO11n Detect COCO80",
+    "license_notice": "Ultralytics YOLO is AGPL-3.0; commercial distribution requires separate legal review or an appropriate enterprise license"
+  },
+  "runtime": {
+    "input": "NV12 640x640 two-plane",
+    "output_tensors": 6,
+    "letterbox_pad_value": 114,
+    "inference_floor": 0.01,
+    "candidate_generation_threshold": 0.05,
+    "included_outputs": ["person", "vehicle", "animal"],
+    "excluded_coco_outputs": "all other COCO classes are pruned before NMS"
+  },
+  "public_validation": {
+    "dataset": "ROADWork validation 64 images",
+    "matching": "class-agnostic IoU50 against dynamic_obstacle boxes",
+    "threshold_0_05": {
+      "precision": 0.08150943396226415,
+      "recall": 0.5094339622641509,
+      "f1": 0.1405335068314899
+    },
+    "best_f1_threshold_0_4": {
+      "precision": 0.21403508771929824,
+      "recall": 0.28773584905660377,
+      "f1": 0.2454728370221328
+    },
+    "evidence": "evidence/coco_dynamic_roadwork_val_threshold_diagnostic.json",
+    "independent_test_available": false
+  },
+  "qualification": {
+    "target_camera_accuracy": false,
+    "target_vehicle_independent_test": false,
+    "commercial_license_cleared": false,
+    "independent_collision_sensor_integrated": false,
+    "motion_authorized": false
+  }
+}

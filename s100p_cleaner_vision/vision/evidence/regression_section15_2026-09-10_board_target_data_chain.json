@@ -1,0 +1,120 @@
+{
+  "schema": "cleaner.regression-evidence/1.0",
+  "date": "2026-09-10",
+  "scope": "Board-local HBN capture finalization, multi-route merge, storage preflight, metadata-only split proposal and HBM preannotation chain",
+  "safety": {
+    "live_camera_accessed": false,
+    "i2c_written": false,
+    "camera_stream_started": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "production_activated": false
+  },
+  "implemented_chain": [
+    "quality-qualified HBN triplet capture",
+    "hash-bound per-route target capture manifest",
+    "hash-verified independent-route merge",
+    "metadata-only capture-group split proposal",
+    "train/validation-only HBM preannotation",
+    "model-free blind test annotation package"
+  ],
+  "storage_policy": {
+    "merge_uses_hardlinks": false,
+    "source_frame_bytes_counted_before_staging": true,
+    "default_minimum_free_reserve_gib": 2.0,
+    "insufficient_space_creates_output_or_staging": false,
+    "reason": "Prevent merged target data from exhausting the board filesystem while preserving copy isolation from mutable source captures."
+  },
+  "changed_or_board_synced_files_sha256": {
+    "tools/prepare_vehicle_video.py": "2123653a4562c2c1983de5652f2bf738e4c8eebc599db07a1b6753336d8a7e87",
+    "tools/merge_vehicle_captures.py": "ecce9a09ac6f2a7aadb6f81d059f62e77045995b18ead0aec84cae16101756d1",
+    "tools/plan_vehicle_capture_splits.py": "7e036cb04b1ff1bbe9ba3e9bad477a1e037f553049f8abf76cebf4e624eef04e",
+    "tools/audit_vehicle_capture_metadata_coverage.py": "a6180c8a6e2e04c3006c859a050eec339c0734e423e2d860f524496c36008b13",
+    "tests/test_merge_vehicle_captures.py": "a03f8c005643d3eec5685e7b21d01217056c9c6b0e29f4827187bac28c341eab",
+    "tests/test_plan_vehicle_capture_splits.py": "b30714b4469ab4a67b6efe4b0d49a1f7ecbdd5fda9a307f0ea10acc780908721",
+    "tests/test_audit_vehicle_capture_metadata_coverage.py": "610cc6c47555aaceb1bb6c106593877465193881a9ea7e4068abf15ab2daeafe",
+    "vision/tests/test_hbn_dataset_capture.py": "364bac46883b601c86307323a2109fbb9bfc5d92ccb7619a91e4979cf5b5abde",
+    "vision/README.md": "095674f0018ab13d493705a7b596abd14bc3d4cc0fd3d9e419e4e6447897cca8",
+    "vision/docs/HBN_CAPTURE_IPC.md": "3c01cd17e4407078053d05a050e6f573aaddbaedff798c53e4939c335b30c259",
+    "vision/docs/IMPLEMENTATION_PLAN.md": "1ce555f721509aac8d3ab3484d7273e00c3639f796528af4004d185c399c28e9"
+  },
+  "regression": {
+    "host_data_chain": {
+      "tests_run": 33,
+      "passed": 33,
+      "status": "passed"
+    },
+    "board_data_chain": {
+      "tests_run": 33,
+      "passed": 33,
+      "status": "passed"
+    },
+    "board_hbn_two_route_integration": {
+      "synthetic_routes": 2,
+      "camera_frames": 6,
+      "capture_groups": 2,
+      "physical_camera_roles_preserved": [
+        "front_left",
+        "front",
+        "front_right"
+      ],
+      "hash_verified_merge": true,
+      "status": "passed"
+    },
+    "board_candidate_full": {
+      "release": "/opt/cleaner-vision/releases/20260909_vision_022",
+      "tests_run": 231,
+      "passed": 228,
+      "skipped": 3,
+      "status": "passed"
+    },
+    "section15": {
+      "15.1_cleaner_ai": {
+        "tests_run": 17,
+        "passed": 17
+      },
+      "15.2_health": {
+        "status": "ok",
+        "asr_ready": true,
+        "semantic_ready": true,
+        "startup_errors": {}
+      },
+      "15.3_semantic": {
+        "scenarios": 8,
+        "all_errors_empty": true,
+        "all_preview_only": true,
+        "model_cancel_total_ms": 3325.603
+      },
+      "15.4_audio": {
+        "text": "取消当前任务。",
+        "asr_inference_ms": 160.3,
+        "opcode": "0x0402",
+        "preview": true,
+        "semantic_total_ms": 3335.455
+      },
+      "15.5_visual_preview_bridge": {
+        "tests_run": 2,
+        "passed": 2,
+        "opcode": "0x0102",
+        "preview": true,
+        "dispatch": null
+      }
+    }
+  },
+  "qualification": {
+    "real_target_camera_data_collected": false,
+    "human_annotations_completed": false,
+    "target_vehicle_accuracy_qualified": false,
+    "target_vehicle_obstacle_mapping_qualified": false,
+    "motion_authorized": false
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0
+  },
+  "remaining_hardware_input": "Identify the exact part number physically connected to J2100_A before selecting a supplier camera profile or starting a real stream."
+}

@@ -1,0 +1,49 @@
+{
+  "test": "S100P to Jetson V/P/S text protocol PING handshake with extended delayed-response observation",
+  "timestamp_local_date": "2026-09-10",
+  "s100p": {
+    "host": "root@192.168.137.10",
+    "port": "/dev/ttyS2",
+    "settings": "115200 8N1 no-flow-control",
+    "uart_driver": "16550A",
+    "mmio": "0x394C0000",
+    "irq": 73
+  },
+  "protocol": {
+    "active_implementation": "uart_vps_receiver.py",
+    "formal_later_implementation": "uart_bridge_node.py + interboard.py",
+    "message_boundary": "LF",
+    "sent_ascii": "PING,trial-2\\n",
+    "sent_hex": "50 49 4e 47 2c 74 72 69 61 6c 2d 32 0a",
+    "expected_ascii": "PONG,trial-2"
+  },
+  "uart_counters": {
+    "before": {
+      "tx": 100,
+      "rx": 9
+    },
+    "final": {
+      "tx": 113,
+      "rx": 2025
+    },
+    "tx_delta": 13,
+    "rx_delta": 2016
+  },
+  "active_response_window": {
+    "seconds": 12.0,
+    "first_return_byte_ms": 353.242,
+    "received_bytes": 576,
+    "heartbeat_lines": 24,
+    "pong_found": false,
+    "other_lines": []
+  },
+  "additional_passive_window": {
+    "seconds": 30.0,
+    "received_bytes": 1440,
+    "heartbeat_lines": 60,
+    "pong_found": false,
+    "other_lines": []
+  },
+  "result": "FAIL_PING_NOT_HANDLED_BUT_BIDIRECTIONAL_UART_CONFIRMED",
+  "interpretation": "Jetson-to-S100P traffic is healthy and periodic at two HEARTBEAT lines per second. S100P transmitted the complete PING line, and the Jetson side was independently observed to receive it, but no PONG was emitted during 42 seconds of observation. This is a Jetson text-protocol handler/response-path issue rather than wire latency. Do not proceed to S or V tests until the PING branch returns PONG with the received nonce."
+}

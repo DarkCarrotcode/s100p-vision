@@ -1,0 +1,94 @@
+schema=cleaner.vision-oe-wsl-venv-finalize/1.0
+status=finalizing
+torch_policy=Ubuntu_22.04_CPU_only_system_package
+torch 1.8.0a0 cuda False
+numpy 1.23.0
+Collecting grpcio==1.66.1
+  Using cached grpcio-1.66.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.9 kB)
+Collecting paramiko>=3.1.0
+  Using cached paramiko-5.0.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting scp>=0.12.0
+  Using cached scp-0.16.1-py2.py3-none-any.whl.metadata (4.6 kB)
+Collecting typeguard>=2.13.3
+  Using cached typeguard-4.6.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting pydot
+  Using cached pydot-4.0.1-py3-none-any.whl.metadata (11 kB)
+Collecting tqdm
+  Using cached tqdm-4.70.0-py3-none-any.whl.metadata (57 kB)
+Collecting msgpack-numpy
+  Using cached msgpack_numpy-0.4.8-py2.py3-none-any.whl.metadata (5.0 kB)
+Collecting multiprocess
+  Using cached multiprocess-0.70.19-py310-none-any.whl.metadata (7.5 kB)
+Collecting schema!=0.7.3,!=0.7.6,>=0.7.2
+  Using cached schema-0.7.8-py2.py3-none-any.whl.metadata (34 kB)
+Requirement already satisfied: bcrypt>=3.2 in /usr/lib/python3/dist-packages (from paramiko>=3.1.0) (3.2.0)
+Requirement already satisfied: cryptography>=3.3 in /usr/lib/python3/dist-packages (from paramiko>=3.1.0) (3.4.8)
+Collecting invoke>=2.0 (from paramiko>=3.1.0)
+  Using cached invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting pynacl>=1.5 (from paramiko>=3.1.0)
+  Using cached pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting typing_extensions>=4.14.0 (from typeguard>=2.13.3)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pyparsing>=3.1.0 in /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages (from pydot) (3.3.2)
+Requirement already satisfied: numpy>=1.9.0 in /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages (from msgpack-numpy) (1.23.0)
+Collecting msgpack>=0.5.2 (from msgpack-numpy)
+  Using cached msgpack-1.2.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting dill>=0.4.1 (from multiprocess)
+  Using cached dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting cffi>=2.0.0 (from pynacl>=1.5->paramiko>=3.1.0)
+  Using cached cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->pynacl>=1.5->paramiko>=3.1.0)
+  Using cached pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Downloading grpcio-1.66.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 336.9 kB/s eta 0:00:00
+Downloading paramiko-5.0.0-py3-none-any.whl (208 kB)
+Downloading scp-0.16.1-py2.py3-none-any.whl (8.9 kB)
+Downloading typeguard-4.6.0-py3-none-any.whl (36 kB)
+Downloading pydot-4.0.1-py3-none-any.whl (37 kB)
+Downloading tqdm-4.70.0-py3-none-any.whl (80 kB)
+Downloading msgpack_numpy-0.4.8-py2.py3-none-any.whl (6.9 kB)
+Downloading multiprocess-0.70.19-py310-none-any.whl (134 kB)
+Downloading schema-0.7.8-py2.py3-none-any.whl (19 kB)
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading msgpack-1.2.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (407 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 153.1 kB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+Installing collected packages: schema, typing_extensions, tqdm, pydot, pycparser, msgpack, invoke, grpcio, dill, typeguard, multiprocess, msgpack-numpy, cffi, pynacl, paramiko, scp
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing-extensions 3.10.0.2
+    Not uninstalling typing-extensions at /usr/lib/python3/dist-packages, outside environment /opt/cleaner-vision-oe-venv.partial.v2
+    Can't uninstall 'typing-extensions'. No files were found to uninstall.
+Successfully installed cffi-2.1.1 dill-0.4.1 grpcio-1.66.1 invoke-3.0.3 msgpack-1.2.2 msgpack-numpy-0.4.8 multiprocess-0.70.19 paramiko-5.0.0 pycparser-3.0 pydot-4.0.1 pynacl-1.6.2 schema-0.7.8 scp-0.16.1 tqdm-4.70.0 typeguard-4.6.0 typing_extensions-4.16.0
+
+[notice] A new release of pip is available: 24.3.1 -> 26.2.1
+[notice] To update, run: /opt/cleaner-vision-oe-venv.partial.v2/bin/python -m pip install --upgrade pip
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/hbdk4_runtime_x86_64_unknown_linux_gnu_nash-4.7.5-py3-none-any.whl
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/hbdk4_march-4.7.5-cp310-abi3-manylinux_2_17_x86_64.whl
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/hbdk4_compiler-4.7.5-cp310-cp310-manylinux_2_17_x86_64.whl
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/hmct-2.6.5-cp310-cp310-linux_x86_64.whl
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/horizon_tc_ui-3.5.3-py3-none-linux_x86_64.whl
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/hbdnn-1.0.3-py3-none-any.whl
+Processing /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/hbm_infer-3.13.6-py3-none-any.whl
+Installing collected packages: hmct, hbm-infer, hbdnn, hbdk4-runtime-x86-64-unknown-linux-gnu-nash, hbdk4-march, hbdk4-compiler, horizon-tc-ui
+Successfully installed hbdk4-compiler-4.7.5 hbdk4-march-4.7.5 hbdk4-runtime-x86-64-unknown-linux-gnu-nash-4.7.5 hbdnn-1.0.3 hbm-infer-3.13.6 hmct-2.6.5 horizon-tc-ui-3.5.3
+
+[notice] A new release of pip is available: 24.3.1 -> 26.2.1
+[notice] To update, run: /opt/cleaner-vision-oe-venv.partial.v2/bin/python -m pip install --upgrade pip
+imports=ok
+torch_cuda False
+commands_begin
+check-model
+hb_compile
+hb_config_generator
+hb_eval_preprocess
+hb_model_info
+hb_verifier
+hbrt4-run-model-nash
+hmct-debugger
+hmct-info
+commands_end
+pygobject 3.42.1 requires pycairo, which is not installed.

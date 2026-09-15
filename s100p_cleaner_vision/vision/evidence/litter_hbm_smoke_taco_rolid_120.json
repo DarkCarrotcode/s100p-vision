@@ -1,0 +1,676 @@
+{
+  "schema": "cleaner.vision-s100p-single-hbm-benchmark/1.0",
+  "status": "completed",
+  "claim_scope": "S100P public-dataset HBM replay and timing only; not target-camera accuracy, power, map, or motion qualification",
+  "model": {
+    "name": "sanitation_litter_yolo11n_640_nv12",
+    "sha256": "2216679cf36bfaba5b1aa6399537fd2dec4b38d4181eb026d635f46e8621d37c",
+    "runtime": "drobotics-hbm-runtime",
+    "input_size_wh": [
+      640,
+      640
+    ],
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "sanitation_litter_yolo11n_640_nv12",
+      "task": "detection",
+      "class_names": [
+        "litter"
+      ],
+      "input_size_wh": [
+        640,
+        640
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            640,
+            640,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            320,
+            320,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            80,
+            80,
+            1
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "478",
+          "shape": [
+            1,
+            80,
+            80,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "492",
+          "shape": [
+            1,
+            40,
+            40,
+            1
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "500",
+          "shape": [
+            1,
+            40,
+            40,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "514",
+          "shape": [
+            1,
+            20,
+            20,
+            1
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "522",
+          "shape": [
+            1,
+            20,
+            20,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "478",
+        "492",
+        "500",
+        "514",
+        "522"
+      ]
+    }
+  },
+  "warmup": {
+    "count": 5,
+    "mean_ms": 14.921025,
+    "p50_ms": 6.986725,
+    "p95_ms": 46.8133,
+    "p99_ms": 46.8133,
+    "max_ms": 46.8133
+  },
+  "iterations": 120,
+  "unique_images": 24,
+  "timing_ms": {
+    "preprocess": {
+      "count": 120,
+      "mean_ms": 10.229920625,
+      "p50_ms": 4.804,
+      "p95_ms": 16.392325,
+      "p99_ms": 16.4761,
+      "max_ms": 16.47615
+    },
+    "inference": {
+      "count": 120,
+      "mean_ms": 1.9775281249999999,
+      "p50_ms": 1.909925,
+      "p95_ms": 2.2462,
+      "p99_ms": 2.36095,
+      "max_ms": 2.449525
+    },
+    "postprocess": {
+      "count": 120,
+      "mean_ms": 0.7803835416666666,
+      "p50_ms": 0.8363,
+      "p95_ms": 1.249475,
+      "p99_ms": 1.299275,
+      "max_ms": 1.3427
+    },
+    "total": {
+      "count": 120,
+      "mean_ms": 12.987832291666667,
+      "p50_ms": 8.151,
+      "p95_ms": 19.27615,
+      "p99_ms": 19.607225,
+      "max_ms": 19.8078
+    }
+  },
+  "measured_loop_elapsed_ms": 1594.9734,
+  "measured_loop_fps": 75.23636444344463,
+  "first_pass_predictions": [
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000875_000032.jpg",
+      "sha256": "804f2c52bc2c7b1eab43eeb8359a307ad8429aa302f6099843e65dc08aa576e0",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.7827098369598389,
+          "bbox_xyxy_px": [
+            133.85455322265625,
+            359.526611328125,
+            228.97909545898438,
+            468.0506591796875
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.5886384844779968,
+          "bbox_xyxy_px": [
+            134.01394653320312,
+            415.9474792480469,
+            227.50936889648438,
+            469.0338134765625
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.4738890826702118,
+          "bbox_xyxy_px": [
+            192.92919921875,
+            181.5981903076172,
+            211.32070922851562,
+            198.63760375976562
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000876_000067.jpg",
+      "sha256": "af67e4ca756e10d5469c06ac67bd12da3cdc02823da2a191e9f7066932fad77d",
+      "detections": []
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000877_000066.jpg",
+      "sha256": "f29cebf7eafc807d8a52bdb4d0ac8500423badeddfe1eb9cedcd39ea1f3825ae",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.584831714630127,
+          "bbox_xyxy_px": [
+            216.23257446289062,
+            190.62677001953125,
+            249.3574981689453,
+            218.42022705078125
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.5608348846435547,
+          "bbox_xyxy_px": [
+            357.1918029785156,
+            236.26724243164062,
+            391.48828125,
+            266.3214111328125
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.12877902388572693,
+          "bbox_xyxy_px": [
+            158.14483642578125,
+            113.01011657714844,
+            167.12942504882812,
+            120.24775695800781
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000878_000000.jpg",
+      "sha256": "baeba832d47022fc6dec92c9b334101d9efab9e6ed8ab2838d8149a1cc857ddd",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.39259210228919983,
+          "bbox_xyxy_px": [
+            280.70880126953125,
+            217.11473083496094,
+            294.6416015625,
+            230.4612274169922
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000879_000002.jpg",
+      "sha256": "06b77cebe93c0d9c8c9f81485694656e6fa271a1bb8e4b2bbdb06fc0f1364e84",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.3641582429409027,
+          "bbox_xyxy_px": [
+            239.35836791992188,
+            595.536376953125,
+            263.9007263183594,
+            617.3922729492188
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.3446093797683716,
+          "bbox_xyxy_px": [
+            217.43307495117188,
+            622.1368408203125,
+            246.28378295898438,
+            639.6325073242188
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.1838994026184082,
+          "bbox_xyxy_px": [
+            232.20428466796875,
+            589.2317504882812,
+            270.9556579589844,
+            617.3385620117188
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.14632461965084076,
+          "bbox_xyxy_px": [
+            254.4315185546875,
+            206.64308166503906,
+            269.531982421875,
+            220.68214416503906
+          ],
+          "polygon_xy_px": []
+        },
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.14299951493740082,
+          "bbox_xyxy_px": [
+            253.94863891601562,
+            204.75308227539062,
+            277.5084533691406,
+            221.18212890625
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000880_000003.jpg",
+      "sha256": "8b43a6f0724e05a47784ba296e6b264364f7107e217bdaf67f46506960a52722",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.6600143313407898,
+          "bbox_xyxy_px": [
+            159.33799743652344,
+            197.4711151123047,
+            195.784912109375,
+            232.47293090820312
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000881_000004.jpg",
+      "sha256": "b68f0fc0799bcf01a8ced6dd882db619173e88bef660aaa4dca3b55a39442b58",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.20425181090831757,
+          "bbox_xyxy_px": [
+            307.4304504394531,
+            199.88253784179688,
+            490.41943359375,
+            224.84259033203125
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000882_000005.jpg",
+      "sha256": "25962448e459c1a4b554771e6d0360eeade0bc9954bacf58050a3957ace27b9a",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.625481903553009,
+          "bbox_xyxy_px": [
+            311.43792724609375,
+            167.49032592773438,
+            359.7248840332031,
+            205.64691162109375
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000883_000006.jpg",
+      "sha256": "a3b6f28b64acc096c25780d95521d55d8c2ee9fe74c9b81de79ccff55ba886e4",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.5320394039154053,
+          "bbox_xyxy_px": [
+            260.81561279296875,
+            524.4866333007812,
+            330.37908935546875,
+            563.0930786132812
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000884_000007.jpg",
+      "sha256": "977edd6840f7aacc307324f7e0bb62d3f3f1e1dc22bf071ef731bc5037d20af1",
+      "detections": []
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000885_000008.jpg",
+      "sha256": "d637d323e74f276513d1b97ff2cdf4f7e3a1e553c90e8913084c8787b51dddf5",
+      "detections": []
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_taco/000886_000009.jpg",
+      "sha256": "a76bf727d3bb57e8d2c805ab9c7cccdc80a39651f631e3c1ab1e1633921a0ecf",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.4207906126976013,
+          "bbox_xyxy_px": [
+            174.1726837158203,
+            317.93994140625,
+            207.72885131835938,
+            336.6498718261719
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1.jpg",
+      "sha256": "d874f877f969f725a7a3d67ae24c381d1d7d10dc922b24e1e60ee86d5ff582be",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.14692990481853485,
+          "bbox_xyxy_px": [
+            341.2878723144531,
+            639.3251953125,
+            364.988037109375,
+            661.8797607421875
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1075.jpg",
+      "sha256": "d7ec31c54ca44d082f7a7806b4f79c641cd121638cc0a689d4c187c8d83ce135",
+      "detections": []
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1076.jpg",
+      "sha256": "f6245944734908e67897b5e098e67f2c266feb19b28c382902a2b9de5bccad59",
+      "detections": []
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1077.jpg",
+      "sha256": "fd5b5ce1ab0ffac2695f073be4f337e75b59011dd77b4280049baa03f2b6f2f8",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.18678027391433716,
+          "bbox_xyxy_px": [
+            557.83544921875,
+            563.4461059570312,
+            582.6280517578125,
+            582.4185791015625
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1078.jpg",
+      "sha256": "68229444cf6d82adf8b8b5a9da4c6c950689ed04933687a156984888acf58ffe",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.1119050681591034,
+          "bbox_xyxy_px": [
+            531.7745361328125,
+            574.807861328125,
+            552.8801879882812,
+            591.240234375
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1079.jpg",
+      "sha256": "7a8076d65f008e6f2f230d84a32168f8e15a63eee1ffff1a4e6d2fbc224ac6d0",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.18153172731399536,
+          "bbox_xyxy_px": [
+            488.76177978515625,
+            579.6912841796875,
+            519.8240966796875,
+            601.0989990234375
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1080.jpg",
+      "sha256": "adc1c1fb796797096c90d0f4fcc8ef4658de582cbbf731a59c1916d53d2eaa4f",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.1635875701904297,
+          "bbox_xyxy_px": [
+            449.6439514160156,
+            590.0394897460938,
+            478.7594909667969,
+            615.4219360351562
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1081.jpg",
+      "sha256": "1100d0a533d62c010df0fd71ad31ade583eadb0343d12d5314a430ac2f794253",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.2607845664024353,
+          "bbox_xyxy_px": [
+            394.8996276855469,
+            604.2354736328125,
+            426.81512451171875,
+            631.5145263671875
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1082.jpg",
+      "sha256": "f05b807f67450554f02de2a889e51ab1acfa2b23021088a1d6ba81a2260eba39",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.3472239673137665,
+          "bbox_xyxy_px": [
+            335.61212158203125,
+            618.8519897460938,
+            373.7274475097656,
+            648.3616943359375
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1083.jpg",
+      "sha256": "1b8aabebc647c96c75eed803458dfa3014bd2a2beddfe5390d29365efb7f91ab",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "litter",
+          "score": 0.3246881365776062,
+          "bbox_xyxy_px": [
+            254.43978881835938,
+            641.4666137695312,
+            291.7778015136719,
+            672.2556762695312
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1096.jpg",
+      "sha256": "8cf4190a5520b990abeb3cff36336f2b39af0f59e7fa8fed5de5f84c87cf7d31",
+      "detections": []
+    },
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1097.jpg",
+      "sha256": "84025b54cf04935a4370b5b05407d9a12a743cb4916ea5f298831b80f6377e17",
+      "detections": []
+    }
+  ],
+  "required_process_patterns": [
+    "cleaner_ai.main",
+    "oellm_run_deterministic"
+  ],
+  "process_presence": {
+    "before": {
+      "cleaner_ai.main": [
+        1504
+      ],
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "after": {
+      "cleaner_ai.main": [
+        1504
+      ],
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "present_before_and_after": true
+  },
+  "resources": {
+    "before": {
+      "capture_monotonic_ns": 31632663037875,
+      "loadavg": [
+        5.54,
+        5.61,
+        5.42
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14084032,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 47.287,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 45.637,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 43.251,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 42.701,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 44.901
+      },
+      "power_w": {}
+    },
+    "after": {
+      "capture_monotonic_ns": 31634373089025,
+      "loadavg": [
+        5.54,
+        5.61,
+        5.42
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14067968,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 47.287,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 45.637,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 43.986,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 43.436,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 45.637
+      },
+      "power_w": {}
+    }
+  },
+  "qualification_updated": false,
+  "motion_authorized": false,
+  "model_load_ms": 116.683525
+}

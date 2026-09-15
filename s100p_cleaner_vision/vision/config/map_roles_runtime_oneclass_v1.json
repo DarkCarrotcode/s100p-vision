@@ -1,0 +1,11 @@
+{
+  "schema": "cleaner.vision-map-class-roles/1.0",
+  "version": "runtime-oneclass-2026-09-08",
+  "candidate_litter_classes": ["litter"],
+  "static_obstacle_classes": [],
+  "dynamic_obstacle_classes": [],
+  "minimum_litter_promotion_score": 0.072,
+  "minimum_litter_obstacle_clearance_m": 0.4,
+  "promotion_obstacle_probability": 0.62,
+  "policy": "The current one-class model can populate only the expiring candidate layer. It cannot create planner-visible litter or authorize motion."
+}

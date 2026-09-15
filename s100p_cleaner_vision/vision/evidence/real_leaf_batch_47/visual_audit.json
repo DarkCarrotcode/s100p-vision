@@ -1,0 +1,54 @@
+{
+  "schema": "cleaner.vision-leaf-real-image-batch-visual-audit/1.0",
+  "audit_date": "2026-09-08",
+  "batch_report": {
+    "path": "batch_report.json",
+    "bytes": 36110,
+    "sha256": "5007491acdab288be354ab8673b642aa9a4c81027712128c95a36f0a3fa40f2d"
+  },
+  "scope": "47 public GOOSE-Ex source-domain frames; 23 manifest positives and 24 manifest negatives; not target sweeper data",
+  "frame_level_summary": {
+    "positive_frames_with_raw_candidate": "20/23",
+    "positive_frames_with_gated_map_candidate": "6/23",
+    "negative_frames_with_raw_candidate": "8/24",
+    "negative_frames_with_gated_map_candidate": "6/24",
+    "raw_detections": 109,
+    "gated_map_candidate_detections": 29
+  },
+  "sampled_overlays": [
+    {
+      "index": 6,
+      "manifest_kind": "negative",
+      "observation": "Small ground texture and sparse sub-policy leaf fragments were accepted; this is not reliable dense-patch discrimination."
+    },
+    {
+      "index": 13,
+      "manifest_kind": "negative",
+      "observation": "Construction soil and excavator-bucket regions were falsely classified as leaves and passed the source-domain surface gate."
+    },
+    {
+      "index": 26,
+      "manifest_kind": "positive",
+      "observation": "One small ground patch was accepted, but the scene is grass/soil rather than a target sweeper road acceptance case."
+    },
+    {
+      "index": 33,
+      "manifest_kind": "positive",
+      "observation": "The large leaf bank beside a container was rejected as nontraversable while a few small foreground regions passed."
+    },
+    {
+      "index": 39,
+      "manifest_kind": "positive",
+      "observation": "Several leaf regions on grass passed because the surface model treated part of the grass as traversable; this is unsafe for a road sweeper."
+    }
+  ],
+  "conclusion": "The batch exercises real-image polygon inference and fail-closed same-frame gating, but the current source-domain pair is not qualified for the candidate-litter map. Target-camera road/curb/grass/construction hard negatives and sweepable-leaf positives are required before HBM deployment qualification.",
+  "qualification": {
+    "reproducible_real_image_batch": true,
+    "target_vehicle_accuracy": false,
+    "candidate_litter_map_authorized": false,
+    "s100p_hbm_validated": false,
+    "host_cpu_timing_is_s100p_timing": false,
+    "motion_authorized": false
+  }
+}

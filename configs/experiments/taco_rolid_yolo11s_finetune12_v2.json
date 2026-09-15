@@ -1,0 +1,111 @@
+{
+  "schema": "cleaner.litter-training-experiment/1.0",
+  "name": "taco_rolid_balanced_clean_yolo11s_finetune12_v2",
+  "status": "frozen_public_test_recall_gate_failed_inactive",
+  "purpose": "Improve cross-domain litter recall without using either held-out test split for tuning.",
+  "source_checkpoint": {
+    "path": "H:/00000shijue/output/training/taco_rolid_balanced_clean_yolo11s_15_v1/weights/epoch13.pt",
+    "sha256": "ba7ef0e4dee4d95a3b0f261400632a76165bb074a9e8555a96beb10d4bef60ff",
+    "selection_report": "H:/00000shijue/output/evaluation/taco_rolid_balanced_clean_yolo11s_15_v1/checkpoint_selection_val.json",
+    "selection_split": "val"
+  },
+  "dataset": {
+    "joint_yaml": "H:/00000shijue/data/taco_rolid_joint/dataset.yaml",
+    "joint_yaml_sha256": "57fb2e9a785037d2db8b0a042479fb3c79005c92d504d5e19f732b4968de451e",
+    "joint_report": "H:/00000shijue/data/taco_rolid_joint/joint_report.json",
+    "taco_validation_yaml": "H:/00000shijue/data/taco_binary_yolo/dataset.yaml",
+    "taco_validation_yaml_sha256": "bcac7aed35deea5672a82386f562c0a229c0c52a651c8f0cb1998ff066ccf174",
+    "rolid_validation_yaml": "H:/00000shijue/data/rolid11k_yolo/dataset.yaml",
+    "rolid_validation_yaml_sha256": "fc3669967f1498f8990b65204a9ef8db7a57dc7f842789b19740d70559775988"
+  },
+  "training": {
+    "ultralytics_version": "8.4.21",
+    "polars_version": "1.44.2",
+    "epochs": 12,
+    "image_size": 640,
+    "batch": 16,
+    "device": 0,
+    "workers": 4,
+    "patience": 8,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0008,
+    "final_learning_rate_factor": 0.05,
+    "warmup_epochs": 0.5,
+    "cos_lr": true,
+    "close_mosaic": 4,
+    "save_period": 1,
+    "seed": 42,
+    "deterministic": true,
+    "cache": false
+  },
+  "selection": {
+    "eligible_checkpoints": "all periodic epoch<N>.pt files from retry1 plus the unchanged source epoch13 baseline",
+    "ultralytics_periodic_checkpoint_indexing": "results.csv epoch 1 is saved as epoch0.pt; selection joins by checkpoint file index + 1",
+    "rule": "maximize minimum per-domain validation mAP50-95, then harmonic mean, then macro mean",
+    "replacement_rule": "keep source epoch13 unless a retry1 checkpoint strictly improves the primary minimum per-domain validation mAP50-95 score",
+    "threshold_rule": "on validation only, maximize worst-domain F1 subject to recall >= 0.50 in both domains",
+    "held_out_test_used_for_training_checkpoint_or_threshold_selection": false
+  },
+  "post_training": {
+    "checkpoint_selection": "python tools/select_cross_domain_checkpoint.py --baseline output/training/taco_rolid_balanced_clean_yolo11s_15_v1/weights/epoch13.pt --candidate-dir output/training/taco_rolid_balanced_clean_yolo11s_finetune12_v2_retry1/weights --domain taco=data/taco_binary_yolo/dataset.yaml --domain rolid=data/rolid11k_yolo/dataset.yaml --output output/evaluation/taco_rolid_balanced_clean_yolo11s_finetune12_v2_retry1/checkpoint_selection_val.json --image-size 640 --batch 16 --device 0",
+    "threshold_selection_template": "python tools/select_cross_domain_threshold.py --model <selected_model_from_checkpoint_report> --domain taco=data/taco_binary_yolo --domain rolid=data/rolid11k_yolo --output output/evaluation/taco_rolid_balanced_clean_yolo11s_finetune12_v2_retry1/threshold_selection_val.json --image-size 640 --iou 0.50 --nms-iou 0.55 --min-confidence 0.01 --target-recall 0.50",
+    "test_policy": "Do not open either held-out test split until checkpoint and threshold are frozen."
+  },
+  "acceptance": {
+    "public_test_minimum_recall_each_domain": 0.5,
+    "target_camera_validation_required": true,
+    "autonomous_motion_authorized": false
+  },
+  "attempts": [
+    {
+      "name": "taco_rolid_balanced_clean_yolo11s_finetune12_v2",
+      "status": "failed_after_epoch1_before_checkpoint_write",
+      "cause": "Ultralytics delayed import of missing polars in save_model",
+      "results_csv_preserved": true,
+      "usable_checkpoint": false
+    },
+    {
+      "name": "taco_rolid_balanced_clean_yolo11s_finetune12_v2_retry1",
+      "status": "training_complete_checkpoint_selected",
+      "preflight": "polars, ultralytics, torch and CUDA imported successfully",
+      "first_checkpoint_write_verified": true,
+      "first_checkpoint": "weights/epoch0.pt",
+      "first_epoch_joint_validation_map50_95": 0.20703,
+      "epochs_completed": 12,
+      "elapsed_s": 4333.445783376694,
+      "selected_checkpoint": "weights/epoch11.pt",
+      "selected_checkpoint_sha256": "ce020d7be644832aedf2a77c23b0fe8e7129dd916f7fc5933c12c383c9d34f54",
+      "selected_taco_validation_map50_95": 0.367564464259,
+      "selected_rolid_validation_map50_95": 0.204192695982871,
+      "strict_minimum_domain_improvement": true,
+      "baseline_minimum_domain_map50_95": 0.192944558746126,
+      "selected_minimum_domain_map50_95": 0.204192695982871,
+      "checkpoint_selection_report_sha256": "898cb714d6296dfbf5b2f9c4496904a353926d2bbd7c8394aa8ab2e2c416b974"
+    }
+  ],
+  "frozen_result": {
+    "threshold": 0.3,
+    "threshold_selection_report_sha256": "34bab833c6dc4689609c62d1cf7f677d9578d8c7a0eeeb2069bd51ddb4190e6c",
+    "validation": {
+      "taco_precision": 0.6339468302658486,
+      "taco_recall": 0.5,
+      "taco_f1": 0.5590622182146078,
+      "rolid_precision": 0.73224043715847,
+      "rolid_recall": 0.5124282982791587,
+      "rolid_f1": 0.6029246344206974
+    },
+    "held_out_test": {
+      "taco_precision": 0.6497584541062802,
+      "taco_recall": 0.4727592267135325,
+      "taco_f1": 0.5473041709053916,
+      "rolid_precision": 0.7285968028419183,
+      "rolid_recall": 0.4897325692454632,
+      "rolid_f1": 0.5857489647294016,
+      "minimum_recall_gate": 0.5,
+      "gate_satisfied": false,
+      "test_used_for_retuning": false
+    },
+    "deployment": "inactive_do_not_export_to_hbm_until_new_unseen_target_camera_validation_justifies_reconsideration"
+  },
+  "output": "H:/00000shijue/output/training/taco_rolid_balanced_clean_yolo11s_finetune12_v2_retry1"
+}

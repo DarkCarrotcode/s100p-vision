@@ -1,0 +1,189 @@
+# 训练与板端共享的建议默认值；正式值由验证集阈值扫描确定。
+detector:
+  family: yolo11n-detect
+  model: models/s100p/sanitation_litter_yolo11n.onnx
+  input_size: [640, 640]
+  precision: int8
+  # Frozen jointly on TACO and RoLID validation; do not retune on test.
+  score_threshold: 0.11
+  nms_iou_threshold: 0.55
+  classes: [litter]
+
+# 独立的公开域候选搜索件；不得替换上面的目标车 litter 角色。
+candidate_detector:
+  family: yolo11n-detect
+  model: output/training/plitterstreet_candidate_balanced_yolo11n_50/weights/epoch46.onnx
+  model_contract: candidate-plitter-v1
+  input_size: [640, 640]
+  precision: float_onnx_pending_int8
+  threshold_report: output/evaluation/plitterstreet_candidate_balanced_yolo11n_50/candidate_thresholds_val.json
+  validation_thresholds: [0.10, 0.63, 0.21, 0.63]
+  validation_recall_constraints_met: true
+  score_floor_for_validation_inference: 0.01
+  classes: [candidate_plastic, candidate_pile, candidate_face_mask, bin]
+  authorized_for_autonomous_cleaning: false
+
+near_segmenter:
+  family: yolo11n-seg
+  # Public TACO binary mask baseline; replace after target-vehicle leaf-mask training.
+  model: output/training/taco_binary_yolo11n_seg/weights/best.pt
+  # Sequence-name-isolated GOOSE leaf experiment; public diagnostic F1 is only
+  # 0.204 at 0.03, so it is exported/testable but not the production default.
+  experimental_leaf_candidate: models/s100p/sanitation_leaf_coverage_yolo11n_seg.onnx
+  experimental_leaf_score_threshold: 0.03
+  input_size: [640, 640]
+  precision: int8
+  score_threshold: 0.25
+  nms_iou_threshold: 0.55
+  classes: [litter]
+
+obstacle_segmenter:
+  family: yolo11n-seg
+  # Public GOOSE, with validation sequence names excluded from training.
+  # Auxiliary local-map evidence only; never use as the independent emergency chain.
+  experimental_model: models/s100p/sanitation_obstacle_yolo11n_seg.onnx
+  input_size: [640, 640]
+  precision: int8
+  score_threshold: 0.20
+  nms_iou_threshold: 0.55
+  classes: [static_obstacle, dynamic_obstacle]
+  temporal_confirmation_frames: 2
+  projection_policy: ground_contact_band
+
+# 许可隔离的 LostAndFound 非商业研究件；不能替换上面的目标车障碍角色，
+# 也不能在 supervised_trial/target_vehicle 下授权运动。官方 test 已打开，
+# 后续不得基于该 test 在 nano/small、epoch、阈值或尺寸间继续选择。
+road_hazard_research:
+  family: yolo11s-seg
+  pytorch_model: output/training/lost_and_found_road_hazard_yolo11s_rect_v1/weights/epoch39.pt
+  floating_split_head_onnx: output/evaluation/lost_and_found_road_hazard_yolo11s_rect_v1/s100p_candidate/road_hazard_yolo11s_seg_split_head_384x1024.onnx
+  model_sha256: 2a9478248add672da3426589fe7993883e4542ddde31b38e348ebe680a5da078
+  onnx_sha256: 55f8f3263ef9353e04685c4e1470a8c255954307b9c41d2b5cd855d900a4f74e
+  input_size: [384, 1024]
+  precision: float_onnx_pending_int8
+  score_threshold: 0.30
+  classes: [road_hazard]
+  runtime_role_mapping: static_obstacle
+  official_test_component_recall_iou_0_25: 0.5574954846478025
+  commercial_training_or_deployment_eligible: false
+  target_vehicle_deployment_eligible: false
+  motion_authorized: false
+
+tracking:
+  enabled: true
+  image_association: bytetrack_optional
+  map_tracker: constant_velocity_greedy
+  track_buffer_frames: 20
+  confirmation_hits: 2
+  track_timeout_s: 1.0
+  maximum_association_distance_m: 0.80
+  maximum_speed_mps: 5.0
+  velocity_smoothing: 0.60
+  prediction_horizon_s: 2.0
+  prediction_step_s: 0.25
+  base_uncertainty_radius_m: 0.25
+  uncertainty_growth_mps: 0.20
+  confidence_half_life_s: 3.0
+
+mapping:
+  resolution_m: 0.10
+  local_size_m: [40.0, 40.0]
+  dynamic_decay: 0.82
+  dynamic_half_life_s: 1.0
+  # A single static detection blocks immediately but expires unless a second
+  # camera frame confirms it within this window.
+  static_confirmation_hits: 2
+  static_confirmation_window_s: 1.0
+  static_clear_visible_misses: 3
+  # A one-off false positive must be re-observed promptly. Once two hits are
+  # reached, the target persists until the clean action is acknowledged.
+  litter_confirmation_hits: 2
+  litter_confirmation_window_s: 1.0
+  # Associate bounded map-projection jitter between different camera frames.
+  litter_confirmation_radius_m: 0.30
+  # 未经表面/容量/危险三门验证的公开域候选会自动清除。
+  candidate_litter_ttl_s: 5.0
+  max_ground_range_m: 20.0
+  publish_rate_hz: 10
+
+runtime_budget:
+  camera_fps: 20
+  detector_target_fps: 15
+  end_to_end_p99_ms: 100
+  emergency_stop_p99_ms: 1000
+  vision_memory_budget_mb: 1024
+  scheduling:
+    # Obstacle inference is safety-priority and is not reduced by adaptive load shedding.
+    obstacle_segmenter_fps: 15
+    search_detector_fps: 15
+    near_segmenter_fps: 5
+    degraded_search_detector_fps: 10
+    degraded_near_segmenter_fps: 2.5
+    critical_search_detector_fps: 5
+    near_segmenter_trigger_range_m: 3.0
+    # CLI fallback before calibration: run near segmentation when a SEARCH box
+    # bottom crosses 60% of image height. Replace with metric range after calibration.
+    near_segmenter_trigger_bottom_fraction: 0.60
+    frame_queue_length: 1
+    drop_policy: oldest
+    maximum_input_age_ms: 150
+    maximum_publish_age_ms: 200
+    maximum_camera_age_ms: 250
+    maximum_obstacle_age_ms: 250
+    maximum_pose_alignment_age_ms: 150
+    maximum_pose_interpolation_gap_ms: 200
+    maximum_pose_extrapolation_ms: 50
+    maximum_pose_linear_speed_mps: 3.0
+    maximum_pose_angular_speed_deg_s: 180.0
+    require_ground_plane_alignment: true
+    maximum_ground_plane_alignment_age_ms: 150
+    maximum_ground_plane_interpolation_gap_ms: 200
+    maximum_ground_plane_extrapolation_ms: 50
+    cycle_deadline_ms: 100
+    degrade_after_consecutive_misses: 3
+    critical_after_consecutive_misses: 6
+    recover_after_consecutive_good_cycles: 10
+    llm_priority: lower_than_safety_and_perception
+
+planner:
+  obstacle_probability: 0.62
+  vehicle_radius_m: 0.35
+  safety_margin_m: 0.25
+  extra_clearance_m: 0.30
+  litter_threshold: 0.40
+  minimum_litter_observations: 2
+  cleaning_radius_m: 0.35
+  cruise_speed_mps: 1.20
+  cautious_speed_mps: 0.45
+  # Placeholder until target-vehicle pickup-rate trials freeze an effective limit.
+  cleaning_speed_mps: 0.45
+  cautious_gap_merge_m: 0.30
+  # Placeholder until target-vehicle commanded-speed step tests establish
+  # controller latency and a conservative lower-bound deceleration.
+  cautious_deceleration_mps2: 0.80
+  speed_command_latency_s: 0.15
+  angular_speed_deg_s: 70.0
+  clean_lead_m: 0.80
+  # Bounded target-order search: 1 is greedy; 4 is the tested default.
+  route_beam_width: 4
+  # Adds a completion-time preference to the calibrated energy objective.
+  time_priority_wh_per_s: 0.02
+  target_reward_weight: 0.40
+  # Development-only placeholders. target_vehicle sequence ignores these and
+  # requires sanitation-energy-calibration/2 measured coefficients.
+  drive_energy_wh_per_m: 0.75
+  turn_energy_wh_per_rad: 0.18
+  cleaner_power_w: 180.0
+  idle_power_w: 35.0
+
+plan_monitor:
+  # Host revalidates the unexecuted route against each fresh semantic map.
+  maximum_plan_age_s: 5.0
+  maximum_map_age_s: 0.50
+  maximum_path_deviation_m: 0.50
+  obstacle_probability: 0.62
+  vehicle_radius_m: 0.35
+  safety_margin_m: 0.25
+  # STOP with flags bit2 bypasses normal plan/id ordering. A replacement
+  # motion plan is forbidden until its ACK is received.
+  preempt_stop_timeout_s: 1.0

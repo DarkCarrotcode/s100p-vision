@@ -1,0 +1,4 @@
+{"schema":"cleaner.vision-speed-trace-sample/1.0","frame_seq":0,"vehicle_speed_mps":0.0,"sample_age_ms":5.0}
+{"schema":"cleaner.vision-speed-trace-sample/1.0","frame_seq":1,"vehicle_speed_mps":0.2,"sample_age_ms":5.0}
+{"schema":"cleaner.vision-speed-trace-sample/1.0","frame_seq":2,"vehicle_speed_mps":1.2,"sample_age_ms":5.0}
+{"schema":"cleaner.vision-speed-trace-sample/1.0","frame_seq":3,"vehicle_speed_mps":2.0,"sample_age_ms":151.0}

@@ -1,0 +1,15 @@
+{
+  "_note": "Approximate public dashcam geometry for software integration only; not a calibrated target-vehicle camera.",
+  "width": 1920,
+  "height": 1080,
+  "fx": 1200.0,
+  "fy": 1200.0,
+  "cx": 960.0,
+  "cy": 540.0,
+  "camera_height_m": 1.2,
+  "pitch_down_deg": 12.0,
+  "max_ground_range_m": 50.0,
+  "excluded_image_polygons": [
+    [[0, 790], [1920, 790], [1920, 1080], [0, 1080]]
+  ]
+}

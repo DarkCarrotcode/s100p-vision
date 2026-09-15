@@ -1,0 +1,67 @@
+{
+  "schema": "cleaner.vision-regression-evidence/1.0",
+  "generated_at": "2026-09-10T03:35:22+08:00",
+  "board": "root@192.168.137.10",
+  "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+  "production_release": "/opt/cleaner-vision/releases/20260909_vision_020",
+  "candidate_activated": false,
+  "motion_authorized": false,
+  "change": {
+    "purpose": "Expose whether the front obstacle inference cadence can spatially support the reported vehicle speed.",
+    "front_obstacle_rate_hz": 8.0,
+    "maximum_travel_per_front_sample_m": 0.1,
+    "maximum_supported_speed_mps": 0.8,
+    "telemetry_input_validation_ceiling_mps": 5.0,
+    "telemetry_ceiling_is_motion_safe_speed": false,
+    "policy": "This is an external fail-closed safety gate; the scheduler never sends motion commands."
+  },
+  "candidate_files_sha256": {
+    "cleaner_vision/multi_camera_scheduler.py": "dce1cbab07d352c951b52e6cdf05c0a8fc95f119b4e6e184f9d3c327ba5547c9",
+    "tests/test_multi_camera_scheduler.py": "c17a04bc2e03f4fdc38630008a6a88098e747a9e7472b080c27c87c7575cf5b0",
+    "config/candidate_model_set_v2.json": "889fb6b8ffff250c8e569a498f51a30bb1a01dcb7f3cb558ed74a081f8373ac5",
+    "tests/test_model_set.py": "1ea31ee0e9527ddadcdffbba81c164df3ff7e519aad3aa054f8ee24bd9c46573",
+    "README.md": "1889781eb2516a8136a349f5247c18125f3d04a2cf46491e9b8f24da35241b49",
+    "docs/IMPLEMENTATION_PLAN.md": "8fe3ee0396bac7d33606d5a241eb57cda9dcdf1be3f2180ad9e0b91121021fea"
+  },
+  "results": {
+    "candidate_vision_pytest": {
+      "passed": 189,
+      "skipped": 3,
+      "failed": 0
+    },
+    "cleaner_ai_unittest": {
+      "passed": 17,
+      "failed": 0
+    },
+    "health": {
+      "status": "ok",
+      "asr_ready": true,
+      "semantic_ready": true,
+      "startup_errors": {}
+    },
+    "semantic_preview": {
+      "cases": 8,
+      "all_errors_empty": true,
+      "all_preview_only": true
+    },
+    "websocket_cancel_audio_preview": {
+      "transcript": "取消当前任务。",
+      "action": "cancel_task",
+      "protocol": "cleaner.lower-command/1.0",
+      "opcode": "0x0402",
+      "preview": true
+    },
+    "vision_to_action_preview_tests": {
+      "passed": 4,
+      "failed": 0,
+      "pytest_plugin_autoload_disabled": true,
+      "reason": "Avoid incompatible board-wide AnyIO pytest entry point; no package was installed or replaced.",
+      "contract": "stable map target -> clean_point -> cleaner.lower-command/1.0 -> 0x0102 -> preview=true"
+    },
+    "cleaner_ai_service": {
+      "active": true,
+      "enabled": true,
+      "restart_count": 0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "sanitation-target-ontology/1",
+  "role": "dynamic_obstacle",
+  "canonical_name": "potentially_moving_path_obstacle",
+  "definition": "A person, vehicle, animal or machine that can move unexpectedly and whose current or predicted footprint can intersect the sweeper's path.",
+  "include": [
+    "workers, police officers, pedestrians and other people in or near the vehicle corridor",
+    "work vehicles, police vehicles and mobile machinery whether moving or temporarily stopped",
+    "tracked object footprints and short-horizon predicted occupancy generated from temporally associated detections"
+  ],
+  "exclude": [
+    "barriers, fences, cones, drums, fixed signs and other stationary traffic-control devices",
+    "road markings, shadows and surface appearance",
+    "unreviewed catch-all object categories",
+    "a velocity claim inferred from a single image without temporal or external motion evidence"
+  ],
+  "required_annotation_uses": {
+    "cross_domain_obstacle_pretraining": [
+      "box",
+      "polygon",
+      "semantic_mask",
+      "instance_mask"
+    ],
+    "obstacle_occupancy_mapping": [
+      "polygon",
+      "semantic_mask",
+      "instance_mask"
+    ]
+  },
+  "operational_note": "Class membership means dynamic-capable, not that motion was measured in one frame. Runtime speed and predicted corridors require timestamps, pose compensation and temporal association."
+}

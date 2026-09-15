@@ -1,0 +1,71 @@
+{
+  "schema": "sanitation-vision-development-evidence/1",
+  "created_utc": "2026-09-09T21:26:19Z",
+  "claim_scope": "Software-only target-vehicle annotation isolation and integrity gates; not target-camera accuracy, model qualification, obstacle-safety qualification, power qualification, or motion authorization",
+  "result": "passed",
+  "contracts": {
+    "development_partition": "train+val may receive unreviewed model suggestions",
+    "blind_test_partition": "test receives a separate zero-annotation package without loading or running a model",
+    "merge": "reviewed development and blind-test exports must exactly cover their frozen partitions and preserve capture metadata",
+    "ground_truth": "merged output remains ground_truth=false until exact-COCO per-frame human signoff and dataset finalization"
+  },
+  "failure_closed_checks": [
+    "group split must exactly cover every capture_group",
+    "duplicate image_id is rejected",
+    "image path escape is rejected",
+    "missing or SHA-256-changed image is rejected before model inference",
+    "blind-test annotations with score or source_model are rejected",
+    "blind-test annotations marked as unreviewed suggestions are rejected",
+    "output overwrite is rejected"
+  ],
+  "host": {
+    "tests": "tests/test_vehicle_annotation_contract.py tests/test_preannotate_vehicle_frames.py tests/test_merge_reviewed_vehicle_coco.py tests/test_finalize_vehicle_dataset.py",
+    "result": "44 passed in 3.12s"
+  },
+  "board_candidate": {
+    "path": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "lightweight_contract_result": "6 passed in 0.04s",
+    "full_candidate_result": "195 passed, 3 skipped in 4.53s",
+    "root_bytes_total": 47780933632,
+    "root_bytes_used": 29419565056,
+    "root_bytes_available": 16305668096
+  },
+  "section_15_regression": {
+    "cleaner_ai_unit_tests": "17 passed",
+    "health": {
+      "status": "ok",
+      "sensevoice_ready": true,
+      "qwen_ready": true
+    },
+    "semantic": "8/8 preview-only scenarios with errors=[]",
+    "fixed_audio": {
+      "text": "取消当前任务。",
+      "protocol": "cleaner.lower-command/1.0",
+      "opcode": "0x0402",
+      "preview": true
+    },
+    "vision_target_preview": {
+      "result": "4 passed",
+      "contract": "stable map target -> clean_point -> actions validation -> cleaner.lower-command/1.0 -> 0x0102 -> preview=true -> dispatch=null"
+    }
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_only": true,
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "motion_authorized": false
+  },
+  "files_sha256": {
+    "tools/vehicle_annotation_contract.py": "7ec56041fc4864b41e56fd35788fd15a472b8b520df4a7717560089f07383ef4",
+    "tools/prepare_blind_test_annotation.py": "cdf300912b2f968566cc2c5b7bb9901ee1c428c82021f1557703bc4fd3c6ce9a",
+    "tools/merge_reviewed_vehicle_coco.py": "1b4028adb2cc158bc042236e887bf7aadf83afff9cfb0e393e16f3ad20d18a51",
+    "docs/TARGET_VEHICLE_DATA_LOOP.md": "55ab52b014b4e40324a034240f025d107b82cca3693c4cb9409d38d31bcfbcd8"
+  },
+  "next_real_evidence": [
+    "Map J2100 ports A/B/C/D to exact camera part number and physical role",
+    "Acquire native frames, then calibrate intrinsics/extrinsics per physical camera",
+    "Collect independent route groups and create frozen train/val/test splits",
+    "Run HBM preannotation only on train/val and manual isolated annotation on test"
+  ]
+}

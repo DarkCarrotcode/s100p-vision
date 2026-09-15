@@ -1,0 +1,27 @@
+[Unit]
+Description=Independent cleaner vision metadata service
+After=local-fs.target
+
+[Service]
+Type=simple
+User=cleaner-vision
+Group=cleaner-vision
+EnvironmentFile=-/etc/cleaner-vision.env
+WorkingDirectory=/opt/cleaner-vision/current
+ExecStart=/usr/bin/python3 -m cleaner_vision.service
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RuntimeDirectory=cleaner-vision
+StateDirectory=cleaner-vision
+ReadWritePaths=/run/cleaner-vision /var/lib/cleaner-vision
+
+# Do not install this unit until a board runtime backend and input source have
+# been selected. It deliberately has no dependency on cleaner-ai.service.
+
+[Install]
+WantedBy=multi-user.target
+

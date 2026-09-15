@@ -1,0 +1,46 @@
+schema=cleaner.vision-oe-wsl-inventory/1.0
+top_level
+d /opt/drobotics_s100_s600_open_explorer_v3.7.0/package
+d /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/board
+d /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host
+d /opt/drobotics_s100_s600_open_explorer_v3.7.0/samples
+d /opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ai_toolchain
+d /opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ucp_tutorial
+f /opt/drobotics_s100_s600_open_explorer_v3.7.0/README-CN
+f /opt/drobotics_s100_s600_open_explorer_v3.7.0/README-EN
+f /opt/drobotics_s100_s600_open_explorer_v3.7.0/resolve_all.sh
+f /opt/drobotics_s100_s600_open_explorer_v3.7.0/run_docker.sh
+l /opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/model_zoo
+ai_toolchain_files
+hbdk4_compiler-4.7.5-cp310-cp310-manylinux_2_17_x86_64.whl 606949823
+hbdk4_compiler-4.7.5-cp311-cp311-manylinux_2_17_x86_64.whl 606951072
+hbdk4_march-4.7.5-cp310-abi3-manylinux_2_17_x86_64.whl 220177
+hbdk4_runtime_aarch64_unknown_linux_gnu_nash-4.7.5-py3-none-any.whl 21808391
+hbdk4_runtime_aarch64_unknown_nto_qnx800_nash-4.7.5-py3-none-any.whl 22509560
+hbdk4_runtime_x86_64_unknown_linux_gnu_nash-4.7.5-py3-none-any.whl 63987273
+hbdnn-1.0.3-py3-none-any.whl 2228405
+hbm_infer-3.13.6-py3-none-any.whl 66679538
+hmct-2.6.5-cp310-cp310-linux_x86_64.whl 10633829
+hmct-2.6.5-cp311-cp311-linux_x86_64.whl 10639502
+hmct_gpu-2.6.5+cu126-cp310-cp310-linux_x86_64.whl 12022899
+hmct_gpu-2.6.5+cu126-cp311-cp311-linux_x86_64.whl 12028502
+horizon_plugin_profiler-3.1.5-py3-none-any.whl 308176
+horizon_plugin_pytorch-3.1.5+cu118.torch230-cp310-cp310-linux_x86_64.whl 52467777
+horizon_plugin_pytorch-3.1.5+cu118.torch230-cp311-cp311-linux_x86_64.whl 52469196
+horizon_plugin_pytorch-3.1.5+cu126.torch260-cp310-cp310-linux_x86_64.whl 52859661
+horizon_plugin_pytorch-3.1.5+cu126.torch260-cp311-cp311-linux_x86_64.whl 52860617
+horizon_plugin_pytorch-3.1.5+cu128.torch280-cp310-cp310-linux_x86_64.whl 60649975
+horizon_tc_ui-3.5.3-py3-none-linux_x86_64.whl 414076
+horizon_torch_samples-3.1.19-py3-none-any.whl 1485833
+requirements.txt 510
+setup_candidates
+yolo_config_candidates
+/opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ai_toolchain/horizon_model_convert_sample/04_detection/01_yolov2_darknet19/yolov2_darknet19_config.yaml
+/opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ai_toolchain/horizon_model_convert_sample/04_detection/02_yolov3_darknet53/yolov3_darknet53_config.yaml
+/opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ai_toolchain/horizon_model_convert_sample/04_detection/03_yolov5x/yolov5x_config.yaml
+/opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ai_toolchain/horizon_model_convert_sample/04_detection/08_yolov4/yolov4_config.yaml
+/opt/drobotics_s100_s600_open_explorer_v3.7.0/samples/ai_toolchain/horizon_model_convert_sample/04_detection/09_yolov3_vargdarknet/yolov3_vargdarknet_config.yaml
+venv_capability
+python3_venv=yes
+python3-venv	
+python3.10-venv	

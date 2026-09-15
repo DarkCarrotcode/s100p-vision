@@ -1,0 +1,64 @@
+{
+  "schema": "cleaner.target-capture-manifest-bridge-evidence/1.0",
+  "date": "2026-09-09",
+  "scope": "convert one completed synchronized three-camera capture into the existing target-vehicle dataset contract",
+  "implementation": {
+    "entry_point": "cleaner-vision-finalize-capture",
+    "module_sha256": "4481c8a4283e3fd18c46b4422831d7c390fd8a0f92364788d0f2d953b0e054c5",
+    "test_sha256": "edcb4df42d815a08eb5800cd8d696b56f896b05c0f76aa75ec924bec238884e8",
+    "output_schema": "sanitation-target-capture/1",
+    "fingerprint_schema": "sanitation-target-capture-fingerprint/2",
+    "split_default": "unassigned",
+    "capture_group_atomic_unit": "one complete synchronized three-camera recording",
+    "physical_camera_role_values": ["front_left", "front", "front_right"]
+  },
+  "validation": {
+    "staging_vision_tests": {"run": 179, "failures": 0, "skipped": 1},
+    "formal_integrated_vision_tests": {"run": 179, "failures": 0, "skipped": 0},
+    "s100p_candidate_021_vision_tests": {"run": 179, "failures": 0, "skipped": 3},
+    "existing_training_tool_compatibility": {
+      "source_manifests": 2,
+      "merged_frames": 12,
+      "merged_capture_groups": 2,
+      "fingerprint_byte_compatible": true,
+      "chinese_conditions_preserved": true
+    },
+    "tamper_checks": [
+      "rig preset byte count and SHA-256",
+      "bundle JSONL byte count and SHA-256",
+      "per-image byte count and SHA-256",
+      "contiguous bundle sequence",
+      "strictly increasing per-role camera sequence and monotonic timestamp",
+      "recorded versus recomputed timestamp envelope and pairing skew",
+      "duplicate image content",
+      "forbidden localization, map or motion qualification"
+    ]
+  },
+  "s100p_deployment": {
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_021",
+    "active_release_unchanged": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_activated": false,
+    "cleaner_ai_active": true,
+    "cleaner_ai_restarts": 0,
+    "cleaner_vision_active": false,
+    "pre_update_backup": {
+      "path": "/opt/cleaner-vision/backups/20260909_target_capture_manifest_bridge_021_before.tar.gz",
+      "bytes": 24472,
+      "sha256": "60f67e0bd8a0483826bc1fa98486e529b35830bf57ad3c1d8b8532223c7ef5ba"
+    },
+    "health": {
+      "status": "ok",
+      "asr_ready": true,
+      "semantic_ready": true,
+      "startup_errors": {}
+    }
+  },
+  "real_world_state": {
+    "target_camera_frames_captured": false,
+    "target_camera_accuracy_measured": false,
+    "three_camera_hardware_synchronization_verified": false,
+    "localization_qualified": false,
+    "map_write_allowed": false,
+    "motion_authorized": false
+  }
+}

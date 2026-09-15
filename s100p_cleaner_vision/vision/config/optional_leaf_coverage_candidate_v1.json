@@ -1,0 +1,94 @@
+{
+  "schema": "cleaner.vision-optional-model-candidate/1.0",
+  "role": "leaf_coverage",
+  "status": "hbm_interface_passed_public_int8_accuracy_failed_not_deployable",
+  "task": "semantic_binary",
+  "classes": ["background", "fallen_leaf_patch"],
+  "input_shape_nchw": [1, 3, 384, 640],
+  "outputs": 1,
+  "host_source": "H:\\00000shijue\\models\\s100p\\sanitation_leaf_coverage_lraspp_expanded_holdout_384x640.onnx",
+  "bytes": 12875456,
+  "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b",
+  "verification": {
+    "path": "H:\\00000shijue\\models\\s100p\\sanitation_leaf_coverage_lraspp_expanded_holdout_384x640.onnx.verification.json",
+    "bytes": 7823,
+    "sha256": "873d99693d6a6d64f6867285683af8780f8ca78134ae2603af4623ac3bdb06ae",
+    "frozen_threshold": 0.65,
+    "maximum_abs_logit_error": 0.000046253204345703125,
+    "threshold_disagreement_pixels": 0
+  },
+  "openexplorer_compatibility_rewrite": {
+    "source": "H:\\00000shijue\\models\\s100p\\sanitation_leaf_coverage_lraspp_expanded_holdout_384x640_oe.onnx",
+    "bytes": 12860016,
+    "sha256": "a9282818bc06a173acb881ae29a0a91b6544c772ae108d852be8a8494b5b66a5",
+    "report_sha256": "c95349d43ef010970d5f46b6c7e692c1bc79a47156f4128de17bbcea66234eed",
+    "rewrite": "fold numerically dead first MobileNetV3 SE branch to per-channel HardSigmoid(fc2_bias)",
+    "frozen_samples": 12,
+    "maximum_abs_logit_error": 0.0,
+    "maximum_abs_leaf_probability_error": 0.0,
+    "threshold_disagreement_pixels": 0
+  },
+  "hbm_interface_candidate": {
+    "board_path": "/opt/cleaner-vision/releases/20260909_vision_022/models/sanitation_leaf_coverage_lraspp_384x640_nv12.hbm",
+    "bytes": 6715728,
+    "sha256": "c7df1195573c5a976867eb0a31a62869389f8fe8e7600ab057250b30d84b5d1e",
+    "toolchain": {"hb_compile": "3.5.3", "hbdk": "4.7.5", "hmct": "2.6.5", "march": "nash-m"},
+    "inputs": [[1, 384, 640, 1], [1, 192, 320, 2]],
+    "output": [1, 2, 384, 640],
+    "compiler_estimate_not_board_fps": {"latency_us": 583.3, "fps": 1714.27, "ddr_bytes": 8712192, "minimum_memory_bytes": 9357648}
+  },
+  "board_public_int8_evaluation": {
+    "frozen_threshold": 0.65,
+    "evidence": "evidence/leaf_hbm_public_evaluation_20260910.json",
+    "evidence_sha256": "4759c57aed784f80571c682596167308ebd640303062c564760c3f9e097bd58e",
+    "validation": {"images": 15, "precision": 0.5806952977, "recall": 0.2027366686, "iou": 0.1768477834, "f1": 0.3005448723},
+    "sequence_holdout": {"images": 17, "precision": 0.3122466609, "recall": 0.0051084971, "iou": 0.0050516561, "f1": 0.0100525303},
+    "validation_selected_threshold_diagnostic": {
+      "evidence": "evidence/leaf_hbm_public_validation_threshold_diagnostic_20260910.json",
+      "evidence_sha256": "4bbed63d4dfa04d7af4ca1fc2db15da342e134f44b1cf1a6366eda27372ae53c",
+      "selected_threshold": 0.34,
+      "validation_f1": 0.3533930934,
+      "holdout_once_recall": 0.0119162028,
+      "holdout_once_f1": 0.0227618910,
+      "conclusion": "not a simple threshold shift; public INT8 accuracy gate failed"
+    }
+  },
+  "board_runtime_smoke": {
+    "evidence": "evidence/leaf_hbm_runtime_smoke_dev_only_20260910.json",
+    "evidence_sha256": "0ad87dcac323ce5890996a59fbf8dc18a5f3856c74bcc30b2a4ef29c43b6d0a4",
+    "development_images_only": 2,
+    "steady_state_480x640_total_ms_range": [10.603425, 11.447325],
+    "steady_state_1920x1080_total_ms_range": [25.31015, 26.27875]
+  },
+  "semantic_alignment": {
+    "qualified_use": "fallen_leaf_patch_pretraining",
+    "alignment_sha256": "97b530bae5ae6fc331c859c2796acf20202aaf9eece2642fcc8246e760491abd",
+    "release_leaf_coverage_qualified": false,
+    "single_leaf_qualified": false
+  },
+  "external_public_evaluation": {
+    "images": 47,
+    "precision": 0.5355544594,
+    "recall": 0.4214331215,
+    "iou": 0.3086344047,
+    "f1": 0.4716892717,
+    "alice_f1": 0.2433655487,
+    "spot_f1": 0.5176666370
+  },
+  "real_image_surface_gated_batch": {
+    "evidence": "evidence/real_leaf_batch_47/batch_report.json",
+    "positive_frames_with_map_candidate": "6/23",
+    "negative_frames_with_map_candidate": "6/24",
+    "candidate_litter_map_qualified": false
+  },
+  "runtime_policy": "HBM is retained only as an interface artifact because public INT8 accuracy failed. It must not enter annotation, mapping, planning or production. A replacement architecture or QAT is required, followed by target-vehicle qualification.",
+  "qualification": {
+    "hbm_compiled": false,
+    "hbm_runtime_interface": false,
+    "int8_accuracy": false,
+    "target_vehicle_accuracy": false,
+    "s100p_qwen_sensevoice_concurrency": false,
+    "map_cleaning_target_authorized": false,
+    "autonomous_motion_authorized": false
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "cleaner.regression-evidence/1.0",
+  "date": "2026-09-10",
+  "scope": "D-Robotics upstream S100 GMSL reference import and strict physical-link routing gate",
+  "safety": {
+    "live_camera_accessed": false,
+    "i2c_written": false,
+    "camera_stream_started": false,
+    "map_write_allowed": false,
+    "motion_authorized": false,
+    "production_activated": false
+  },
+  "upstream_reference": {
+    "repository": "https://github.com/D-Robotics/hobot_mipi_cam",
+    "branch": "develop",
+    "commit": "3583aa0e250fff46bf3236d691bb72c12d4f857b",
+    "board_path": "/opt/cleaner-vision/sources/hobot_mipi_cam",
+    "size": "5.9M",
+    "isx031_two_link_config": {
+      "path": "config/s100/gmsl_isx031std_1deserial_2link_config.json",
+      "sha256": "3c09691c453e4f58bb1bb40333a99a61889600668550884575202ba1d5056ce9",
+      "physical_links": [0, 3],
+      "mipi_rx": 4,
+      "virtual_channels_by_pipeline_order": [0, 1],
+      "profile_descriptor": "isx031std:14@512",
+      "current_hardware_authorized": false
+    },
+    "board_direct_download": "failed_dns_resolution_github.com",
+    "transfer": "temporary shallow host clone copied to board and commit/hash verified",
+    "host_temporary_clone_removed": true,
+    "installed": false,
+    "started": false
+  },
+  "routing_change": {
+    "physical_mapping": {
+      "J2100_A": 0,
+      "J2100_B": 1,
+      "J2100_C": 2,
+      "J2100_D": 3
+    },
+    "virtual_channel_is_independent": true,
+    "validation": "supplier-profile-qualified topology is rejected when its J2100 port and physical GMSL link differ",
+    "mode_conflict_policy": "upstream extra_mode 14 is reference-only and must not replace the installed BLDCAS candidate extra_mode 12 without physical part and supplier-profile evidence"
+  },
+  "changed_files_sha256": {
+    "cleaner_vision/hbn_camera_topology.py": "fcf47f8b56585b0810500f439cf9eb459e88ccdb03e72db483ce78dd1ce5f279",
+    "tests/test_hbn_camera_topology.py": "63cbcb13b5604b5dc2c4fc277117d7010011ceae0c7134eac639f88cac2641c9",
+    "config/exeed_camera_link_candidate_parameters_v1.json": "36d56d3d174832deeebad688aff579b46080e3577d1527275c9446423a7175b3",
+    "docs/CAMERA_RIG_EXEED_PRESET.md": "c5d12ebe1b3c477705d1f6950639c0cdfed306386f2f5b456f61c1d8ccaa8e93",
+    "docs/IMPLEMENTATION_PLAN.md": "2e3e9c598f65e479af22fca5c7a09931c9620fc0911956aaae6bdc2d18e00cd8"
+  },
+  "regression": {
+    "host_focused": {
+      "tests_run": 21,
+      "passed": 20,
+      "skipped": 1,
+      "status": "passed"
+    },
+    "board_candidate_full": {
+      "release": "/opt/cleaner-vision/releases/20260909_vision_022",
+      "tests_run": 223,
+      "passed": 220,
+      "skipped": 3,
+      "status": "passed"
+    },
+    "board_native_hbn": {
+      "test_hbn_frame_writer": "passed",
+      "test_hbn_vnode_frame_adapter": "passed",
+      "check_hbn_vnode_abi": "hbn_vnode_getframe_releaseframe_abi_linked"
+    },
+    "section15": {
+      "15.1_cleaner_ai": {
+        "tests_run": 17,
+        "passed": 17
+      },
+      "15.2_health": {
+        "status": "ok",
+        "asr_ready": true,
+        "semantic_ready": true,
+        "startup_errors": {},
+        "transport_note": "curl is not installed; equivalent GET used Python urllib from the board without installing a package"
+      },
+      "15.3_semantic": {
+        "scenarios": 8,
+        "all_errors_empty": true,
+        "all_preview_only": true,
+        "model_cancel_total_ms": 3335.195
+      },
+      "15.4_audio": {
+        "text": "取消当前任务。",
+        "asr_inference_ms": 160.1,
+        "opcode": "0x0402",
+        "preview": true,
+        "semantic_total_ms": 3336.282
+      },
+      "15.5_visual_preview_bridge": {
+        "tests_run": 1,
+        "passed": 1,
+        "skipped": 0,
+        "opcode": "0x0102",
+        "preview": true,
+        "dispatch": null
+      }
+    }
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0
+  },
+  "remaining_blocker": "Record the physical part number currently connected to J2100_A, then bind each J2100 port to part number and front-left/front/front-right role before any supplier-profile stream attempt."
+}

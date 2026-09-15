@@ -1,0 +1,60 @@
+{
+  "schema": "cleaner.vision-board-network-identity/1.0",
+  "date": "2026-09-08",
+  "target": "192.168.137.10",
+  "connection": {
+    "transport": "USB Type-C RNDIS",
+    "windows_adapter": "以太网 3",
+    "windows_ipv4": "192.168.137.1/24",
+    "windows_default_gateway": null,
+    "subnet_conflict_count": 0,
+    "board_interface": "usb0",
+    "board_ipv4": "192.168.137.10/24",
+    "board_interface_state": "UP"
+  },
+  "serial_recovery": {
+    "authorized": true,
+    "port": "COM6",
+    "baud": 921600,
+    "main_domain_verified_before_write": true,
+    "identity": "Linux aarch64; D-Robotics RDK S100P V1P0",
+    "commands_executed": [
+      "/usr/bin/usb-gadget.sh stop adb || true",
+      "/usr/bin/usb-gadget.sh start rndis",
+      "/usr/sbin/ip link set usb0 up",
+      "/usr/sbin/ip address replace 192.168.137.10/24 dev usb0"
+    ]
+  },
+  "ssh": {
+    "user": "root",
+    "hostname": "ubuntu",
+    "architecture": "aarch64",
+    "authentication": "project-specific ED25519 key",
+    "client_key_fingerprint": "SHA256:hSLJSxuiCwmBnlWjpmf0nK9eKawqMWw5Bc2QGffRpQg",
+    "host_key_type": "ED25519",
+    "host_key_fingerprint_from_physical_serial": "SHA256:IDmdMLvf3cET0+X+qbsJpAIxo4XtibiULpnohvFp7/I",
+    "strict_host_key_verification": true,
+    "password_stored_in_script": false
+  },
+  "persistence": {
+    "drop_in": "/etc/systemd/system/hobot-usb-gadget.service.d/override.conf",
+    "drop_in_sha256": "92b359e97e12f7dd00b4163f72e2b1f1bfbb9740f6fbef5e3d46716422b1769a",
+    "hobot_usb_gadget_enabled": true,
+    "hobot_usb_gadget_active": true,
+    "hobot_adbd_enabled": false,
+    "hobot_adbd_active": false,
+    "controlled_service_restart_verified": true,
+    "whole_board_reboot_performed": false
+  },
+  "accepted_service_health": {
+    "cleaner_ai_active": true,
+    "cleaner_ai_restart_count": 0,
+    "section_15_python_tests": "17/17 OK",
+    "section_15_health": "ok; SenseVoice ready; Qwen ready; no startup errors",
+    "section_15_semantic_scenarios": "8/8 errors=[] and preview=true",
+    "section_15_websocket_audio": "ASR, semantic cancellation and lower command 0x0402 verified in preview mode"
+  },
+  "camera_toolchain_probe_executed": true,
+  "host_sources_removed": 4,
+  "motion_authorized": false
+}

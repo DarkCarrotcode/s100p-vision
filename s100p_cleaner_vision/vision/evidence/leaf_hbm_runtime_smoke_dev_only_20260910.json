@@ -1,0 +1,116 @@
+{
+  "schema": "cleaner.vision-leaf-hbm-runtime-smoke/1.0",
+  "claim_scope": "S100P runtime interface and latency smoke; not accuracy evidence",
+  "model": "models/sanitation_leaf_coverage_lraspp_384x640_nv12.hbm",
+  "model_bytes": 6715728,
+  "model_sha256": "c7df1195573c5a976867eb0a31a62869389f8fe8e7600ab057250b30d84b5d1e",
+  "confidence": 0.65,
+  "minimum_component_area_px": 64,
+  "runtime_contract": {
+    "schema": "sanitation-s100p-hbm-runtime-contract/1",
+    "model_name": "sanitation_leaf_coverage_lraspp_384x640_nv12",
+    "task": "leaf_coverage_semantic_segmentation",
+    "class_names": [
+      "leaf"
+    ],
+    "input_size_wh": [
+      640,
+      384
+    ],
+    "input_resize": "direct_bilinear",
+    "inputs": [
+      {
+        "name": "images_y",
+        "shape": [
+          1,
+          384,
+          640,
+          1
+        ],
+        "dtype": "hbDNNDataType.U8"
+      },
+      {
+        "name": "images_uv",
+        "shape": [
+          1,
+          192,
+          320,
+          2
+        ],
+        "dtype": "hbDNNDataType.U8"
+      }
+    ],
+    "outputs_declared": [
+      {
+        "name": "leaf_logits",
+        "shape": [
+          1,
+          2,
+          384,
+          640
+        ],
+        "dtype": "hbDNNDataType.F32",
+        "layout": "NCHW"
+      }
+    ],
+    "decode_output_order": [
+      "leaf_logits"
+    ],
+    "minimum_component_area_px": 64,
+    "max_detections": 500
+  },
+  "images": 2,
+  "repeats_per_image": 5,
+  "latency_ms": {
+    "mean": 22.278017499999997,
+    "median": 18.3787375,
+    "minimum": 10.603425,
+    "maximum": 65.164975,
+    "scope": "image decode + resize + NV12 conversion + HBM + softmax + output resize"
+  },
+  "rows": [
+    {
+      "image": "evidence/hbm_preannotation_smoke_20260910/frames/train.jpg",
+      "image_sha256": "97c6742baf743e78c2570ef2b82e92ee8820ee6141391930cecd38b1ebfbba7e",
+      "probability_shape_hw": [
+        1080,
+        1920
+      ],
+      "probability_min": 3.2139459449354035e-07,
+      "probability_max": 0.4128747582435608,
+      "probability_mean": 0.002457507187500596,
+      "threshold_positive_pixels": 0,
+      "component_detections": 0,
+      "latency_ms": [
+        65.164975,
+        25.68015,
+        26.27875,
+        25.31015,
+        25.426825
+      ]
+    },
+    {
+      "image": "evidence/hbm_preannotation_smoke_20260910/frames/val.jpg",
+      "image_sha256": "2107981d12851a3205d008483ab8b5f150183c0939359bd9902f170aecd65dea",
+      "probability_shape_hw": [
+        640,
+        480
+      ],
+      "probability_min": 3.105221679788883e-08,
+      "probability_max": 0.654928982257843,
+      "probability_mean": 0.0022960701026022434,
+      "threshold_positive_pixels": 2,
+      "component_detections": 0,
+      "latency_ms": [
+        11.447325,
+        10.92015,
+        10.8442,
+        11.104225,
+        10.603425
+      ]
+    }
+  ],
+  "target_vehicle_accuracy_qualified": false,
+  "production_activated": false,
+  "motion_authorized": false
+}

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cleaner-vision"
+version = "0.1.0"
+description = "Independent, fail-closed cleaner vision metadata pipeline"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pc = ["Pillow", "ultralytics"]
+onnx = ["Pillow", "numpy", "opencv-python-headless", "onnxruntime"]
+camera = ["numpy", "opencv-python-headless"]
+
+[project.scripts]
+cleaner-vision = "cleaner_vision.cli:main"
+cleaner-vision-probe = "cleaner_vision.probe:main"
+cleaner-vision-verify-models = "cleaner_vision.model_set:main"
+cleaner-vision-board-benchmark = "cleaner_vision.board_benchmark:main"
+cleaner-vision-publish-calibration = "cleaner_vision.calibration_publish:main"
+cleaner-vision-multimodel = "cleaner_vision.multimodel_service:main"
+cleaner-vision-validate-speed-trace = "cleaner_vision.speed_trace:main"
+cleaner-vision-leaf-onnx-replay = "cleaner_vision.leaf_onnx_replay:main"
+cleaner-vision-leaf-onnx-batch-replay = "cleaner_vision.leaf_onnx_batch_replay:main"
+cleaner-vision-capture-v4l2 = "cleaner_vision.v4l2_capture:main"
+cleaner-vision-finalize-capture = "cleaner_vision.target_capture_manifest:main"
+cleaner-vision-hbn-preflight = "cleaner_vision.hbn_preflight:main"
+cleaner-vision-hbn-capture-manifest = "cleaner_vision.hbn_capture_manifest:main"
+cleaner-vision-capture-hbn = "cleaner_vision.hbn_dataset_capture:main"
+cleaner-vision-calibrate-ground-extrinsics = "cleaner_vision.ground_extrinsics_calibration:main"
+cleaner-vision-calibrate-intrinsics = "cleaner_vision.intrinsic_calibration:main"
+cleaner-vision-freeze-target-split = "cleaner_vision.target_split_freeze:main"
+cleaner-interboard = "cleaner_vision.interboard_bridge:main"
+
+[tool.setuptools]
+packages = ["cleaner_vision", "cleaner_vision.backends", "cleaner_vision.vendor_runtime"]

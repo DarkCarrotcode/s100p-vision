@@ -1,0 +1,545 @@
+{
+  "camera": {
+    "device_nodes": [],
+    "device_tree": {
+      "camera_related_nodes": {
+        "entries": [],
+        "present": true,
+        "truncated": false
+      },
+      "chosen_bootargs": {
+        "present": true,
+        "value": "console=ttyS0,921600n8 systemd.show-status=auto loglevel=1 hobot.kernel_in=mmc0 hobotboot.socname=S100P board.hwname=RDK board.ver=V1P0 board.pcie_mode=rc hobotboot.reason=poweroff hobotboot.slot_suffix=_a hobotboot.mode=normal hobotboot.secureboot=1 hobotboot.bootcount=1 systemd.unified_cgroup_hierarchy=0 hobotboot.serial=0833c796339238e4  clk_ignore_unused earlycon=uart8250,mmio32,0x394B0000 no_console_suspend root=/dev/ram0 rdinit=/init  rootwait net.ifnames=0 root=/dev/mmcblk0p17 rw rootfstype=ext4 rootwait\u0000"
+      },
+      "compatible": {
+        "present": true,
+        "value": "drobot,s100-rdk\u0000"
+      },
+      "model": {
+        "present": true,
+        "value": "D-Robotics RDK S100P V1P0\u0000"
+      },
+      "present": true
+    },
+    "i2c_inventory": {
+      "devices": [
+        {
+          "driver": "tpt2955xa",
+          "name": "tpt29554a",
+          "sysfs_id": "0-0020"
+        },
+        {
+          "driver": "tpt2955xa",
+          "name": "tpt29554a",
+          "sysfs_id": "0-0024"
+        },
+        {
+          "driver": "tpt2955xa",
+          "name": "tpt29555a",
+          "sysfs_id": "0-0027"
+        },
+        {
+          "driver": "lt9611uxc",
+          "name": "lt9611uxc",
+          "sysfs_id": "0-002b"
+        },
+        {
+          "driver": null,
+          "name": "imx219",
+          "sysfs_id": "1-0010"
+        },
+        {
+          "driver": null,
+          "name": "imx219",
+          "sysfs_id": "2-0010"
+        },
+        {
+          "driver": null,
+          "name": "ar0820",
+          "sysfs_id": "3-0011"
+        },
+        {
+          "driver": null,
+          "name": "ar0820",
+          "sysfs_id": "3-0012"
+        },
+        {
+          "driver": null,
+          "name": "ar0820",
+          "sysfs_id": "3-0013"
+        },
+        {
+          "driver": null,
+          "name": "ar0820",
+          "sysfs_id": "3-0014"
+        },
+        {
+          "driver": null,
+          "name": "max96712",
+          "sysfs_id": "3-0029"
+        },
+        {
+          "driver": null,
+          "name": "max9295",
+          "sysfs_id": "3-0040"
+        },
+        {
+          "driver": null,
+          "name": "max9295",
+          "sysfs_id": "3-0041"
+        },
+        {
+          "driver": null,
+          "name": "max9295",
+          "sysfs_id": "3-0042"
+        },
+        {
+          "driver": null,
+          "name": "max9295",
+          "sysfs_id": "3-0043"
+        },
+        {
+          "driver": null,
+          "name": "max9295",
+          "sysfs_id": "3-0044"
+        },
+        {
+          "driver": "emc2305",
+          "name": "emc2301",
+          "sysfs_id": "4-002f"
+        },
+        {
+          "driver": "rtc-ysn8130",
+          "name": "ysn8130e",
+          "sysfs_id": "4-0032"
+        },
+        {
+          "driver": null,
+          "name": "es8156",
+          "sysfs_id": "5-0008"
+        },
+        {
+          "driver": null,
+          "name": "wm8960",
+          "sysfs_id": "5-0034"
+        },
+        {
+          "driver": null,
+          "name": "MicArray_0",
+          "sysfs_id": "5-0040"
+        },
+        {
+          "driver": null,
+          "name": "MicArray_2",
+          "sysfs_id": "5-0042"
+        },
+        {
+          "driver": null,
+          "name": "Synopsys DesignWare I2C adapter",
+          "sysfs_id": "i2c-0"
+        },
+        {
+          "driver": null,
+          "name": "Synopsys DesignWare I2C adapter",
+          "sysfs_id": "i2c-1"
+        },
+        {
+          "driver": null,
+          "name": "Synopsys DesignWare I2C adapter",
+          "sysfs_id": "i2c-2"
+        },
+        {
+          "driver": null,
+          "name": "Synopsys DesignWare I2C adapter",
+          "sysfs_id": "i2c-3"
+        },
+        {
+          "driver": null,
+          "name": "Synopsys DesignWare I2C adapter",
+          "sysfs_id": "i2c-4"
+        },
+        {
+          "driver": null,
+          "name": "Synopsys DesignWare I2C adapter",
+          "sysfs_id": "i2c-5"
+        }
+      ],
+      "present": true,
+      "truncated": false
+    },
+    "loaded_camera_kernel_modules": {
+      "entries": [
+        "hobot_camsys",
+        "hobot_camsys_adapter",
+        "hobot_cim",
+        "hobot_deserial",
+        "hobot_eth_super",
+        "hobot_gdc",
+        "hobot_ide_wrapper",
+        "hobot_idu_drm",
+        "hobot_idu_vnode",
+        "hobot_ipc",
+        "hobot_ipc_hal",
+        "hobot_isp",
+        "hobot_jpu",
+        "hobot_lpwm",
+        "hobot_mbox",
+        "hobot_mdmac",
+        "hobot_mipicsi",
+        "hobot_mipidbg",
+        "hobot_mipiphy",
+        "hobot_pcie",
+        "hobot_pcie_rc",
+        "hobot_pps",
+        "hobot_pym_jplus",
+        "hobot_remoteproc",
+        "hobot_rpmsg_char",
+        "hobot_sensor",
+        "hobot_spi",
+        "hobot_stitch",
+        "hobot_vdsp",
+        "hobot_videosys",
+        "hobot_vin_vcon",
+        "hobot_vin_vnode",
+        "hobot_vio_common",
+        "hobot_vpu",
+        "hobot_vspi",
+        "hobot_watchdog",
+        "hobot_xpcs_super",
+        "hobot_ynr",
+        "scsi_mod"
+      ],
+      "present": true,
+      "truncated": false
+    },
+    "media_topologies_by_node": [],
+    "media_topology_query_limit": 8,
+    "media_topology_query_truncated": false,
+    "usb_devices": {
+      "available": true,
+      "path": "/usr/bin/lsusb",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub"
+    },
+    "v4l2_capabilities_by_node": [],
+    "v4l2_capability_query_limit": 8,
+    "v4l2_capability_query_truncated": false,
+    "v4l2_list_devices": {
+      "available": true,
+      "path": "/usr/bin/v4l2-ctl",
+      "returncode": 1,
+      "stderr": "Cannot open device /dev/video0, exiting.",
+      "stdout": ""
+    },
+    "vendor_usb_sample": {
+      "entries": [
+        "README.md",
+        "usb_camera_snap.py",
+        "usb_camera_yolov5x.py"
+      ],
+      "present": true,
+      "truncated": false
+    },
+    "video4linux_sysfs_entries": [],
+    "video4linux_sysfs_metadata": [],
+    "video4linux_sysfs_present": true
+  },
+  "capture_monotonic_ns": 19263822069775,
+  "mutation_performed": false,
+  "notes": [
+    "This probe does not open a camera stream or change a media graph.",
+    "Tool presence does not prove that a model is compatible with the installed runtime."
+  ],
+  "platform": {
+    "machine": "aarch64",
+    "python": "3.10.12",
+    "release": "6.1.158-rt58-DR-4.0.5-2605072025-g7bb74b-gd7fa6f",
+    "system": "Linux"
+  },
+  "resources": {
+    "ion": {
+      "debugfs_dma_buf": {
+        "entries": [
+          "bufinfo"
+        ],
+        "present": true,
+        "truncated": false
+      },
+      "debugfs_ion": {
+        "entries": [
+          "clients",
+          "heaps",
+          "ion_buf"
+        ],
+        "present": true,
+        "truncated": false
+      },
+      "sys_kernel_ion": {
+        "entries": [],
+        "present": false
+      }
+    },
+    "loadavg": [
+      5.0478515625,
+      5.97802734375,
+      5.8681640625
+    ],
+    "memory": {
+      "present": true,
+      "value": "MemTotal:       16276608 kB\nMemFree:         3002624 kB\nMemAvailable:   14116608 kB\nBuffers:          778944 kB\nCached:         10182336 kB\nSwapCached:            0 kB\nActive:         10054336 kB\nInactive:        2273536 kB\nActive(anon):      15680 kB\nInactive(anon):  1388288 kB\nActive(file):   10038656 kB\nInactive(file):   885248 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:              6592 kB\nWriteback:             0 kB\nAnonPages:       1366720 kB\nMapped:           314816 kB\nShmem:             37376 kB\nKReclaimable:     360704 kB\nSlab:             515392 kB\nSReclaimable:     360704 kB\nSUnreclaim:       154688 kB\nKernelStack:       45504 kB\nPageTables:        58688 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8138304 kB\nCommitted_AS:    4495936 kB\nVmallocTotal:   137170124800 kB\nVmallocUsed:      177408 kB\nVmallocChunk:          0 kB\nPercpu:             6528 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB"
+    },
+    "root_disk": {
+      "free": 26316169216,
+      "total": 47780933632,
+      "used": 19409063936
+    },
+    "thermal_zones": [
+      {
+        "temp_millicelsius": {
+          "present": true,
+          "value": "48757"
+        },
+        "type": {
+          "present": true,
+          "value": "pvt_cmn_pvtc1_t1"
+        },
+        "zone": "thermal_zone0"
+      },
+      {
+        "temp_millicelsius": {
+          "present": true,
+          "value": "49313"
+        },
+        "type": {
+          "present": true,
+          "value": "pvt_cmn_pvtc1_t2"
+        },
+        "zone": "thermal_zone1"
+      },
+      {
+        "temp_millicelsius": {
+          "present": true,
+          "value": "45457"
+        },
+        "type": {
+          "present": true,
+          "value": "pvt_mcu_pvtc1_t1"
+        },
+        "zone": "thermal_zone2"
+      },
+      {
+        "temp_millicelsius": {
+          "present": true,
+          "value": "44907"
+        },
+        "type": {
+          "present": true,
+          "value": "pvt_mcu_pvtc1_t2"
+        },
+        "zone": "thermal_zone3"
+      },
+      {
+        "temp_millicelsius": {
+          "present": true,
+          "value": "47107"
+        },
+        "type": {
+          "present": true,
+          "value": "pvt_bpu_pvtc1_t1"
+        },
+        "zone": "thermal_zone4"
+      }
+    ]
+  },
+  "schema": "cleaner.vision-hardware-probe/1.0",
+  "toolchain": {
+    "binaries": {
+      "hb_mapper": null,
+      "hb_model_modifier": null,
+      "hb_perf": null,
+      "hbdk-cc": null,
+      "hbm_info": null,
+      "hrt_model_exec": "/usr/hobot/bin/hrt_model_exec",
+      "lsusb": "/usr/bin/lsusb",
+      "media-ctl": "/usr/bin/media-ctl",
+      "ros2": null,
+      "v4l2-ctl": "/usr/bin/v4l2-ctl"
+    },
+    "dpkg_vision_packages": {
+      "available": true,
+      "path": "/usr/bin/dpkg-query",
+      "returncode": 1,
+      "stderr": "dpkg-query: no packages found matching *horizon*\ndpkg-query: no packages found matching *hbrt*\ndpkg-query: no packages found matching *hbn*\ndpkg-query: no packages found matching *vio*",
+      "stdout": "gobject-introspection-repository\t\nhobot-audio-config\t4.0.1-20250514184314\nhobot-camera\t4.0.5-20260226134124\nhobot-configs\t4.0.5-20260211104956\nhobot-dnn\t4.0.5-20260211103825\nhobot-ethercat\t4.0.5-20260507210125\nhobot-firmware\t4.0.5-20260507202525\nhobot-io\t4.0.5-20260211104955\nhobot-io-samples\t4.0.5-20260211104955\nhobot-miniboot\t4.0.5-20260402203050\nhobot-models-basic\t4.0.6\nhobot-multimedia\t4.0.5-20260211103855\nhobot-multimedia-dev\t4.0.5-20260317191728\nhobot-multimedia-samples\t4.0.5-20260211104018\nhobot-sp-samples\t4.0.5-20260211104338\nhobot-spdev\t4.0.5-20260211104313\nhobot-utils\t4.0.5-20260211104941\nhobot-wifi\t4.0.5-20260211103824\nlibglib-object-introspection-perl\t0.049-1+build2\nlibmatroska6\t\nlibmatroska7\t1.6.3-2\nlibopencv-dnn-dev\t4.5.4+dfsg-9ubuntu4\nlibopencv-dnn4.5d\t4.5.4+dfsg-9ubuntu4\nros-humble-rosidl-typesupport-introspection-c\t3.1.7-1jammy.20251008.233458\nros-humble-rosidl-typesupport-introspection-cpp\t3.1.7-1jammy.20251008.235107\nruby-gobject-introspection"
+    },
+    "drobotics_release_candidates": {
+      "/etc/drobotics-release": {
+        "present": false
+      },
+      "/etc/hobot-release": {
+        "present": false
+      },
+      "/etc/version": {
+        "present": true,
+        "value": "4.0.5-Beta"
+      },
+      "/userdata/version": {
+        "present": false
+      }
+    },
+    "hobot_bin": {
+      "entries": [
+        ".debug",
+        "Makefile",
+        "RtcTest",
+        "auto-trace",
+        "bridge",
+        "ctstat",
+        "devmem",
+        "dump_server",
+        "dump_stack.elf",
+        "dumpstat",
+        "dyndbg_shell",
+        "gdc_1920_1080_0.bin",
+        "gdc_1920_1080_180.bin",
+        "genl",
+        "hb_gpioinfo",
+        "hb_monitor",
+        "hb_pms",
+        "hb_powerctl",
+        "hb_st_server",
+        "hb_switch_ion.sh",
+        "hb_version",
+        "hbtop",
+        "hobot-smi",
+        "hobot_security_tool",
+        "hrt_model_exec",
+        "hrt_ucp_monitor",
+        "hrut_boardid",
+        "hrut_boot_control",
+        "hrut_ddr",
+        "hrut_ddr_ecc",
+        "hrut_ddr_misc",
+        "hrut_ddr_ssmod",
+        "hrut_ipfull",
+        "hrut_log_utils",
+        "hrut_mac",
+        "hrut_pgmap",
+        "hrut_remoteproc_log",
+        "hrut_remoteproc_timesync",
+        "hrut_sched_log_parse",
+        "hrut_socuid",
+        "hrut_somstatus",
+        "hsm_log",
+        "ifstat",
+        "ion_meminfo",
+        "ip.iproute2",
+        "ip6tables",
+        "ip6tables-apply",
+        "ip6tables-legacy",
+        "ip6tables-legacy-restore",
+        "ip6tables-legacy-save",
+        "ip6tables-restore",
+        "ip6tables-save",
+        "iptables",
+        "iptables-apply",
+        "iptables-legacy",
+        "iptables-legacy-restore",
+        "iptables-legacy-save",
+        "iptables-restore",
+        "iptables-save",
+        "iptables-xml",
+        "klogd",
+        "lnstat",
+        "logcat",
+        "lspci",
+        "mcu_panic_dump",
+        "memstat",
+        "net_reg_dump.sh",
+        "nstat",
+        "optee_log",
+        "ota_tool",
+        "pcirescan",
+        "phc2sys",
+        "phc_ctl",
+        "phytool",
+        "provision.sh",
+        "provision_tool",
+        "ptp4l",
+        "pwr_test_client",
+        "rm_null_cpu.sh",
+        "rm_null_cpuset.sh",
+        "routel",
+        "rtacct",
+        "rtmon",
+        "rtstat",
+        "setpci",
+        "ss",
+        "stressapptest",
+        "syslogd",
+        "tc.iproute2",
+        "tipc",
+        "tperf",
+        "trace_demo.elf",
+        "trace_server",
+        "tracebox",
+        "ts2phc",
+        "ucp_service",
+        "udpgso_bench_rx",
+        "udpgso_bench_tx",
+        "xtables-legacy-multi"
+      ],
+      "present": true,
+      "truncated": false
+    },
+    "kernel": {
+      "available": true,
+      "path": "/usr/bin/uname",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Linux ubuntu 6.1.158-rt58-DR-4.0.5-2605072025-g7bb74b-gd7fa6f #1 SMP PREEMPT_RT Thu May  7 20:56:42 CST 2026 aarch64 aarch64 aarch64 GNU/Linux"
+    },
+    "opt_hobot": {
+      "entries": [
+        "model"
+      ],
+      "present": true,
+      "truncated": false
+    },
+    "os_release": {
+      "present": true,
+      "value": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy"
+    },
+    "python_modules": {
+      "cv2": true,
+      "hbn": false,
+      "hbn_camera": false,
+      "hobot_dnn": false,
+      "hobot_vio": true,
+      "horizon_nn": false,
+      "numpy": true,
+      "rclpy": false
+    },
+    "ros_humble_present": true,
+    "tros_present": false,
+    "vendor_libraries": {
+      "entries": [
+        "libopencv_dnn.a",
+        "libopencv_dnn.so",
+        "libopencv_dnn.so.4.5.4d",
+        "libopencv_dnn.so.4.5d",
+        "libopencv_dnn_objdetect.a",
+        "libopencv_dnn_objdetect.so",
+        "libopencv_dnn_objdetect.so.4.5.4d",
+        "libopencv_dnn_objdetect.so.4.5d",
+        "libopencv_dnn_superres.a",
+        "libopencv_dnn_superres.so",
+        "libopencv_dnn_superres.so.4.5.4d",
+        "libopencv_dnn_superres.so.4.5d"
+      ],
+      "present": true,
+      "truncated": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "enforced_speed_cap_mps": 0.0,
+  "engineering_preview_speed_cap_mps": 0.9689132063806319,
+  "fail_closed_reasons": [
+    "camera_calibration_unqualified",
+    "perception_profile_unqualified",
+    "braking_profile_unqualified",
+    "independent_collision_sensor_unavailable"
+  ],
+  "fixed_clearance_m": 0.6,
+  "motion_authorized": false,
+  "nearest_obstacle_distance_m": 3.0,
+  "observation_age_s": 0.05,
+  "obstacle_closing_speed_mps": 0.8,
+  "reaction_latency_s": 0.47732205833333335,
+  "ready_for_external_motion_gate": false,
+  "required_distance_at_preview_cap_m": 3.0,
+  "schema": "cleaner.vision-speed-governor-decision/1.0"
+}

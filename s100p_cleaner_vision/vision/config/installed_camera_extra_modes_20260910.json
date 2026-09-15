@@ -1,0 +1,113 @@
+{
+  "schema": "cleaner.installed-camera-extra-modes/1.0",
+  "captured_at": "2026-09-10",
+  "platform": {
+    "board": "D-Robotics RDK S100P V1P0",
+    "rdk_os": "4.0.5",
+    "hobot_camera_package": "4.0.5-20260226134124"
+  },
+  "extraction": {
+    "method": "read-only ELF symbol, relocation and string-table inspection",
+    "hardware_accessed": false,
+    "library_loaded_or_executed": false,
+    "meaning": "Modes compiled into the installed plugin; this does not identify any connected camera or prove that a mode can stream."
+  },
+  "plugins": {
+    "isx031std": {
+      "path": "/usr/hobot/lib/sensor/libisx031std.so.1.2.0",
+      "sha256": "c9ad982af34718c09a7816c2e284396e4878b7098d2ea8b149946b25d4957833",
+      "sensor_emode_symbol": {
+        "virtual_address": "0x219c8",
+        "size_bytes": 672,
+        "record_size_bytes": 48,
+        "records_including_terminator": 14
+      },
+      "plugin_version": "0.0.1",
+      "modes": [
+        {"extra_mode": 0, "name": "HIKVISION_M24F217D4P0A2_S2R0T8E5"},
+        {"extra_mode": 1, "name": "SENSING_M24F190D4P0A2_S0R0T7E5"},
+        {"extra_mode": 2, "name": "SENSING_M24F190D4P0A2_S2R0T8E5"},
+        {"extra_mode": 3, "name": "WHETRON_M24F190D4P0A2_S2R0T8"},
+        {"extra_mode": 4, "name": "HIKVISION_M24F196D4P1A1_S2T8E5"},
+        {"extra_mode": 5, "name": "HIKVISION_M24F196D4P0A1_S2T8E5"},
+        {"extra_mode": 6, "name": "LCE_M24F195D4P0A1_S2R8T0E6N2"},
+        {"extra_mode": 7, "name": "STARFISH_M24F196D4P0A3_S2R0T8E5"},
+        {"extra_mode": 8, "name": "LONGHORN_M24F200D4P0A1_S2R0T8E6"},
+        {"extra_mode": 9, "name": "BRANDY_M24F210D4P1A1_S2T8E5"},
+        {"extra_mode": 10, "name": "LC032_M24F100D4P1A1_S0R0T8E3"},
+        {"extra_mode": 11, "name": "SHINE_M25F200D4P1A1_S2R0T8E5"},
+        {"extra_mode": 12, "name": "BLDCAS_M25F198D4P1A1_S2R0T8E5"}
+      ]
+    },
+    "imx623std": {
+      "path": "/usr/hobot/lib/sensor/libimx623std.so.1.2.0",
+      "sha256": "ed7a3a3e9ce45011026196ddf4daf2cefba0bcbd3bab03daf7054784567a9ea1",
+      "sensor_emode_symbol": {
+        "virtual_address": "0x1fac0",
+        "size_bytes": 432,
+        "record_size_bytes": 48,
+        "records_including_terminator": 9
+      },
+      "plugin_version": "0.0.1",
+      "modes": [
+        {
+          "extra_mode": 0,
+          "name": "LCE_GM24F100D12_S2R7T8E4",
+          "calibration_library": "lib_CL-S23GB-L103+067-L.so",
+          "calibration_version": "0.23.11.23"
+        },
+        {
+          "extra_mode": 1,
+          "name": "LCE_GM24F60D12_S2R7T8E4",
+          "calibration_library": "lib_CL-S23GB-L060+039-L.so",
+          "calibration_version": "0.23.11.06"
+        },
+        {
+          "extra_mode": 2,
+          "name": "LCE_GM24F100D12_S2T8E6R0",
+          "calibration_library": "lib_CL_S62GB_L103_080_L_S.so",
+          "calibration_version": "0.23.11.23"
+        },
+        {
+          "extra_mode": 3,
+          "name": "LCE_GM24F60D12_S2T8E6R0",
+          "calibration_library": "lib_CL_S62GB_L060_047_L_S.so",
+          "calibration_version": "0.23.11.06"
+        },
+        {
+          "extra_mode": 4,
+          "name": "HORN_GM24F200D12_S2T8E6R0",
+          "calibration_library": "lib_CN_S62GB_A200_171_L_S.so",
+          "calibration_version": "0.24.09.18"
+        },
+        {
+          "extra_mode": 5,
+          "name": "LCE_GM24F100D12_S1T8E6R0X23",
+          "calibration_library": "lib_CL_S62GB_L103_080_L_S.so",
+          "calibration_version": "0.23.11.23"
+        },
+        {
+          "extra_mode": 6,
+          "name": "LCE_GM24F60D12_S1T8E6R0X23",
+          "calibration_library": "lib_CL_S62GB_L060_047_L_S.so",
+          "calibration_version": "0.23.11.06"
+        },
+        {
+          "extra_mode": 7,
+          "name": "LIAUTO_GM24F200D12_S2R0T8E4X23",
+          "calibration_library": "lib_CL_S62GB_L103_080_L_S.so",
+          "calibration_version": "0.23.11.06"
+        }
+      ]
+    }
+  },
+  "selection_policy": {
+    "automatic_mode_selection_allowed": false,
+    "required_before_hardware_probe": [
+      "physical J2100 port to part-number receipt",
+      "supplier or EEPROM evidence identifying the module vendor/variant",
+      "downstream Sensor/ISP address and reset/FSYNC MFP mapping"
+    ],
+    "note": "Do not iterate extra_mode values against powered hardware as a discovery mechanism."
+  }
+}

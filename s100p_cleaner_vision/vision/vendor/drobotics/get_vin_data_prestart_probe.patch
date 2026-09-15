@@ -1,0 +1,32 @@
+--- a/sample_vin/get_vin_data/get_vin_data.c
++++ b/sample_vin/get_vin_data/get_vin_data.c
+@@ -13,6 +13,7 @@
+ #include <fcntl.h>
+ #include <string.h>
+ #include <pthread.h>
++#include <stdlib.h>
+ 
+ #include "common_utils.h"
+ 
+@@ -297,6 +298,21 @@ int create_and_run_vflow(pipe_contex_t *pipe_contex) {
+ 		ERR_CON_EQ(ret, 0);
+ 	}
+ 
++	/*
++	 * Cleaner-vision diagnostic hook.  Default behaviour remains unchanged.
++	 * A bounded pre-start window lets an external read-only I2C probe verify
++	 * aliases after the vendor camera stack has configured the GMSL tunnel.
++	 */
++	const char *pause_text = getenv("CLEANER_VISION_PRESTART_PAUSE_SECONDS");
++	if (pause_text != NULL) {
++		char *end = NULL;
++		long pause_seconds = strtol(pause_text, &end, 10);
++		if (end != pause_text && *end == '\0' && pause_seconds > 0 && pause_seconds <= 30) {
++			printf("cleaner-vision pre-start diagnostic pause: %ld seconds\n", pause_seconds);
++			fflush(stdout);
++			sleep((unsigned int)pause_seconds);
++		}
++	}
+ 	ret = hbn_vflow_start(pipe_contex->vflow_fd);
+ 	ERR_CON_EQ(ret, 0);
+ 

@@ -1,0 +1,10 @@
+schema=cleaner.vision-oe-hbm-prepare/1.0
+status=preparing
+calibration_count=64
+report=/opt/cleaner-vision-builds/sanitation_litter_yolo11n_640_v3.partial/calibration_report.json
+f42592a7fbc43493cb82516c973d73c5f1d2bbaf96dc3540ae1588a3c4c7e356  /opt/cleaner-vision-builds/sanitation_litter_yolo11n_640_v3.partial/model.onnx
+b2d64c55ee7df0b6b19bfd59b9a919d56cf037290c6210ea28863ab5ed16418d  /opt/cleaner-vision-builds/sanitation_litter_yolo11n_640_v3.partial/calibration_selection_windows.txt
+74947c5b6c1916789c4b99dc9f014c453d934499a38a688bf6a8085632beda20  /opt/cleaner-vision-builds/sanitation_litter_yolo11n_640_v3.partial/calibration_report.json
+38ccc80e5ffa7169867a8eabb9db222cd19bb040ef9460a6ab9d31aadd60b852  /opt/cleaner-vision-builds/sanitation_litter_yolo11n_640_v3.partial/sanitation_litter_yolo11n_640_config.yaml
+status=ready
+build_root=/opt/cleaner-vision-builds/sanitation_litter_yolo11n_640_v3

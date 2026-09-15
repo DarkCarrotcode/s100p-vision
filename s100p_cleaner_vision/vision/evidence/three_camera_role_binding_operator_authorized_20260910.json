@@ -1,0 +1,15 @@
+{
+  "schema": "cleaner.three-camera-role-binding-receipt/1.0",
+  "captured_at": "2026-09-10",
+  "source": "operator_explicit_statement_and_authorized_design_assignment",
+  "bindings": [
+    {"port": "J2100_A", "part_number": "704001945AA", "role": "front", "basis": "operator-confirmed port, part and role"},
+    {"port": "J2100_B", "part_number": "702000865AA", "role": "front_left", "basis": "integrator assignment authorized by operator"},
+    {"port": "J2100_C", "part_number": "702000865AA", "role": "front_right", "basis": "integrator assignment authorized by operator"}
+  ],
+  "unused_port": "J2100_D",
+  "service_control": "Affix durable left/right labels to both 702000865AA camera housings and cables and verify labels after service.",
+  "does_not_prove": ["B/C link lock", "sensor identity", "extra_mode or VC", "stream or synchronization", "capture/runtime readiness"],
+  "map_write_allowed": false,
+  "motion_authorized": false
+}

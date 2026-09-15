@@ -1,0 +1,210 @@
+{
+  "schema": "cleaner.vision-s100p-hbm-dataset-evaluation/1.0",
+  "status": "completed",
+  "claim_scope": "S100P HBM accuracy on a named public frozen split; not target-camera, map, power, obstacle-safety, or motion qualification",
+  "dataset": {
+    "root": "/opt/cleaner-vision/datasets/taco_binary_yolo",
+    "split": "test",
+    "images": {
+      "path": "/opt/cleaner-vision/datasets/taco_binary_yolo/images/test",
+      "files": 216,
+      "bytes": 36594455,
+      "manifest_sha256": "319876684997af8df4f435413b0f77344d35ee6dc23650750749b38cdb9000b0"
+    },
+    "labels": {
+      "path": "/opt/cleaner-vision/datasets/taco_binary_yolo/labels/test",
+      "files": 216,
+      "bytes": 21759,
+      "manifest_sha256": "d867550386dc023fdc3b98b0c6361abb18988ee361416eb307ca9b0e35626b5c"
+    },
+    "ground_truth_count": 569
+  },
+  "model": {
+    "name": "sanitation_litter_yolo11n_640_nv12",
+    "sha256": "2216679cf36bfaba5b1aa6399537fd2dec4b38d4181eb026d635f46e8621d37c",
+    "runtime": "drobotics-hbm-runtime",
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "sanitation_litter_yolo11n_640_nv12",
+      "task": "detection",
+      "class_names": [
+        "litter"
+      ],
+      "input_size_wh": [
+        640,
+        640
+      ],
+      "letterbox_pad_value_bgr": [
+        114,
+        114,
+        114
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            640,
+            640,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            320,
+            320,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            80,
+            80,
+            1
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "478",
+          "shape": [
+            1,
+            80,
+            80,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "492",
+          "shape": [
+            1,
+            40,
+            40,
+            1
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "500",
+          "shape": [
+            1,
+            40,
+            40,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "514",
+          "shape": [
+            1,
+            20,
+            20,
+            1
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "522",
+          "shape": [
+            1,
+            20,
+            20,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "478",
+        "492",
+        "500",
+        "514",
+        "522"
+      ]
+    }
+  },
+  "inference_floor": 0.001,
+  "nms_iou": 0.55,
+  "prediction_count_at_inference_floor": 4589,
+  "fixed_iou50": {
+    "confidence": 0.11,
+    "tp": 225,
+    "fp": 100,
+    "fn": 344,
+    "precision": 0.6923076923076923,
+    "recall": 0.3954305799648506,
+    "f1": 0.5033557046979865
+  },
+  "ap_101_point_no_area_buckets": {
+    "note": "Lower-bound AP because predictions below inference_floor are unavailable; not numerically interchangeable with Ultralytics/COCO mAP.",
+    "per_iou": {
+      "0.50": 0.43670957954884493,
+      "0.55": 0.4184803844258948,
+      "0.60": 0.3970450866718349,
+      "0.65": 0.3722311100823955,
+      "0.70": 0.35431278622494283,
+      "0.75": 0.2992587818837901,
+      "0.80": 0.2471270634939492,
+      "0.85": 0.16794662521187867,
+      "0.90": 0.07293840439860623,
+      "0.95": 0.015975564339506518
+    },
+    "map50": 0.43670957954884493,
+    "map50_95": 0.27820253862816435
+  },
+  "timing_ms": {
+    "preprocess": {
+      "count": 216,
+      "mean_ms": 5.439297916666667,
+      "p50_ms": 4.345075,
+      "p95_ms": 4.903975,
+      "p99_ms": 5.13725,
+      "max_ms": 168.913125
+    },
+    "inference": {
+      "count": 216,
+      "mean_ms": 1.958333449074074,
+      "p50_ms": 1.900325,
+      "p95_ms": 2.213225,
+      "p99_ms": 2.247925,
+      "max_ms": 3.83285
+    },
+    "postprocess": {
+      "count": 216,
+      "mean_ms": 2.505087037037037,
+      "p50_ms": 2.10445,
+      "p95_ms": 5.185525,
+      "p99_ms": 7.601375,
+      "max_ms": 13.9357
+    },
+    "total": {
+      "count": 216,
+      "mean_ms": 9.90271840277778,
+      "p50_ms": 8.400425,
+      "p95_ms": 11.492525,
+      "p99_ms": 20.414425,
+      "max_ms": 179.41315
+    }
+  },
+  "elapsed_ms": 2408.645525,
+  "effective_fps": 89.67695651272722,
+  "qualification_updated": false,
+  "motion_authorized": false,
+  "predictions": {
+    "path": "/opt/cleaner-vision/evidence/litter_hbm_taco_test_predictions_pad114.jsonl",
+    "sha256": "1a1a8fef698c11be0a811d9a5293ebca485c371454d320fea52ba2a47da46838",
+    "bytes": 589455,
+    "records": 216
+  }
+}

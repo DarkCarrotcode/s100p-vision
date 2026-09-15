@@ -1,0 +1,72 @@
+{
+  "schema": "cleaner.vision-leaf-onnx-real-image-replay/1.0",
+  "input": {
+    "path": "H:\\00000shijue\\data\\goose_ex_leaf_external_val_v1\\images\\alice_scenario08\\alice_scenario08_sequence18_0008_1709108798412490000_camera_left.png.png",
+    "sha256": "af37787c5f0fab94f2645b621f993b8dda2538da3a26b5fccc450ca1849233ce",
+    "width": 2048,
+    "height": 1536
+  },
+  "threshold": 0.65,
+  "minimum_component_area_px": 400,
+  "detections": 0,
+  "map_candidate_detections": 0,
+  "event": {
+    "protocol": "cleaner.vision-detections/1.0",
+    "source": "offline_real_image",
+    "frame_id": "camera_front_optical_frame",
+    "frame_seq": 0,
+    "capture_monotonic_ns": 27239187000000,
+    "publish_monotonic_ns": 27239312000000,
+    "image": {
+      "width": 2048,
+      "height": 1536
+    },
+    "model": {
+      "name": "sanitation_leaf_coverage_lraspp_expanded_holdout_384x640-fallen_leaf_patch",
+      "version": "onnx-host-development",
+      "input_width": 640,
+      "input_height": 384,
+      "runtime": "onnxruntime-cpu-binary-semantic",
+      "sha256": "f98d6a4f17bb4896fd1b117f381c87d3a5451d0c009bb44bdcfc8e80c1dad16b"
+    },
+    "detections": [],
+    "timing_ms": {
+      "preprocess": 87.2657,
+      "inference": 14.0607,
+      "postprocess": 5.3883,
+      "tracking": 0.0227,
+      "total": 126.7064
+    }
+  },
+  "surface_gate": {
+    "schema": "cleaner.vision-leaf-surface-gate/1.0",
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "minimum_traversable_probability": 0.8,
+    "minimum_valid_contact_fraction": 0.8,
+    "surface_model": "sanitation_traversable_surface_lraspp_384x640",
+    "surface_model_sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+    "surface_timing_ms": {
+      "preprocess": 91.8353,
+      "inference": 94.2334,
+      "postprocess": 17.1141,
+      "total": 203.1828
+    },
+    "evidence": [],
+    "motion_authorized": false
+  },
+  "overlay": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\real_leaf_batch_47\\overlays\\042_alice_scenario08_sequence18_0008_1709108798412490000_camera_left.jpg",
+    "sha256": "751b7c482e3c02c21de98b2188f736b7f2d79fa70d28fdfe8c0990e4b6c61866"
+  },
+  "claims": {
+    "real_public_image": true,
+    "host_onnx_inference": true,
+    "same_frame_surface_gate": true,
+    "target_vehicle_validation": false,
+    "s100p_hbm_validation": false,
+    "map_localization_validation": false,
+    "motion_authorized": false
+  }
+}

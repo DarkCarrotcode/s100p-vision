@@ -1,0 +1,42 @@
+{
+  "classes": {
+    "litter": 24
+  },
+  "detections": 24,
+  "frames": 10,
+  "input": "H:\\00000shijue\\s100p_cleaner_vision\\evidence\\rolid_first_10_events_motion_tracker.jsonl",
+  "position_valid": 0,
+  "schema": "cleaner.vision-replay-evaluation/1.0",
+  "sequence_checks": {
+    "capture_monotonic_nondecreasing": true,
+    "frame_seq_strictly_increasing": true,
+    "publish_not_before_capture": true
+  },
+  "timing_ms": {
+    "inference_mean": 15.325959999790939,
+    "inference_p50": 15.149949999795354,
+    "inference_p95": 22.2314449998521,
+    "inference_p99": 23.121328999623074,
+    "scope": "workstation offline replay; not S100P HBM performance",
+    "total_mean": 237.28635000000003,
+    "total_p50": 33.8468,
+    "total_p95": 1155.2312399999978,
+    "total_p99": 1878.6731280000006
+  },
+  "tracking_descriptive_only": {
+    "maximum_observed_track_frames": 9,
+    "track_lifetime_frames": {
+      "track-000001": 1,
+      "track-000002": 4,
+      "track-000003": 9,
+      "track-000004": 1,
+      "track-000005": 1,
+      "track-000006": 1,
+      "track-000007": 2,
+      "track-000008": 2,
+      "track-000009": 3
+    },
+    "unique_track_ids": 9,
+    "warning": "No ground-truth identities are available; these are continuity diagnostics, not tracking accuracy metrics."
+  }
+}

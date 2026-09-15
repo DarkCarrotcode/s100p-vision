@@ -1,0 +1,212 @@
+{
+  "schema": "cleaner.vision-candidate-model-set/1.0",
+  "version": "phase-b-2026-09-10-yolo11s-search",
+  "status": "candidates_not_deployable",
+  "models": [
+    {
+      "role": "obstacle",
+      "description": "ROADWork two-class static/dynamic obstacle segmentation candidate",
+      "classes": [
+        "static_obstacle",
+        "dynamic_obstacle"
+      ],
+      "input_shape_nchw": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "outputs": 10,
+      "host_source": "H:\\00000shijue\\output\\deployment\\roadwork_obstacle_765_epoch21_v2\\roadwork_obstacle_765_epoch21_candidate.onnx",
+      "bytes": 11410772,
+      "sha256": "2f99b26567994a18b5e9869187dd2bbe833396bf76258d3df47d81793ca07947",
+      "runtime_policy": "highest_priority_auxiliary_map_evidence",
+      "limitations": "Source-domain construction obstacles only; frozen validation is weak and not a collision-safety claim.",
+      "s100p_hbm": {
+        "path": "/opt/cleaner-vision/models/roadwork_obstacle_yolo11n_seg_640_nv12.hbm",
+        "bytes": 8601072,
+        "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9",
+        "runtime_verified": true,
+        "accuracy_status": "public_validation_diagnostic_only",
+        "target_vehicle_qualified": false
+      }
+    },
+    {
+      "role": "search",
+      "description": "YOLO11s single-class litter detector trained jointly on TACO and RoLID",
+      "classes": [
+        "litter"
+      ],
+      "input_shape_nchw": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "outputs": 6,
+      "host_source": "H:\\00000shijue\\output\\evaluation\\taco_rolid_balanced_clean_yolo11s_15_v1\\s100p_candidate\\taco_rolid_yolo11s_detect_split_head_640x640.onnx",
+      "bytes": 37715837,
+      "sha256": "46331c956c5666ab04cd757306f0baa3e623e944b4d6e4df52d6468ac17c8e3e",
+      "runtime_policy": "inactive_candidate_search_with_temporal_confirmation",
+      "runtime_contract": {
+        "input_format": "NV12",
+        "input_size_wh": [
+          640,
+          640
+        ],
+        "letterbox_pad_value_bgr": [
+          127,
+          127,
+          127
+        ],
+        "nms_iou": 0.55,
+        "validation_selected_threshold": 0.146
+      },
+      "limitations": "Single litter class cannot distinguish leaves, bottles, cans, paper or bags. The validation-selected 0.146 threshold reached recall 0.4921 on TACO test and 0.4737 on RoLID test, so it failed the predeclared 0.50 held-out recall gate and remains inactive.",
+      "s100p_hbm": {
+        "path": "/opt/cleaner-vision/releases/20260909_vision_022/models/taco_rolid_yolo11s_640_nashm_v1_default/taco_rolid_yolo11s_detect_640_nv12.hbm",
+        "bytes": 14225496,
+        "sha256": "377950cb8dcc00dabffe4f57ad90b8f4d02c986fbd334e049e9b116fca4bb2b7",
+        "runtime_verified": true,
+        "accuracy_status": "public_validation_and_frozen_test_diagnostic_only_recall_gate_failed",
+        "validation_threshold": 0.146,
+        "held_out_test": {
+          "taco_precision": 0.5323193916,
+          "taco_recall": 0.4920913884,
+          "taco_f1": 0.5114155251,
+          "rolid_precision": 0.6700439041,
+          "rolid_recall": 0.4737344795,
+          "rolid_f1": 0.5550426633,
+          "minimum_recall_gate": 0.5,
+          "gate_satisfied": false,
+          "test_used_for_retuning": false
+        },
+        "target_vehicle_qualified": false
+      }
+    },
+    {
+      "role": "refine",
+      "description": "pLitterStreet four-class candidate semantics and bin obstacle research model",
+      "classes": [
+        "candidate_plastic",
+        "candidate_pile",
+        "candidate_face_mask",
+        "bin"
+      ],
+      "input_shape_nchw": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "outputs": 6,
+      "host_source": "H:\\00000shijue\\output\\training\\plitterstreet_candidate_balanced_yolo11n_50\\weights\\epoch46.onnx",
+      "bytes": 10394794,
+      "sha256": "8e210c7205be1886f30104a8079f56ba566e68dac80bd293e193c28f824cdde1",
+      "runtime_policy": "disabled_research_only_after_frozen_test_precision_recall_failure",
+      "limitations": "Later PTQ calibration recovered validation recall but frozen public test micro F1 remained about 0.36. No output may enter the runtime map or authorize cleaning.",
+      "s100p_hbm": {
+        "path": "/opt/cleaner-vision/models/plitterstreet_candidate_yolo11n_640_nv12.hbm",
+        "bytes": 6845696,
+        "sha256": "8d8258753b49ffda97e7975796fa5762b7651be2caef53f1a96947ced13426e5",
+        "runtime_verified": true,
+        "accuracy_status": "rejected_after_public_frozen_test",
+        "target_vehicle_qualified": false
+      }
+    },
+    {
+      "role": "surface",
+      "description": "Binary traversable-surface semantic gate",
+      "classes": [
+        "nontraversable",
+        "traversable"
+      ],
+      "input_shape_nchw": [
+        1,
+        3,
+        384,
+        640
+      ],
+      "outputs": 1,
+      "host_source": "H:\\00000shijue\\models\\s100p\\sanitation_traversable_surface_lraspp_384x640.onnx",
+      "bytes": 12875462,
+      "sha256": "4dc52771a7a7321ab55b348ac4107418d53ab082eac139df4d2af6783fd7d88c",
+      "runtime_policy": "candidate_triggered_low_rate_surface_gate",
+      "limitations": "Legacy generic off-road traversability candidate includes soil and gravel and is deprecated for leaf-map support gating; it has not passed target-camera validation."
+    }
+  ],
+  "scheduler_hypothesis": {
+    "status": "single_camera_public_replay_measured_three_camera_live_pending",
+    "implementation": "cleaner_vision.multi_camera_scheduler.MultiCameraComputeScheduler",
+    "queue_capacity_frames_per_camera": 1,
+    "maximum_jobs_per_cycle": 3,
+    "camera_roles": [
+      "front_left",
+      "front",
+      "front_right"
+    ],
+    "model_priority": [
+      "obstacle",
+      "search"
+    ],
+    "nominal_obstacle_fps": {
+      "front_left": 4.0,
+      "front": 8.0,
+      "front_right": 4.0
+    },
+    "nominal_search_fps": {
+      "front_left": 2.0,
+      "front": 4.0,
+      "front_right": 2.0
+    },
+    "critical_search_fps": {
+      "front_left": 0.0,
+      "front": 2.0,
+      "front_right": 0.0
+    },
+    "speed_policy": {
+      "status": "development_limits_must_be_replaced_by_target_vehicle_validation",
+      "maximum_side_search_speed_mps": 0.6,
+      "maximum_speed_sample_age_ms": 150.0,
+      "maximum_obstacle_travel_per_sample_m": 0.1,
+      "front_obstacle_rate_limited_preview_speed_mps": 0.8,
+      "maximum_supported_speed_mps": 5.0,
+      "maximum_supported_speed_mps_semantics": "telemetry input validation ceiling only; it is not a motion-safe speed claim",
+      "perception_motion_gate_maximum_mps": 0.8,
+      "high_or_stale_speed_behavior": "suppress_side_search_preserve_front_search_and_all_obstacle_requests",
+      "turning_behavior": "front plus turning-side obstacle receives priority when the per-cycle budget cannot fit all cameras",
+      "motion_gate_requirement": "fresh measured speed and obstacle_spatial_sampling_met=true; unknown, stale or >0.8 m/s is not supported by this 8 Hz front-obstacle profile",
+      "target_vehicle_qualified": false
+    }
+  },
+  "optional_candidates": [
+    {
+      "role": "leaf_coverage",
+      "manifest": "optional_leaf_coverage_candidate_v1.json",
+      "activation": "disabled_until_target_accuracy_hbm_conversion_and_five_role_board_concurrency_measurement",
+      "reason": "Official GOOSE semantics support dense fallen-leaf patch pretraining, but not single-leaf or target-vehicle qualification."
+    },
+    {
+      "role": "surface_context",
+      "manifest": "experimental_hardscape_context_candidate_v1.json",
+      "activation": "disabled_until_target_camera_accuracy_hbm_and_board_concurrency_measurement",
+      "reason": "Corrected hardscape-only context semantics remove soil/gravel, but the sole accepted external prediction was still on grass, so the candidate does not replace the compatibility surface model."
+    },
+    {
+      "role": "road_hazard_research",
+      "manifest": "experimental_road_hazard_candidate_v1.json",
+      "activation": "disabled_until_hbm_quantized_accuracy_s100p_concurrency_target_vehicle_validation_and_commercially_licensed_retraining",
+      "reason": "LostAndFound variants remain noncommercial research artifacts and lack target-camera and redundant-sensor qualification."
+    }
+  ],
+  "qualification": {
+    "all_active_models_pass_target_camera_accuracy": false,
+    "three_camera_stream_and_timestamp_validated": false,
+    "three_camera_quantized_accuracy_validated": false,
+    "three_camera_qwen_sensevoice_concurrency_validated": false,
+    "camera_intrinsics_extrinsics_and_map_accuracy_validated": false,
+    "obstacle_collision_safety_validated": false,
+    "target_vehicle_latency_thermal_and_power_validated": false,
+    "autonomous_motion_authorized": false
+  }
+}

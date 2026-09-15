@@ -1,0 +1,280 @@
+schema=cleaner.vision-oe-wsl-venv/1.0
+status=installing
+Requirement already satisfied: pip<25 in /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages (22.0.2)
+Collecting pip<25
+  Downloading pip-24.3.1-py3-none-any.whl (1.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 469.8 kB/s eta 0:00:00
+Requirement already satisfied: setuptools>=59 in /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages (59.6.0)
+Collecting setuptools>=59
+  Downloading setuptools-84.0.0-py3-none-any.whl (818 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 818.2/818.2 KB 461.0 kB/s eta 0:00:00
+Collecting wheel>=0.42
+  Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Collecting packaging>=24.0
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 KB 450.1 kB/s eta 0:00:00
+Installing collected packages: setuptools, pip, packaging, wheel
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 59.6.0
+    Uninstalling setuptools-59.6.0:
+      Successfully uninstalled setuptools-59.6.0
+  Attempting uninstall: pip
+    Found existing installation: pip 22.0.2
+    Uninstalling pip-22.0.2:
+      Successfully uninstalled pip-22.0.2
+Successfully installed packaging-26.3 pip-24.3.1 setuptools-84.0.0 wheel-0.48.0
+Collecting absl-py==1.3.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 3))
+  Downloading absl_py-1.3.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting click==7.1.2 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 4))
+  Downloading click-7.1.2-py2.py3-none-any.whl.metadata (2.9 kB)
+Collecting cython==0.29.33 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 5))
+  Downloading Cython-0.29.33-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl.metadata (3.1 kB)
+Collecting easydict==1.7 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 6))
+  Downloading easydict-1.7.tar.gz (6.2 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting graphviz==0.8.4 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 7))
+  Downloading graphviz-0.8.4-py2.py3-none-any.whl.metadata (6.4 kB)
+Collecting imageio==2.27.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 8))
+  Downloading imageio-2.27.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting Jinja2==3.1.2 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 9))
+  Downloading Jinja2-3.1.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting MarkupSafe==2.1.1 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 10))
+  Downloading MarkupSafe-2.1.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.2 kB)
+Collecting matplotlib==3.5.3 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading matplotlib-3.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting netron (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 12))
+  Downloading netron-9.2.6-py3-none-any.whl.metadata (1.5 kB)
+Collecting numba==0.56.4 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 13))
+  Downloading numba-0.56.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.8 kB)
+Collecting numpy==1.23.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 14))
+  Downloading numpy-1.23.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.2 kB)
+Collecting onnx==1.15.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 15))
+  Downloading onnx-1.15.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (15 kB)
+Collecting onnxruntime==1.19.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 16))
+  Downloading onnxruntime-1.19.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.3 kB)
+Collecting onnxruntime-extensions==0.10.1 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 17))
+  Downloading onnxruntime_extensions-0.10.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.3 kB)
+Collecting opencv-python==4.6.0.66 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 18))
+  Downloading opencv_python-4.6.0.66-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+Collecting packaging==21.3 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 19))
+  Downloading packaging-21.3-py3-none-any.whl.metadata (15 kB)
+Collecting Pillow==9.3.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 20))
+  Downloading Pillow-9.3.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+Collecting plotly==5.11.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 21))
+  Downloading plotly-5.11.0-py2.py3-none-any.whl.metadata (6.9 kB)
+Collecting protobuf==3.20.3 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 22))
+  Downloading protobuf-3.20.3-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (679 bytes)
+Collecting psutil>=5.9.6 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 23))
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pycocotools==2.0.3 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 24))
+  Downloading pycocotools-2.0.3.tar.gz (106 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting PyYAML==5.3.1 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 25))
+  Downloading PyYAML-5.3.1.tar.gz (269 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting requests==2.22.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 26))
+  Downloading requests-2.22.0-py2.py3-none-any.whl.metadata (5.5 kB)
+Collecting scikit-image==0.19.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 27))
+  Downloading scikit_image-0.19.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.0 kB)
+Requirement already satisfied: setuptools>=59.0 in /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 28)) (84.0.0)
+Collecting tabulate==0.9.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 29))
+  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)
+Collecting termcolor==2.1.1 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 30))
+  Downloading termcolor-2.1.1-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: wheel>=0.42.0 in /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 31)) (0.48.0)
+Collecting cycler>=0.10 (from matplotlib==3.5.3->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.5.3->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading fonttools-4.64.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (123 kB)
+Collecting kiwisolver>=1.0.1 (from matplotlib==3.5.3->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=2.2.1 (from matplotlib==3.5.3->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading pyparsing-3.3.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.5.3->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting llvmlite<0.40,>=0.39.0dev0 (from numba==0.56.4->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 13))
+  Downloading llvmlite-0.39.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.7 kB)
+Collecting coloredlogs (from onnxruntime==1.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 16))
+  Downloading coloredlogs-15.0.1-py2.py3-none-any.whl.metadata (12 kB)
+Collecting flatbuffers (from onnxruntime==1.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 16))
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting sympy (from onnxruntime==1.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 16))
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting tenacity>=6.2.0 (from plotly==5.11.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 21))
+  Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Collecting chardet<3.1.0,>=3.0.2 (from requests==2.22.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 26))
+  Downloading chardet-3.0.4-py2.py3-none-any.whl.metadata (3.2 kB)
+Collecting idna<2.9,>=2.5 (from requests==2.22.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 26))
+  Downloading idna-2.8-py2.py3-none-any.whl.metadata (8.9 kB)
+Collecting urllib3!=1.25.0,!=1.25.1,<1.26,>=1.21.1 (from requests==2.22.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 26))
+  Downloading urllib3-1.25.11-py2.py3-none-any.whl.metadata (41 kB)
+Collecting certifi>=2017.4.17 (from requests==2.22.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 26))
+  Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+Collecting scipy>=1.4.1 (from scikit-image==0.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 27))
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting networkx>=2.2 (from scikit-image==0.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 27))
+  Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting tifffile>=2019.7.26 (from scikit-image==0.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 27))
+  Downloading tifffile-2025.5.10-py3-none-any.whl.metadata (31 kB)
+Collecting PyWavelets>=1.1.1 (from scikit-image==0.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 27))
+  Downloading pywavelets-1.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.0 kB)
+INFO: pip is looking at multiple versions of wheel to determine which version is compatible with other requirements. This could take a while.
+Collecting wheel>=0.42.0 (from -r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 31))
+  Downloading wheel-0.47.0-py3-none-any.whl.metadata (2.3 kB)
+  Downloading wheel-0.46.3-py3-none-any.whl.metadata (2.4 kB)
+  Downloading wheel-0.46.2-py3-none-any.whl.metadata (2.4 kB)
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting six>=1.5 (from python-dateutil>=2.7->matplotlib==3.5.3->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 11))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+Collecting scipy>=1.4.1 (from scikit-image==0.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 27))
+  Downloading scipy-1.15.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+  Downloading scipy-1.15.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+  Downloading scipy-1.15.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+  Downloading scipy-1.14.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+  Downloading scipy-1.14.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+  Downloading scipy-1.13.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting humanfriendly>=9.1 (from coloredlogs->onnxruntime==1.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 16))
+  Downloading humanfriendly-10.0-py2.py3-none-any.whl.metadata (9.2 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->onnxruntime==1.19.0->-r /opt/drobotics_s100_s600_open_explorer_v3.7.0/package/host/ai_toolchain/requirements.txt (line 16))
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading absl_py-1.3.0-py3-none-any.whl (124 kB)
+Downloading click-7.1.2-py2.py3-none-any.whl (82 kB)
+Downloading Cython-0.29.33-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 183.9 kB/s eta 0:00:00
+Downloading graphviz-0.8.4-py2.py3-none-any.whl (16 kB)
+Downloading imageio-2.27.0-py3-none-any.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 180.0 kB/s eta 0:00:00
+Downloading Jinja2-3.1.2-py3-none-any.whl (133 kB)
+Downloading MarkupSafe-2.1.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+Downloading matplotlib-3.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.9/11.9 MB 153.6 kB/s eta 0:00:00
+Downloading numba-0.56.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 122.4 kB/s eta 0:00:00
+Downloading numpy-1.23.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.0/17.0 MB 121.4 kB/s eta 0:00:00
+Downloading onnx-1.15.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 125.1 kB/s eta 0:00:00
+Downloading onnxruntime-1.19.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (13.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.2/13.2 MB 154.3 kB/s eta 0:00:00
+Downloading onnxruntime_extensions-0.10.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (7.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.0/7.0 MB 162.9 kB/s eta 0:00:00
+Downloading opencv_python-4.6.0.66-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (60.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.9/60.9 MB 118.6 kB/s eta 0:00:00
+Downloading packaging-21.3-py3-none-any.whl (40 kB)
+Downloading Pillow-9.3.0-cp310-cp310-manylinux_2_28_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 145.6 kB/s eta 0:00:00
+Downloading plotly-5.11.0-py2.py3-none-any.whl (15.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 125.8 kB/s eta 0:00:00
+Downloading protobuf-3.20.3-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 95.5 kB/s eta 0:00:00
+Downloading requests-2.22.0-py2.py3-none-any.whl (57 kB)
+Downloading scikit_image-0.19.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (59.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.9/59.9 MB 103.4 kB/s eta 0:00:00
+Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+Downloading termcolor-2.1.1-py3-none-any.whl (6.2 kB)
+Downloading netron-9.2.6-py3-none-any.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 116.8 kB/s eta 0:00:00
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+Downloading chardet-3.0.4-py2.py3-none-any.whl (133 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.64.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 128.0 kB/s eta 0:00:00
+Downloading idna-2.8-py2.py3-none-any.whl (58 kB)
+Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 105.5 kB/s eta 0:00:00
+Downloading llvmlite-0.39.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.6/34.6 MB 137.1 kB/s eta 0:00:00
+Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 182.8 kB/s eta 0:00:00
+Downloading pyparsing-3.3.2-py3-none-any.whl (122 kB)
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading pywavelets-1.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 159.8 kB/s eta 0:00:00
+Downloading scipy-1.13.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 94.9 kB/s eta 0:00:00
+Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+Downloading tifffile-2025.5.10-py3-none-any.whl (226 kB)
+Downloading urllib3-1.25.11-py2.py3-none-any.whl (127 kB)
+Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 104.0 kB/s eta 0:00:00
+Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 343.7 kB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Building wheels for collected packages: easydict, pycocotools, PyYAML
+  Building wheel for easydict (setup.py): started
+  Building wheel for easydict (setup.py): finished with status 'done'
+  Created wheel for easydict: filename=easydict-1.7-py3-none-any.whl size=6188 sha256=07d31c36f02c0b4eae7cfacb3695c1f75e04ffab931e9915ffe1ad401dfffb25
+  Stored in directory: /root/.cache/pip/wheels/ce/67/6e/cbc2379c9b1cd9d7d7068eba7d8f5d5befcc82e5f691883c15
+  Building wheel for pycocotools (setup.py): started
+  Building wheel for pycocotools (setup.py): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × python setup.py bdist_wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [42 lines of output]
+      /tmp/pip-install-w3yx_ne2/pycocotools_3753c349110c44c7b4754502e60f9563/setup.py:12: _DeprecatedInstaller: setuptools.installer and fetch_build_eggs are deprecated.
+      !!
+      
+              ********************************************************************************
+              Requirements should be satisfied by a PEP 517 installer.
+              If you are using pip, you can try `pip install --use-pep517`.
+      
+              This deprecation is overdue, please update your project and remove deprecated
+              calls to avoid build errors in the future.
+              ********************************************************************************
+      
+      !!
+        dist.Distribution().fetch_build_eggs(setup_requires)
+      /opt/cleaner-vision-oe-venv.partial.v2/lib/python3.10/site-packages/setuptools/__init__.py:92: _DeprecatedInstaller: setuptools.installer and fetch_build_eggs are deprecated.
+      !!
+      
+              ********************************************************************************
+              Requirements should be satisfied by a PEP 517 installer.
+              If you are using pip, you can try `pip install --use-pep517`.
+      
+              This deprecation is overdue, please update your project and remove deprecated
+              calls to avoid build errors in the future.
+              ********************************************************************************
+      
+      !!
+        dist.fetch_build_eggs(dist.setup_requires)
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-310/pycocotools
+      copying pycocotools/coco.py -> build/lib.linux-x86_64-cpython-310/pycocotools
+      copying pycocotools/__init__.py -> build/lib.linux-x86_64-cpython-310/pycocotools
+      copying pycocotools/mask.py -> build/lib.linux-x86_64-cpython-310/pycocotools
+      copying pycocotools/cocoeval.py -> build/lib.linux-x86_64-cpython-310/pycocotools
+      running build_ext
+      Compiling pycocotools/_mask.pyx because it changed.
+      [1/1] Cythonizing pycocotools/_mask.pyx
+      building 'pycocotools._mask' extension
+      x86_64-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -g -fwrapv -O2 -fPIC -I/tmp/pip-install-w3yx_ne2/pycocotools_3753c349110c44c7b4754502e60f9563/.eggs/numpy-2.2.6-py3.10-linux-x86_64.egg/numpy/_core/include -I./common -I/opt/cleaner-vision-oe-venv.partial.v2/include -I/usr/include/python3.10 -c ../common/maskApi.c -o build/temp.linux-x86_64-cpython-310/../common/maskApi.o -Wno-cpp -Wno-unused-function -std=c99
+      cc1: fatal error: ../common/maskApi.c: No such file or directory
+      compilation terminated.
+      error: Command '['x86_64-linux-gnu-gcc', '-Wno-unused-result', '-Wsign-compare', '-DNDEBUG', '-g', '-fwrapv', '-O2', '-Wall', '-g', '-fstack-protector-strong', '-Wformat', '-Werror=format-security', '-g', '-fwrapv', '-O2', '-fPIC', '-I/tmp/pip-install-w3yx_ne2/pycocotools_3753c349110c44c7b4754502e60f9563/.eggs/numpy-2.2.6-py3.10-linux-x86_64.egg/numpy/_core/include', '-I./common', '-I/opt/cleaner-vision-oe-venv.partial.v2/include', '-I/usr/include/python3.10', '-c', '../common/maskApi.c', '-o', 'build/temp.linux-x86_64-cpython-310/../common/maskApi.o', '-Wno-cpp', '-Wno-unused-function', '-std=c99']' returned non-zero exit status 1.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for pycocotools
+  Running setup.py clean for pycocotools
+  Building wheel for PyYAML (setup.py): started
+  Building wheel for PyYAML (setup.py): finished with status 'done'
+  Created wheel for PyYAML: filename=pyyaml-5.3.1-cp310-cp310-linux_x86_64.whl size=44725 sha256=c49077828f0b7ec842589ac60dd5d85f69cb3bca3d83aacc8affbec20ebace16
+  Stored in directory: /root/.cache/pip/wheels/0b/a9/6a/d0a6981a8dbb698845178818642f72ce179f14336908c7df01
+Successfully built easydict PyYAML
+Failed to build pycocotools
+
+[notice] A new release of pip is available: 24.3.1 -> 26.2.1
+[notice] To update, run: /opt/cleaner-vision-oe-venv.partial.v2/bin/python -m pip install --upgrade pip
+ERROR: ERROR: Failed to build installable wheels for some pyproject.toml based projects (pycocotools)

@@ -1,0 +1,14 @@
+{
+  "schema": "sanitation-cleaning-audit-metadata/1",
+  "trial_id": "pair-01-candidate",
+  "layout_id": "pair-01-fixed-litter-layout",
+  "camera_pose_id": "fixed-audit-camera-01",
+  "surface_condition": "dry_asphalt",
+  "trial_operator_name": "replace-with-trial-operator-name",
+  "reviewer_name": "replace-with-independent-reviewer-name",
+  "reviewed_at": "2026-04-03T10:00:00+08:00",
+  "before_captured_at": "2026-04-03T09:00:00+08:00",
+  "after_captured_at": "2026-04-03T09:10:00+08:00",
+  "independent_reviewer": true,
+  "fixed_scene_no_new_litter": true
+}

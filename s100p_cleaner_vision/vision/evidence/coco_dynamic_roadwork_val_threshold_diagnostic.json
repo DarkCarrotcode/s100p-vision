@@ -1,0 +1,458 @@
+{
+  "schema": "cleaner.vision-s100p-coco-dynamic-obstacle-evaluation/1.0",
+  "status": "completed",
+  "claim_scope": "Public ROADWork validation diagnostic only; class-agnostic matching against dynamic-obstacle boxes, not an independent test or collision-safety qualification",
+  "dataset": {
+    "root": "/opt/cleaner-vision/datasets/roadwork_yolo",
+    "split": "val",
+    "images": {
+      "path": "/opt/cleaner-vision/datasets/roadwork_yolo/images/val",
+      "files": 64,
+      "bytes": 41655627,
+      "manifest_sha256": "30ad9d68ad36c563cdc557829af93f877fa433b2601aa0367ee1d4d4c69a9711"
+    },
+    "labels": {
+      "path": "/opt/cleaner-vision/datasets/roadwork_yolo/labels/val",
+      "files": 64,
+      "bytes": 468497,
+      "manifest_sha256": "624832bdcc3b05dbd0741f58f608021f10d5174416da0ee7a29b6f8c3dac8f9f"
+    }
+  },
+  "model": {
+    "name": "yolo11n_coco_detect_640_nv12",
+    "sha256": "d85ac860665fcdce89daca949069eb858432521a1f74bfdab0a5e96b96af1625",
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "yolo11n_detect_nashm_640x640_nv12",
+      "task": "detection",
+      "class_names": [
+        "coco_person",
+        "coco_bicycle",
+        "coco_car",
+        "coco_motorcycle",
+        "coco_airplane",
+        "coco_bus",
+        "coco_train",
+        "coco_truck",
+        "coco_boat",
+        "coco_traffic_light",
+        "coco_fire_hydrant",
+        "coco_stop_sign",
+        "coco_parking_meter",
+        "coco_bench",
+        "coco_bird",
+        "coco_cat",
+        "coco_dog",
+        "coco_horse",
+        "coco_sheep",
+        "coco_cow",
+        "coco_elephant",
+        "coco_bear",
+        "coco_zebra",
+        "coco_giraffe",
+        "coco_backpack",
+        "coco_umbrella",
+        "coco_handbag",
+        "coco_tie",
+        "coco_suitcase",
+        "coco_frisbee",
+        "coco_skis",
+        "coco_snowboard",
+        "coco_sports_ball",
+        "coco_kite",
+        "coco_baseball_bat",
+        "coco_baseball_glove",
+        "coco_skateboard",
+        "coco_surfboard",
+        "coco_tennis_racket",
+        "coco_bottle",
+        "coco_wine_glass",
+        "coco_cup",
+        "coco_fork",
+        "coco_knife",
+        "coco_spoon",
+        "coco_bowl",
+        "coco_banana",
+        "coco_apple",
+        "coco_sandwich",
+        "coco_orange",
+        "coco_broccoli",
+        "coco_carrot",
+        "coco_hot_dog",
+        "coco_pizza",
+        "coco_donut",
+        "coco_cake",
+        "coco_chair",
+        "coco_couch",
+        "coco_potted_plant",
+        "coco_bed",
+        "coco_dining_table",
+        "coco_toilet",
+        "coco_tv",
+        "coco_laptop",
+        "coco_mouse",
+        "coco_remote",
+        "coco_keyboard",
+        "coco_cell_phone",
+        "coco_microwave",
+        "coco_oven",
+        "coco_toaster",
+        "coco_sink",
+        "coco_refrigerator",
+        "coco_book",
+        "coco_clock",
+        "coco_vase",
+        "coco_scissors",
+        "coco_teddy_bear",
+        "coco_hair_drier",
+        "coco_toothbrush"
+      ],
+      "input_size_wh": [
+        640,
+        640
+      ],
+      "letterbox_pad_value_bgr": [
+        114,
+        114,
+        114
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            640,
+            640,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            320,
+            320,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            80,
+            80,
+            80
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "499",
+          "shape": [
+            1,
+            80,
+            80,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "513",
+          "shape": [
+            1,
+            40,
+            40,
+            80
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "521",
+          "shape": [
+            1,
+            40,
+            40,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "535",
+          "shape": [
+            1,
+            20,
+            20,
+            80
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "543",
+          "shape": [
+            1,
+            20,
+            20,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "499",
+        "513",
+        "521",
+        "535",
+        "543"
+      ]
+    },
+    "source_family": "Ultralytics YOLO11n COCO80",
+    "source_license_notice": "AGPL-3.0; commercial distribution requires separate review/license"
+  },
+  "class_collapse": {
+    "person": [
+      "coco_person"
+    ],
+    "vehicle": [
+      "coco_bicycle",
+      "coco_bus",
+      "coco_car",
+      "coco_motorcycle",
+      "coco_train",
+      "coco_truck"
+    ],
+    "animal": [
+      "coco_bear",
+      "coco_bird",
+      "coco_cat",
+      "coco_cow",
+      "coco_dog",
+      "coco_elephant",
+      "coco_giraffe",
+      "coco_horse",
+      "coco_sheep",
+      "coco_zebra"
+    ]
+  },
+  "inference_floor": 0.01,
+  "iou_threshold": 0.5,
+  "threshold_sweep": [
+    {
+      "threshold": 0.01,
+      "tp": 124,
+      "fp": 3380,
+      "fn": 88,
+      "precision": 0.03538812785388128,
+      "recall": 0.5849056603773585,
+      "f1": 0.06673842841765339
+    },
+    {
+      "threshold": 0.015,
+      "tp": 121,
+      "fp": 2721,
+      "fn": 91,
+      "precision": 0.04257565095003519,
+      "recall": 0.5707547169811321,
+      "f1": 0.07924034053700066
+    },
+    {
+      "threshold": 0.02,
+      "tp": 114,
+      "fp": 2273,
+      "fn": 98,
+      "precision": 0.04775869291998324,
+      "recall": 0.5377358490566038,
+      "f1": 0.08772604848018467
+    },
+    {
+      "threshold": 0.025,
+      "tp": 112,
+      "fp": 1975,
+      "fn": 100,
+      "precision": 0.05366554863440345,
+      "recall": 0.5283018867924528,
+      "f1": 0.09743366681165724
+    },
+    {
+      "threshold": 0.03,
+      "tp": 112,
+      "fp": 1727,
+      "fn": 100,
+      "precision": 0.06090266449157151,
+      "recall": 0.5283018867924528,
+      "f1": 0.1092150170648464
+    },
+    {
+      "threshold": 0.04,
+      "tp": 110,
+      "fp": 1426,
+      "fn": 102,
+      "precision": 0.07161458333333333,
+      "recall": 0.5188679245283019,
+      "f1": 0.12585812356979403
+    },
+    {
+      "threshold": 0.05,
+      "tp": 108,
+      "fp": 1217,
+      "fn": 104,
+      "precision": 0.08150943396226415,
+      "recall": 0.5094339622641509,
+      "f1": 0.1405335068314899
+    },
+    {
+      "threshold": 0.065,
+      "tp": 101,
+      "fp": 999,
+      "fn": 111,
+      "precision": 0.09181818181818181,
+      "recall": 0.47641509433962265,
+      "f1": 0.1539634146341463
+    },
+    {
+      "threshold": 0.08,
+      "tp": 98,
+      "fp": 849,
+      "fn": 114,
+      "precision": 0.10348468848996832,
+      "recall": 0.46226415094339623,
+      "f1": 0.16911130284728215
+    },
+    {
+      "threshold": 0.1,
+      "tp": 94,
+      "fp": 727,
+      "fn": 118,
+      "precision": 0.11449451887941535,
+      "recall": 0.44339622641509435,
+      "f1": 0.1819941916747338
+    },
+    {
+      "threshold": 0.125,
+      "tp": 90,
+      "fp": 598,
+      "fn": 122,
+      "precision": 0.1308139534883721,
+      "recall": 0.42452830188679247,
+      "f1": 0.2
+    },
+    {
+      "threshold": 0.15,
+      "tp": 87,
+      "fp": 513,
+      "fn": 125,
+      "precision": 0.145,
+      "recall": 0.41037735849056606,
+      "f1": 0.2142857142857143
+    },
+    {
+      "threshold": 0.2,
+      "tp": 79,
+      "fp": 417,
+      "fn": 133,
+      "precision": 0.1592741935483871,
+      "recall": 0.37264150943396224,
+      "f1": 0.22316384180790957
+    },
+    {
+      "threshold": 0.25,
+      "tp": 75,
+      "fp": 346,
+      "fn": 137,
+      "precision": 0.17814726840855108,
+      "recall": 0.35377358490566035,
+      "f1": 0.23696682464454977
+    },
+    {
+      "threshold": 0.3,
+      "tp": 68,
+      "fp": 297,
+      "fn": 144,
+      "precision": 0.1863013698630137,
+      "recall": 0.32075471698113206,
+      "f1": 0.23570190641247832
+    },
+    {
+      "threshold": 0.4,
+      "tp": 61,
+      "fp": 224,
+      "fn": 151,
+      "precision": 0.21403508771929824,
+      "recall": 0.28773584905660377,
+      "f1": 0.2454728370221328
+    },
+    {
+      "threshold": 0.5,
+      "tp": 51,
+      "fp": 164,
+      "fn": 161,
+      "precision": 0.2372093023255814,
+      "recall": 0.24056603773584906,
+      "f1": 0.2388758782201405
+    }
+  ],
+  "best_validation_f1": {
+    "threshold": 0.4,
+    "tp": 61,
+    "fp": 224,
+    "fn": 151,
+    "precision": 0.21403508771929824,
+    "recall": 0.28773584905660377,
+    "f1": 0.2454728370221328
+  },
+  "prediction_count_at_inference_floor_by_class": {
+    "person": 1133,
+    "vehicle": 2363,
+    "animal": 8
+  },
+  "timing_ms": {
+    "preprocess": {
+      "count": 64,
+      "mean_ms": 19.8783625,
+      "p50_ms": 19.164525,
+      "p95_ms": 21.14315,
+      "p99_ms": 58.749725,
+      "max_ms": 58.749725
+    },
+    "inference": {
+      "count": 64,
+      "mean_ms": 2.21037421875,
+      "p50_ms": 2.140775,
+      "p95_ms": 2.3966,
+      "p99_ms": 2.862325,
+      "max_ms": 2.862325
+    },
+    "postprocess": {
+      "count": 64,
+      "mean_ms": 7.35982109375,
+      "p50_ms": 7.198175,
+      "p95_ms": 10.5496,
+      "p99_ms": 20.71455,
+      "max_ms": 20.71455
+    },
+    "total": {
+      "count": 64,
+      "mean_ms": 29.4485578125,
+      "p50_ms": 28.728575,
+      "p95_ms": 32.733375,
+      "p99_ms": 67.609575,
+      "max_ms": 67.609575
+    }
+  },
+  "elapsed_ms": 2257.401475,
+  "effective_fps": 28.35118197129733,
+  "predictions": {
+    "path": "/opt/cleaner-vision/releases/20260909_vision_021/evidence/coco_dynamic_roadwork_val_predictions.jsonl",
+    "sha256": "ecb692cdad31cbbfe9d163062d3421f9664186ace10dd8ca85d00daa6c47c7e8",
+    "bytes": 544998
+  },
+  "minimum_temporal_confirmations": 2,
+  "independent_collision_sensor_required": true,
+  "target_camera_qualified": false,
+  "deployment_eligible": false,
+  "motion_authorized": false
+}

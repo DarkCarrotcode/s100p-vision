@@ -1,0 +1,67 @@
+{
+  "schema": "cleaner.vision-storage-migration-receipt/1.0",
+  "date": "2026-09-08",
+  "status": "priority_1_to_4_complete",
+  "safety_sequence": [
+    "identify board through physical COM6 and strict SSH host fingerprint",
+    "check board filesystem and cleaner-ai health",
+    "copy to .partial",
+    "verify board byte count and SHA-256",
+    "verify ZIP or tar archive integrity where applicable",
+    "atomically rename board copy",
+    "remove exact host source",
+    "recheck cleaner-ai health and free space"
+  ],
+  "host_drive": {
+    "name": "H:",
+    "free_bytes_before_removals": 55220109312,
+    "free_bytes_after": 69739741184,
+    "net_reclaimed_bytes": 14519631872
+  },
+  "board": {
+    "root_filesystem": "/dev/mmcblk0p17",
+    "free_bytes_after": 26490150912,
+    "cleaner_ai_active_after": true,
+    "cleaner_ai_restart_count_after": 0
+  },
+  "items": [
+    {
+      "kind": "redundant_host_download",
+      "removed_host_path": "H:\\000s100p\\01\\downloads\\Qwen2.5_1.5B_Instruct_1024.hbm",
+      "bytes": 1917038584,
+      "board_path": "/opt/cleaner-ai/models/Qwen2.5_1.5B_Instruct_1024.hbm",
+      "sha256": "3ba4ddcf1501ae98e77474113c9541d220822235d8cc6adc1b5ff642046358d7",
+      "board_and_host_hash_matched_before_removal": true
+    },
+    {
+      "kind": "dataset_archive_and_reconstructable_chunks",
+      "removed_host_path": "H:\\00000shijue\\data\\lost_and_found\\leftImg8bit.zip",
+      "removed_chunks_path": "H:\\00000shijue\\data\\lost_and_found\\leftImg8bit_chunks",
+      "archive_bytes": 5802953400,
+      "chunk_files": 173,
+      "chunk_bytes": 5801904824,
+      "board_path": "/opt/cleaner-vision/archive/datasets/lost_and_found/leftImg8bit.zip",
+      "sha256": "307f66002023ab597d309963b94990f5b9a8e5735ee729c3292647a66e9f2b18",
+      "zip_crc_test": "Done testing"
+    },
+    {
+      "kind": "installer_archive_only_not_installed",
+      "removed_host_path": "H:\\000s100p\\01\\downloads\\D-Robotics_LLM_S100_1.0.0_SDK.tar.gz",
+      "bytes": 830126903,
+      "board_path": "/opt/cleaner-vision/archive/installers/D-Robotics_LLM_S100_1.0.0_SDK.tar.gz",
+      "sha256": "ecd4eb8c3faed60428dbb45eb833deef1c119acb1c907c7ac157a1b87661256f",
+      "tar_integrity_verified": true
+    },
+    {
+      "kind": "installer_archive_only_not_installed",
+      "removed_host_path": "H:\\000s100p\\01\\downloads\\sensevoice-int8.tar.bz2",
+      "bytes": 163002883,
+      "board_path": "/opt/cleaner-vision/archive/installers/sensevoice-int8.tar.bz2",
+      "sha256": "7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e",
+      "tar_integrity_verified": true
+    }
+  ],
+  "recoverability": "Removed host archives can be copied back from the verified board paths. The removed 173 range-download chunks are reconstructable from the verified board ZIP.",
+  "existing_ai_runtime_replaced": false,
+  "board_rebooted": false
+}

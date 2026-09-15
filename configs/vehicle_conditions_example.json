@@ -1,0 +1,6 @@
+{
+  "route_day_dry.mp4": ["day", "dry", "asphalt"],
+  "route_backlight.mp4": ["day", "backlight", "shadow", "asphalt"],
+  "route_after_rain.mp4": ["day", "wet", "reflection", "asphalt"],
+  "route_leaf_pile.mp4": ["day", "dry", "leaf_pile", "asphalt"]
+}

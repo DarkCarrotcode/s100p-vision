@@ -1,0 +1,244 @@
+{
+  "schema": "cleaner.camera-bringup-evidence/1.2",
+  "capture_date": "2026-09-10",
+  "platform": {
+    "board": "D-Robotics RDK S100P V1P0",
+    "os": "Ubuntu 22.04.5 LTS",
+    "rdk_os": "4.0.5",
+    "architecture": "aarch64",
+    "hobot_camera_package": "4.0.5-20260226134124"
+  },
+  "operator_confirmed_power": {
+    "d2000_green_steady": true,
+    "j2001_external_12v_connected": true
+  },
+  "operator_reported_candidate_interface": {
+    "evidence_class": "design input only; not accepted as a measured property of each connected module",
+    "module_external_link": {
+      "connector_candidates": [
+        "FAKRA Code-Z",
+        "Mini-FAKRA/HFM"
+      ],
+      "coax_impedance_ohm": {
+        "nominal": 50,
+        "tolerance": 2
+      },
+      "poc_voltage_v": {
+        "minimum": 8,
+        "typical": 12,
+        "maximum": 16
+      },
+      "reported_module_power_w": {
+        "imx623_module": [
+          1.8,
+          2.4
+        ],
+        "isx031_module": [
+          1.2,
+          1.8
+        ]
+      },
+      "reported_ac_coupling_capacitance_nf": 100,
+      "reported_ac_coupling_minimum_voltage_v": 50,
+      "transport_candidate": "GMSL2",
+      "rate_correction": "The measured Port A device is MAX96717F. Its official rate is 3 Gbps forward and 187.5 Mbps reverse, not 3.12/6.24 Gbps and not 187.5 kbps. Do not configure a 6 Gbps mode for this device."
+    },
+    "module_internal_link_candidates": {
+      "imx623": {
+        "mipi_dphy_lanes": [
+          2,
+          4
+        ],
+        "reported_lane_rate_gbps_range": [
+          1.2,
+          1.5
+        ],
+        "pixel_formats": [
+          "RAW10",
+          "RAW12"
+        ],
+        "installed_s100p_profile": "RAW12 1920x1536 at 30 fps; sensor identity and stream not proven"
+      },
+      "isx031": {
+        "mipi_dphy_lanes": [
+          2,
+          4
+        ],
+        "reported_lane_rate_gbps_range": [
+          0.8,
+          1.2
+        ],
+        "pixel_formats": [
+          "YUV422 UYVY/YUYV",
+          "RGB888"
+        ],
+        "installed_s100p_profile": "YUV422 1920x1536 at 30 fps; sensor/ISP identity and stream not proven"
+      },
+      "sensor_mclk_mhz_candidates": [
+        24,
+        27
+      ],
+      "sensor_i2c_voltage_v": 1.8,
+      "sensor_i2c_rates_khz": [
+        100,
+        400
+      ],
+      "serializer_candidates_before_readback": [
+        "MAX96717/MAX96717F",
+        "MAX9295A"
+      ],
+      "fsync_candidate": "MAX96712 broadcast trigger through serializer MFP to sensor FSYNC/XTRIG; MFP routing has not been confirmed"
+    },
+    "s100p_expansion_side_candidates": {
+      "deserializer": "MAX96712",
+      "mipi_rx": "RX4",
+      "control_bus": "I2C3",
+      "mipi_dphy_lanes": 4,
+      "reported_lane_rate_gbps_range": [
+        1.5,
+        2.5
+      ],
+      "suggested_virtual_channels": [
+        {
+          "source": "IMX623",
+          "vc": 0,
+          "data_type": "0x2C RAW12"
+        },
+        {
+          "source": "ISX031",
+          "vc": 1,
+          "data_type": "0x1E YUV422 8-bit"
+        }
+      ],
+      "suggested_i2c_alias_example": {
+        "shared_physical_sensor_address": "0x1A",
+        "host_aliases": [
+          "0x40",
+          "0x42"
+        ]
+      },
+      "verification_warning": "VC IDs, data types, lane rate, alias addresses and simultaneous routing must be read from the working vendor profile or measured stream; they are not yet a valid DTS or runtime configuration."
+    }
+  },
+  "physical_mapping": {
+    "j2100_port_a_connected_part_number": null,
+    "known_vehicle_role": null,
+    "status": "operator confirmation required before role assignment"
+  },
+  "installed_vendor_artifacts": {
+    "libimx623std.so.1.2.0": "ed7a3a3e9ce45011026196ddf4daf2cefba0bcbd3bab03daf7054784567a9ea1",
+    "libisx031std.so.1.2.0": "c9ad982af34718c09a7816c2e284396e4878b7098d2ea8b149946b25d4957833",
+    "libmax96712.so.1.2.0": "4534ac15f848eaf689428d91eb6c4e1e3fad6f0587b3b3c98286954ebdadc929",
+    "imx623_lce_fov100_hb_superdev.json": "1a8129e469adc59f9b20846784a56c5e8739b99cb5fc50b7a98abb010e73ec74",
+    "imx623_lce_fov100_vpm_config.json": "030a61665364115fa54a9202bbd5d71eeb53356150dbcbe6cf3780c5cba0c3a8"
+  },
+  "installed_plugin_mode_catalog": {
+    "artifact": "config/installed_camera_extra_modes_20260910.json",
+    "extraction_method": "read-only ELF symbol, relocation and string-table inspection; plugin not executed and camera hardware not accessed",
+    "isx031std": {
+      "extra_mode_range": [0, 12],
+      "mode_count": 13,
+      "extra_mode_12": "BLDCAS_M25F198D4P1A1_S2R0T8E5"
+    },
+    "imx623std": {
+      "extra_mode_range": [0, 7],
+      "mode_count": 8,
+      "extra_mode_2": "LCE_GM24F100D12_S2T8E6R0"
+    },
+    "conclusion": "The two previously probed numeric modes match the installed plugin tables. Streaming failures are therefore not explained by an incorrect extra_mode integer. Compiled-in support does not identify the connected module.",
+    "hardware_mode_sweep_allowed": false
+  },
+  "isolated_probe_artifacts": {
+    "release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "activated": false,
+    "production_release_during_probe": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "get_vin_data_imx623_lce_sha256": "85a9a79c132f148c487fb904110488d42e5f231de7d8ffe8708423af808a6549",
+    "get_vin_data_isx031_bldcas_sha256": "39de7d230f4ab048dd20c00eb059f730b035be508bb419d17a18149b1231d8c9"
+  },
+  "port_a_link": {
+    "deserializer": "MAX96712",
+    "gmsl2_lock": true,
+    "serializer_i2c_alias": "0x41 during ISX031 candidate probe",
+    "serializer_registers": {
+      "0x0000_DEV_ADDR": "0x82",
+      "0x000D_DEV_ID": "0xC8",
+      "0x000E_DEV_REV": "0x06",
+      "0x0044_I2C_SRC_A": "0x36",
+      "0x0045_I2C_DST_A": "0x34",
+      "0x004C": "0x26",
+      "0x005B": "0x02",
+      "0x02D8": "0x44"
+    },
+    "serializer_identification": {
+      "part": "MAX96717F",
+      "revision": 6,
+      "evidence": "Analog Devices MAX96717F Rev.7 datasheet decodes DEV_ID 0xC8 as MAX96717F",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/max96717f.pdf"
+    },
+    "i2c_translation": {
+      "alias_7bit": "0x1B",
+      "physical_7bit": "0x1A",
+      "programmed": true,
+      "downstream_endpoint_responded": false
+    }
+  },
+  "candidate_profile_results": {
+    "isx031_bldcas_extra_mode_12": {
+      "plugin": "isx031std",
+      "reported_mode": "BLDCAS_M25F198D4P1A1_S2R0T8E5",
+      "reported_stream": {
+        "width": 1920,
+        "height": 1536,
+        "fps": 30,
+        "data_type": "0x1E YUV422"
+      },
+      "gmsl_lock": true,
+      "serializer_initialized": true,
+      "sensor_attach_reached": true,
+      "stream_started": false,
+      "failure": "write to sensor alias 0x1B register 0x8A01 returned Remote I/O; vflow start returned -36",
+      "identity_claim": "not proven; plugin attach is not a chip-ID read"
+    },
+    "imx623_lce_fov100_extra_mode_2": {
+      "plugin": "imx623std",
+      "installed_profile": {
+        "width": 1920,
+        "height": 1536,
+        "fps": 30,
+        "data_type": "0x2C RAW12",
+        "sensor_mode": 5,
+        "config_index": 16384
+      },
+      "gmsl_lock": true,
+      "serializer_initialized": true,
+      "stream_started": false,
+      "failure": "vendor tuning path failed sensor access at register 0x9C0C; isolated sample returned HBN_STATUS_CAM_SENSOR_OP_ERROR before sensor attach",
+      "identity_claim": "not proven"
+    }
+  },
+  "conclusion": {
+    "port_a_gmsl2_verified": true,
+    "port_a_serializer_verified": "MAX96717F Rev 6",
+    "port_a_sensor_or_isp_identified": false,
+    "camera_stream_available": false,
+    "camera_intrinsics_available": false,
+    "physical_role_mapping_complete": false,
+    "safe_to_claim_camera_integration": false
+  },
+  "required_next_evidence": [
+    "Exact camera part number physically connected to J2100 Port A and the ports used by the other cameras",
+    "Supplier mode/init table including downstream sensor or ISP I2C address and reset/FSYNC MFP mapping",
+    "Stable single-camera native stream with frame hashes, width, height, pixel format, FPS and timestamps",
+    "Per-camera calibration images after final mounting"
+  ],
+  "safety": {
+    "manual_unknown_register_writes": false,
+    "read_only_serializer_register_probe": true,
+    "dts_modified": false,
+    "camera_driver_replaced": false,
+    "candidate_activated": false,
+    "motion_command_issued": false,
+    "hot_plug_requested": false,
+    "extra_mode_catalog_extracted_without_hardware_access": true
+  }
+}

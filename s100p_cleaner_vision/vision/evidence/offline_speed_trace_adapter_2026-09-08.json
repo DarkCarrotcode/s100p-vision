@@ -1,0 +1,96 @@
+{
+  "schema": "cleaner.vision-offline-speed-trace-evidence/1.0",
+  "date": "2026-09-08",
+  "scope": "Host verification of a strict frame-aligned vehicle-speed input for offline multimodel replay. It is not a live ROS 2, CAN, MCU, odometry, S100P, energy, stopping-distance, or motion-qualification result.",
+  "sample_contract": {
+    "schema": "cleaner.vision-speed-trace-sample/1.0",
+    "required_exact_fields": [
+      "schema",
+      "frame_seq",
+      "vehicle_speed_mps",
+      "sample_age_ms"
+    ],
+    "frame_alignment": "contiguous from zero with exactly one sample per replay frame",
+    "clock_semantics": "sample_age_ms is rebound to the current replay monotonic capture clock",
+    "maximum_absolute_speed_mps": 5.0,
+    "rejects": [
+      "blank line",
+      "invalid JSON",
+      "duplicate or unknown field",
+      "wrong schema",
+      "noninteger, negative, missing, duplicate, or skipped frame_seq",
+      "nonfinite speed or age",
+      "negative sample age",
+      "unsupported absolute speed",
+      "requested replay length beyond available speed evidence"
+    ]
+  },
+  "example_validation": {
+    "samples": 4,
+    "minimum_vehicle_speed_mps": 0.0,
+    "maximum_vehicle_speed_mps": 2.0,
+    "maximum_sample_age_ms": 151.0,
+    "source_sha256": "9607dc880472e092d0ef41a7c9eca60d22eb0550bd0f4bbd94ac386b1c567113",
+    "live_odometry_validated": false,
+    "motion_authorized": false
+  },
+  "bound_files": [
+    {
+      "path": "cleaner_vision/speed_trace.py",
+      "bytes": 7195,
+      "sha256": "6dcc6f38cddfdaf0e7621a9af52b8791454633e3e0ab3862f8124a95db840dd9"
+    },
+    {
+      "path": "cleaner_vision/multimodel_service.py",
+      "bytes": 12743,
+      "sha256": "5cb2b72919febab8430afa6fba3b948cd2d9acbf342b7569be5bacd5f1d636e4"
+    },
+    {
+      "path": "tests/test_speed_trace.py",
+      "bytes": 4597,
+      "sha256": "aeea488508a86b3992d058acc9a5738ccbda6871e3ccdc5ea199866e38b2c88d"
+    },
+    {
+      "path": "tests/test_multimodel_service.py",
+      "bytes": 13820,
+      "sha256": "7247f0c05666f851099fa38bd5ea516ddfb2e103a50ec247f75f0183f397e025"
+    },
+    {
+      "path": "config/replay_speed_trace_example_NOT_VEHICLE_VALIDATED.jsonl",
+      "bytes": 438,
+      "sha256": "9607dc880472e092d0ef41a7c9eca60d22eb0550bd0f4bbd94ac386b1c567113"
+    },
+    {
+      "path": "docs/speed-evidence.md",
+      "bytes": 2731,
+      "sha256": "b58aecd08b192b63be76b5398831e91947c6a49ec17513f6bb5e01ae8a801fd2"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1123,
+      "sha256": "79a9cf8a2ff9531ff246d189bf408437b1bceb393116b4f619da73d894d20921"
+    }
+  ],
+  "host_regression": {
+    "speed_trace_and_runtime_selection": {
+      "passed": 34,
+      "failed": 0
+    },
+    "cleaner_vision_full": {
+      "passed": 113,
+      "skipped": 1,
+      "subtests_passed": 24,
+      "failed": 0
+    }
+  },
+  "remaining_live_integration": [
+    "define and implement a target-vehicle ROS 2 or vehicle-bus speed receiver",
+    "bind source identity, quality or covariance, sequence, and a shared monotonic or hardware clock",
+    "connect missing and stale live speed evidence to the production STOP gate",
+    "measure real odometry delay, camera alignment, stopping distance, HBM cadence, and BMS energy"
+  ],
+  "board_regression_executed": false,
+  "live_odometry_validated": false,
+  "target_vehicle_qualified": false,
+  "motion_authorized": false
+}

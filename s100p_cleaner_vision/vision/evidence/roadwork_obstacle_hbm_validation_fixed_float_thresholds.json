@@ -1,0 +1,267 @@
+{
+  "schema": "cleaner.vision-s100p-obstacle-hbm-dataset-evaluation/1.0",
+  "status": "completed",
+  "claim_scope": "Public ROADWork validation only; auxiliary occupancy evidence, not collision safety or motion qualification",
+  "dataset": {
+    "root": "/opt/cleaner-vision/datasets/roadwork_yolo",
+    "split": "val",
+    "images": {
+      "path": "/opt/cleaner-vision/datasets/roadwork_yolo/images/val",
+      "files": 64,
+      "bytes": 41655627,
+      "manifest_sha256": "30ad9d68ad36c563cdc557829af93f877fa433b2601aa0367ee1d4d4c69a9711"
+    },
+    "labels": {
+      "path": "/opt/cleaner-vision/datasets/roadwork_yolo/labels/val",
+      "files": 64,
+      "bytes": 468497,
+      "manifest_sha256": "624832bdcc3b05dbd0741f58f608021f10d5174416da0ee7a29b6f8c3dac8f9f"
+    }
+  },
+  "model": {
+    "name": "roadwork_obstacle_yolo11n_seg_640_nv12",
+    "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9",
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "roadwork_obstacle_yolo11n_seg_640_nv12",
+      "task": "segmentation",
+      "class_names": [
+        "static_obstacle",
+        "dynamic_obstacle"
+      ],
+      "input_size_wh": [
+        640,
+        640
+      ],
+      "letterbox_pad_value_bgr": [
+        114,
+        114,
+        114
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            640,
+            640,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            320,
+            320,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            80,
+            80,
+            2
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            80,
+            80,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "512",
+          "shape": [
+            1,
+            80,
+            80,
+            32
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "526",
+          "shape": [
+            1,
+            40,
+            40,
+            2
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "534",
+          "shape": [
+            1,
+            40,
+            40,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "542",
+          "shape": [
+            1,
+            40,
+            40,
+            32
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "556",
+          "shape": [
+            1,
+            20,
+            20,
+            2
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "564",
+          "shape": [
+            1,
+            20,
+            20,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "572",
+          "shape": [
+            1,
+            20,
+            20,
+            32
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "583",
+          "shape": [
+            1,
+            160,
+            160,
+            32
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "output1",
+        "512",
+        "526",
+        "534",
+        "542",
+        "556",
+        "564",
+        "572",
+        "583"
+      ]
+    }
+  },
+  "thresholds_frozen_from_float_validation": {
+    "static_obstacle": 0.23,
+    "dynamic_obstacle": 0.32
+  },
+  "fixed_iou50": {
+    "bbox": {
+      "static_obstacle": {
+        "tp": 66,
+        "fp": 12,
+        "fn": 707,
+        "precision": 0.8461538461538461,
+        "recall": 0.08538163001293661,
+        "f1": 0.15511163337250294
+      },
+      "dynamic_obstacle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 212,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "mask": {
+      "static_obstacle": {
+        "tp": 69,
+        "fp": 9,
+        "fn": 704,
+        "precision": 0.8846153846153846,
+        "recall": 0.08926261319534282,
+        "f1": 0.16216216216216214
+      },
+      "dynamic_obstacle": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 212,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "timing_ms": {
+    "preprocess": {
+      "count": 64,
+      "mean_ms": 20.64558671875,
+      "p50_ms": 19.5521,
+      "p95_ms": 23.902775,
+      "p99_ms": 61.567225,
+      "max_ms": 61.567225
+    },
+    "inference": {
+      "count": 64,
+      "mean_ms": 3.5019203125000002,
+      "p50_ms": 2.594725,
+      "p95_ms": 13.89765,
+      "p99_ms": 17.412275,
+      "max_ms": 17.412275
+    },
+    "postprocess": {
+      "count": 64,
+      "mean_ms": 141.282468359375,
+      "p50_ms": 124.56195,
+      "p95_ms": 304.182975,
+      "p99_ms": 339.690275,
+      "max_ms": 339.690275
+    },
+    "total": {
+      "count": 64,
+      "mean_ms": 165.429975390625,
+      "p50_ms": 151.6683,
+      "p95_ms": 327.361525,
+      "p99_ms": 359.71225,
+      "max_ms": 359.71225
+    }
+  },
+  "elapsed_ms": 11189.0901,
+  "effective_fps": 5.71985741718176,
+  "predictions": {
+    "path": "/opt/cleaner-vision/evidence/roadwork_obstacle_hbm_validation_predictions_floor001.jsonl",
+    "sha256": "3a61459c04d9e61e57c0dca18c5cd3ee3af486dc4540273ea786198a893cf2fc",
+    "bytes": 1675313
+  },
+  "minimum_temporal_confirmations": 2,
+  "independent_collision_sensor_required": true,
+  "target_camera_qualified": false,
+  "motion_authorized": false
+}

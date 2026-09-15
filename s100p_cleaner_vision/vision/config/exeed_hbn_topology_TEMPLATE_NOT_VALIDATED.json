@@ -1,0 +1,106 @@
+{
+  "protocol": "cleaner.hbn-camera-topology/1.0",
+  "topology_id": "exeed_s100p_j2100_unresolved_20260910",
+  "catalog": {
+    "path": "installed_camera_extra_modes_20260910.json",
+    "sha256": "ef72289fff55f9ecab7f635f9e4052a6c7c5a5636c787eae7cd630c74726e628"
+  },
+  "ports": [
+    {
+      "port": "J2100_A",
+      "connection_status": "linked_unassigned",
+      "part_number": null,
+      "assigned_role": null,
+      "physical_mapping_evidence": null,
+      "serializer": "MAX96717F Rev6 DEV_ID 0xC8",
+      "sensor_plugin": null,
+      "extra_mode": null,
+      "mode_name": null,
+      "profile_evidence": null,
+      "link_port": null,
+      "virtual_channel": null,
+      "native_input_format": null,
+      "normalized_output_format": null,
+      "width": null,
+      "height": null,
+      "fps": null,
+      "qualification": {
+        "electrical_link_verified": true,
+        "physical_mapping_verified": false,
+        "supplier_profile_verified": false,
+        "stable_stream_verified": false
+      }
+    },
+    {
+      "port": "J2100_B",
+      "connection_status": "unresolved",
+      "part_number": null,
+      "assigned_role": null,
+      "physical_mapping_evidence": null,
+      "serializer": null,
+      "sensor_plugin": null,
+      "extra_mode": null,
+      "mode_name": null,
+      "profile_evidence": null,
+      "link_port": null,
+      "virtual_channel": null,
+      "native_input_format": null,
+      "normalized_output_format": null,
+      "width": null,
+      "height": null,
+      "fps": null,
+      "qualification": {"electrical_link_verified": false, "physical_mapping_verified": false, "supplier_profile_verified": false, "stable_stream_verified": false}
+    },
+    {
+      "port": "J2100_C",
+      "connection_status": "unresolved",
+      "part_number": null,
+      "assigned_role": null,
+      "physical_mapping_evidence": null,
+      "serializer": null,
+      "sensor_plugin": null,
+      "extra_mode": null,
+      "mode_name": null,
+      "profile_evidence": null,
+      "link_port": null,
+      "virtual_channel": null,
+      "native_input_format": null,
+      "normalized_output_format": null,
+      "width": null,
+      "height": null,
+      "fps": null,
+      "qualification": {"electrical_link_verified": false, "physical_mapping_verified": false, "supplier_profile_verified": false, "stable_stream_verified": false}
+    },
+    {
+      "port": "J2100_D",
+      "connection_status": "unresolved",
+      "part_number": null,
+      "assigned_role": null,
+      "physical_mapping_evidence": null,
+      "serializer": null,
+      "sensor_plugin": null,
+      "extra_mode": null,
+      "mode_name": null,
+      "profile_evidence": null,
+      "link_port": null,
+      "virtual_channel": null,
+      "native_input_format": null,
+      "normalized_output_format": null,
+      "width": null,
+      "height": null,
+      "fps": null,
+      "qualification": {"electrical_link_verified": false, "physical_mapping_verified": false, "supplier_profile_verified": false, "stable_stream_verified": false}
+    }
+  ],
+  "synchronization": {
+    "timestamp_source": "unresolved",
+    "hardware_fsync_verified": false,
+    "maximum_pairing_skew_ms": null
+  },
+  "notes": [
+    "This file is a fail-closed topology receipt, not a live camera configuration.",
+    "Only J2100_A GMSL2 lock and MAX96717F identity are measured; its part and Sensor/ISP remain unknown.",
+    "Do not copy test-fixture j2100-a/b/c role assignments into this receipt.",
+    "Do not probe or iterate extra_mode until the physical port, part number and supplier mode are bound."
+  ]
+}

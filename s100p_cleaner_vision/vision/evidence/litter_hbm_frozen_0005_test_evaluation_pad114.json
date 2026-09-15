@@ -1,0 +1,56 @@
+{
+  "schema": "cleaner.vision-frozen-threshold-test-evaluation/1.0",
+  "status": "completed",
+  "threshold": 0.005,
+  "threshold_selection": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\litter_hbm_cross_domain_validation_threshold_pad114_v2.json",
+    "sha256": "a47b793096f875306fe61c623e1c5cf3e3acbfd228bc6212e45db2406e4998f5",
+    "policy": "validation_only_test_never_used_for_selection",
+    "recall_constraint_satisfied": true
+  },
+  "domains": [
+    {
+      "name": "taco",
+      "dataset_root": "H:\\00000shijue\\data\\taco_binary_yolo",
+      "split": "test",
+      "predictions_path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\litter_hbm_taco_test_predictions_pad114.jsonl",
+      "predictions_sha256": "1a1a8fef698c11be0a811d9a5293ebca485c371454d320fea52ba2a47da46838",
+      "ordered_image_hash_binding_sha256": "3b701c2803a47db05a9113f5122a96683f3db07b901b9c0c8c1fae316bd48781",
+      "images": 216,
+      "ground_truth": 569,
+      "prediction_count": 4589
+    },
+    {
+      "name": "rolid",
+      "dataset_root": "H:\\00000shijue\\data\\rolid11k_yolo",
+      "split": "test",
+      "predictions_path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\litter_hbm_rolid_test_predictions_pad114.jsonl",
+      "predictions_sha256": "0c949a13bc105d2c5c310310bf00eb00fdc5d778ff5eb6a4ca9096e9440fc11e",
+      "ordered_image_hash_binding_sha256": "985484cb4e8222bb6a19898920aa36a59ad5677148f05f3462b6b0781027d94a",
+      "images": 2373,
+      "ground_truth": 4188,
+      "prediction_count": 108067
+    }
+  ],
+  "fixed_iou50": {
+    "taco": {
+      "tp": 321,
+      "fp": 1245,
+      "fn": 248,
+      "precision": 0.2049808429118774,
+      "recall": 0.5641476274165202,
+      "f1": 0.30070257611241225
+    },
+    "rolid": {
+      "tp": 2425,
+      "fp": 22800,
+      "fn": 1763,
+      "precision": 0.09613478691774034,
+      "recall": 0.5790353390639924,
+      "f1": 0.1648930744908714
+    }
+  },
+  "use_policy": "candidate_generation_only_requires_temporal_confirmation_and_secondary_filter",
+  "target_camera_qualified": false,
+  "motion_authorized": false
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "sanitation-contest-requirements/1",
+  "contest_id": "DG-202604",
+  "source_pdf_sha256": "5fa80f74b7a1f36e5d0d63592282a5cc5f26394e562350407497cff27bdccc9e",
+  "extraction": "human-reviewed from rendered pages 2-8 because embedded PDF text encoding is damaged",
+  "requirements": {
+    "cleaning_efficiency_m2_per_h_min": 3500,
+    "positioning_error_mm_max": 50,
+    "mapped_area_m2_min": 20000,
+    "cleaning_width_mm_min": 600,
+    "dustbin_capacity_l_min": 40,
+    "water_depth_cm_max_supported": 1,
+    "leaf_pile_thickness_cm_max_supported": 3,
+    "obstacle_avoidance_success_rate_min": 0.95,
+    "emergency_braking_response_s_max": 1,
+    "object_recognition_accuracy_min": 0.95,
+    "command_recognition_accuracy_min": 0.95,
+    "task_decomposition_accuracy_min": 0.95,
+    "daily_failure_rate_max": 0.01,
+    "novice_learning_days_max": 3,
+    "wear_part_replacement_steps_max": 3,
+    "hmi_modalities_min": 2,
+    "required_hmi_choices": ["brain_computer_interface", "voice_control", "remote_app"],
+    "required_safety_functions": ["dynamic_obstacle_avoidance", "boundary_protection", "fault_emergency"],
+    "required_cleaning_modes": ["garbage_recognition", "automatic_cleaning", "scheduled_patrol_cleaning", "point_cleaning"]
+  },
+  "interpretation_notes": [
+    "Technical requirements page 3 says task decomposition accuracy >=95%, while scoring page 6 says >=90%; the stricter 95% is retained.",
+    "The PDF says recognition accuracy but does not define dataset, IoU, distance or denominator; the project must pre-register these and report precision, recall and F1 rather than inventing a passing interpretation.",
+    "Mapped area and positioning are vehicle/SLAM measurements and cannot be inferred from a local semantic grid or camera projection demo."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "test": "S100P to Jetson V/P/S text protocol PING handshake",
+  "timestamp_local_date": "2026-09-10",
+  "s100p": {
+    "host": "root@192.168.137.10",
+    "hostname": "ubuntu",
+    "port": "/dev/ttyS2",
+    "settings": "115200 8N1 no-flow-control",
+    "uart_driver": "16550A",
+    "mmio": "0x394C0000",
+    "irq": 73
+  },
+  "protocol": {
+    "implementation": "uart_vps_receiver.py",
+    "message_boundary": "LF",
+    "sent_ascii": "PING,trial-1\\n",
+    "sent_hex": "50 49 4e 47 2c 74 72 69 61 6c 2d 31 0a",
+    "expected_ascii": "PONG,trial-1"
+  },
+  "observed": {
+    "uart_before": {
+      "tx": 87,
+      "rx": 9
+    },
+    "uart_after": {
+      "tx": 100,
+      "rx": 9
+    },
+    "sent_bytes_reported_by_write": 13,
+    "received_bytes": 0,
+    "received_hex": "",
+    "pong_found": false,
+    "timeout_seconds": 4.0
+  },
+  "result": "FAIL_NO_RETURN_BYTES",
+  "interpretation": "S100P UART2 accepted and transmitted all 13 bytes; no Jetson-to-S100P byte arrived during the response window. Do not proceed to S or V motion tests until PONG is observed."
+}

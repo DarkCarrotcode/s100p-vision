@@ -1,0 +1,21 @@
+{
+  "_note": "Synthetic full-extrinsics format example only. Replace with tools/calibrate_camera_ground.py output from this vehicle.",
+  "width": 1280,
+  "height": 720,
+  "fx": 820.0,
+  "fy": 815.0,
+  "cx": 640.0,
+  "cy": 360.0,
+  "camera_height_m": 1.10,
+  "pitch_down_deg": 24.0,
+  "max_ground_range_m": 20.0,
+  "rotation_camera_to_vehicle": [
+    [0.0697564737, -0.4057458531, 0.9113201068],
+    [-0.9975640503, -0.0283725140, 0.0637257097],
+    [0.0, -0.9135454576, -0.4067366431]
+  ],
+  "translation_camera_to_vehicle_m": [0.25, 0.08, 1.10],
+  "excluded_image_polygons": [
+    [[0.0, 680.0], [1280.0, 680.0], [1280.0, 720.0], [0.0, 720.0]]
+  ]
+}

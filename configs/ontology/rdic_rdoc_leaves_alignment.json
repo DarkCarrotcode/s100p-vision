@@ -1,0 +1,64 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "RdIC and RdOC road-scene garbage datasets",
+    "homepage": "https://doi.org/10.1007/s12200-022-00004-9",
+    "license": "dataset distribution terms not published; author permission required",
+    "license_url": "https://doi.org/10.1007/s12200-022-00004-9"
+  },
+  "source_class": {
+    "name": "leaves",
+    "definition": "The paper treats leaves as a pixel-level road-garbage class alongside mud, vegetables, cigarette butts, stones and plastic; it does not publish a detached-versus-living annotation rule.",
+    "annotation_type": "semantic_mask",
+    "evidence_urls": [
+      "https://doi.org/10.1007/s12200-022-00004-9",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9756228/"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "leaf_search_detection",
+    "leaf_coverage_segmentation"
+  ],
+  "review": {
+    "decision": "pending",
+    "reviewed_at": "2026-09-06T18:45:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "This is a strong semantic lead because leaves are explicitly part of road garbage and labels are pixel-level. No official public download, annotation guide, source split manifest or dataset-specific license was found. Article text and figures are not substitutes for the original images and masks. Qualification requires data from the authors, written reuse terms, hashes and full-resolution review against the sanitation ontology.",
+    "qualified_uses": [],
+    "prohibited_claims": [
+      "publicly downloadable dataset",
+      "qualified sanitation fallen-leaf training source",
+      "paper IoU reproduced",
+      "target-vehicle accuracy"
+    ]
+  },
+  "sample_audit": {
+    "positive_images_reviewed": 0,
+    "negative_images_reviewed": 0,
+    "published_classes_rdic": [
+      "mud",
+      "vegetables",
+      "cigarette_butt",
+      "leaves",
+      "pericarp",
+      "stone",
+      "plastic",
+      "background"
+    ],
+    "published_classes_rdoc": [
+      "mud",
+      "vegetables",
+      "cigarette_butt",
+      "leaves",
+      "stone",
+      "plastic",
+      "background"
+    ],
+    "notes": "Only publication metadata was reviewed; no dataset pixels or source masks were obtained."
+  }
+}

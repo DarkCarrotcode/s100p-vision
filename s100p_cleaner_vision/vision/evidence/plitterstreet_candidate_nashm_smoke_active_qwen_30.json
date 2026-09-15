@@ -1,0 +1,264 @@
+{
+  "schema": "cleaner.vision-s100p-single-hbm-benchmark/1.0",
+  "status": "completed",
+  "claim_scope": "S100P public-dataset HBM replay and timing only; not target-camera accuracy, power, map, or motion qualification",
+  "model": {
+    "name": "plitterstreet_candidate_yolo11n_640_nv12",
+    "sha256": "8d8258753b49ffda97e7975796fa5762b7651be2caef53f1a96947ced13426e5",
+    "runtime": "drobotics-hbm-runtime",
+    "input_size_wh": [
+      640,
+      640
+    ],
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "plitterstreet_candidate_yolo11n_640_nv12",
+      "task": "detection",
+      "class_names": [
+        "candidate_plastic",
+        "candidate_pile",
+        "candidate_face_mask",
+        "bin"
+      ],
+      "included_class_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_size_wh": [
+        640,
+        640
+      ],
+      "letterbox_pad_value_bgr": [
+        127,
+        127,
+        127
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            640,
+            640,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            320,
+            320,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            80,
+            80,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "478",
+          "shape": [
+            1,
+            80,
+            80,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "492",
+          "shape": [
+            1,
+            40,
+            40,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "500",
+          "shape": [
+            1,
+            40,
+            40,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "514",
+          "shape": [
+            1,
+            20,
+            20,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "522",
+          "shape": [
+            1,
+            20,
+            20,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "478",
+        "492",
+        "500",
+        "514",
+        "522"
+      ]
+    }
+  },
+  "warmup": {
+    "count": 3,
+    "mean_ms": 33.61658333333333,
+    "p50_ms": 19.531675,
+    "p95_ms": 61.948275,
+    "p99_ms": 61.948275,
+    "max_ms": 61.948275
+  },
+  "iterations": 30,
+  "unique_images": 1,
+  "timing_ms": {
+    "preprocess": {
+      "count": 30,
+      "mean_ms": 16.4253575,
+      "p50_ms": 16.420575,
+      "p95_ms": 16.47005,
+      "p99_ms": 16.516875,
+      "max_ms": 16.516875
+    },
+    "inference": {
+      "count": 30,
+      "mean_ms": 2.0074566666666667,
+      "p50_ms": 1.94595,
+      "p95_ms": 2.242075,
+      "p99_ms": 2.262175,
+      "max_ms": 2.262175
+    },
+    "postprocess": {
+      "count": 30,
+      "mean_ms": 0.8591008333333333,
+      "p50_ms": 0.854225,
+      "p95_ms": 0.98505,
+      "p99_ms": 1.0092,
+      "max_ms": 1.0092
+    },
+    "total": {
+      "count": 30,
+      "mean_ms": 19.291915000000003,
+      "p50_ms": 19.286275,
+      "p95_ms": 19.553875,
+      "p99_ms": 19.555875,
+      "max_ms": 19.555875
+    }
+  },
+  "measured_loop_elapsed_ms": 586.0293,
+  "measured_loop_fps": 51.19197965016425,
+  "first_pass_predictions": [
+    {
+      "path": "/opt/cleaner-vision/replay/hbm_smoke_rolid/20220605231413_000097_Trim_frame1083.jpg",
+      "sha256": "1b8aabebc647c96c75eed803458dfa3014bd2a2beddfe5390d29365efb7f91ab",
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "candidate_plastic",
+          "score": 0.014601776376366615,
+          "bbox_xyxy_px": [
+            266.5863952636719,
+            647.73583984375,
+            290.8902587890625,
+            665.7925415039062
+          ],
+          "polygon_xy_px": []
+        }
+      ]
+    }
+  ],
+  "required_process_patterns": [
+    "oellm_run_deterministic"
+  ],
+  "process_presence": {
+    "before": {
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "after": {
+      "oellm_run_deterministic": [
+        3709
+      ]
+    },
+    "present_before_and_after": true
+  },
+  "resources": {
+    "before": {
+      "capture_monotonic_ns": 53590815355650,
+      "loadavg": [
+        5.33,
+        5.62,
+        5.55
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14068864,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 48.022,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 47.843,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 45.457,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 44.171,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 46.372
+      },
+      "power_w": {}
+    },
+    "after": {
+      "capture_monotonic_ns": 53591542342375,
+      "loadavg": [
+        5.33,
+        5.62,
+        5.55
+      ],
+      "memory_kib": {
+        "MemTotal": 16276608,
+        "MemAvailable": 14056000,
+        "CmaTotal": 0,
+        "CmaFree": 0
+      },
+      "thermal_c": {
+        "thermal_zone0:pvt_cmn_pvtc1_t1": 49.493,
+        "thermal_zone1:pvt_cmn_pvtc1_t2": 47.107,
+        "thermal_zone2:pvt_mcu_pvtc1_t1": 45.457,
+        "thermal_zone3:pvt_mcu_pvtc1_t2": 44.907,
+        "thermal_zone4:pvt_bpu_pvtc1_t1": 47.107
+      },
+      "power_w": {}
+    }
+  },
+  "qualification_updated": false,
+  "motion_authorized": false,
+  "model_load_ms": 159.0451
+}

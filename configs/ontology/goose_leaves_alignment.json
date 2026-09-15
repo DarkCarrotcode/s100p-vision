@@ -1,0 +1,48 @@
+{
+  "schema": "dataset-semantic-alignment/1",
+  "dataset": {
+    "name": "GOOSE and GOOSE-Ex",
+    "homepage": "https://goose-dataset.de/",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "source_class": {
+    "name": "leaves",
+    "definition": "GOOSE label ID 5 covers fallen-leaf patches on flat surfaces such as trails or roads when the underlying surface is no longer clearly recognizable; the policy annotates patches of at least 400 square pixels.",
+    "annotation_type": "semantic_mask",
+    "evidence_urls": [
+      "https://goose-dataset.de/docs/class-definitions/",
+      "https://goose-dataset.de/docs/resources/labeling_policy.pdf",
+      "https://github.com/FraunhoferIOSB/goose_dataset"
+    ]
+  },
+  "target": {
+    "role": "leaf",
+    "ontology_path": "sanitation_leaf_v1.json",
+    "ontology_sha256": "d60d58f3395629676eaeb0e2bb1abed8b6c830dd6113abd919d0fefb3d0c7054"
+  },
+  "requested_uses": [
+    "fallen_leaf_patch_pretraining"
+  ],
+  "review": {
+    "decision": "qualified",
+    "reviewed_at": "2026-09-08T20:30:00+08:00",
+    "reviewer": "project ontology audit",
+    "rationale": "The official labeling policy explicitly defines fallen leaves on trails or roads, so the source is semantically relevant to dense fallen-leaf coverage. Qualification is deliberately limited to patch-level pretraining and diagnostics because patches below 400 px are not required, GOOSE-Ex visual review found some vegetation-contaminated or ambiguous masks, and no target-vehicle data are included.",
+    "qualified_uses": ["fallen_leaf_patch_pretraining"],
+    "prohibited_claims": [
+      "single fallen-leaf detection or recall",
+      "complete leaf coverage below the 400 px source annotation floor",
+      "sanitation fallen-leaf accuracy",
+      "sanitation leaf deployment candidate",
+      "target-vehicle validation",
+      "autonomous motion authorization"
+    ]
+  },
+  "sample_audit": {
+    "positive_images_reviewed": 23,
+    "negative_images_reviewed": 24,
+    "platforms": ["Alice", "Spot"],
+    "notes": "Several reviewed masks match road-surface fallen-leaf cover, while some samples are ambiguous or include attached/living vegetation relative to the sanitation target ontology; see output/evaluation/goose_ex_leaf_external_v3/. This contamination prevents release-training qualification."
+  }
+}

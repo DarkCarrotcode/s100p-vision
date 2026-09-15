@@ -1,0 +1,262 @@
+{
+  "schema": "cleaner.vision-s100p-hbm-multiclass-frozen-test/1.0",
+  "status": "completed",
+  "claim_scope": "One-time public held-out test diagnosis using validation-frozen thresholds; not target-camera, map, obstacle-safety, cleaning-target, power, or motion qualification",
+  "split": "test",
+  "threshold_source": {
+    "selection_split": "val",
+    "path": "/opt/cleaner-vision/releases/20260909_vision_021/evidence/plitterstreet_candidate_960_hbm_default_validation_thresholds_v1.json",
+    "sha256": "2b02e4dc87a6e50a5b76b98a39a9820e3f46ddc817205dab157627beaab3499b",
+    "post_test_tuning_prohibited": true
+  },
+  "classes_order": [
+    "candidate_plastic",
+    "candidate_pile",
+    "candidate_face_mask",
+    "bin"
+  ],
+  "dataset": {
+    "root": "/opt/cleaner-vision/datasets/plitterstreet_candidate_yolo",
+    "yaml": {
+      "path": "/opt/cleaner-vision/datasets/plitterstreet_candidate_yolo/dataset.yaml",
+      "sha256": "cd73c21789640bf0ecabece70eb9ad04e940e3cbaf51519b4f80040640019cce"
+    },
+    "report": {
+      "path": "/opt/cleaner-vision/datasets/plitterstreet_candidate_yolo/report.json",
+      "sha256": "21bc1096c9916a63227c343a14529b11e4191dbd0aa5a29b7996c1f4931fd567"
+    },
+    "images": {
+      "path": "/opt/cleaner-vision/datasets/plitterstreet_candidate_yolo/images/test",
+      "files": 30,
+      "bytes": 41584938,
+      "manifest_sha256": "7bc4d46cee8d0709163227364577e84b05555004a54f042332021db995f017e2"
+    },
+    "labels": {
+      "path": "/opt/cleaner-vision/datasets/plitterstreet_candidate_yolo/labels/test",
+      "files": 30,
+      "bytes": 4437,
+      "manifest_sha256": "cf9671e46d6d8538782c93e3b7eae9ede4bb464476d4d19b524dea2ab7f2f88f"
+    },
+    "ground_truth_count": 87
+  },
+  "model": {
+    "name": "plitterstreet_candidate_yolo11n_960_default_nv12",
+    "sha256": "e5e7c3ee245b48419f24ef7164f4f6d3ec6b3a1d57b5067c58f7caaef9824110",
+    "runtime": "drobotics-hbm-runtime",
+    "runtime_contract": {
+      "schema": "sanitation-s100p-hbm-runtime-contract/1",
+      "model_name": "plitterstreet_candidate_yolo11n_960_default_nv12",
+      "task": "detection",
+      "class_names": [
+        "candidate_plastic",
+        "candidate_pile",
+        "candidate_face_mask",
+        "bin"
+      ],
+      "included_class_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_size_wh": [
+        960,
+        960
+      ],
+      "letterbox_pad_value_bgr": [
+        127,
+        127,
+        127
+      ],
+      "source_crop_fraction_xyxy": null,
+      "inputs": [
+        {
+          "name": "images_y",
+          "shape": [
+            1,
+            960,
+            960,
+            1
+          ],
+          "dtype": "hbDNNDataType.U8"
+        },
+        {
+          "name": "images_uv",
+          "shape": [
+            1,
+            480,
+            480,
+            2
+          ],
+          "dtype": "hbDNNDataType.U8"
+        }
+      ],
+      "outputs_declared": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            120,
+            120,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "478",
+          "shape": [
+            1,
+            120,
+            120,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "492",
+          "shape": [
+            1,
+            60,
+            60,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "500",
+          "shape": [
+            1,
+            60,
+            60,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "514",
+          "shape": [
+            1,
+            30,
+            30,
+            4
+          ],
+          "dtype": "hbDNNDataType.F32"
+        },
+        {
+          "name": "522",
+          "shape": [
+            1,
+            30,
+            30,
+            64
+          ],
+          "dtype": "hbDNNDataType.F32"
+        }
+      ],
+      "decode_output_order": [
+        "output0",
+        "478",
+        "492",
+        "500",
+        "514",
+        "522"
+      ]
+    }
+  },
+  "inference_floor": 0.01,
+  "nms_iou": 0.55,
+  "matching": "greedy score-ordered same-class box IoU >= 0.50",
+  "classes": {
+    "candidate_plastic": {
+      "threshold": 0.16,
+      "tp": 30,
+      "fp": 68,
+      "fn": 32,
+      "precision": 0.30612244897959184,
+      "recall": 0.4838709677419355,
+      "f1": 0.375
+    },
+    "candidate_pile": {
+      "threshold": 0.8,
+      "tp": 2,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    },
+    "candidate_face_mask": {
+      "threshold": 0.31,
+      "tp": 6,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.8571428571428571,
+      "recall": 0.5,
+      "f1": 0.631578947368421
+    },
+    "bin": {
+      "threshold": 0.73,
+      "tp": 2,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.2857142857142857,
+      "f1": 0.4
+    }
+  },
+  "micro": {
+    "tp": 40,
+    "fp": 70,
+    "fn": 47,
+    "precision": 0.36363636363636365,
+    "recall": 0.45977011494252873,
+    "f1": 0.40609137055837563
+  },
+  "prediction_count_at_inference_floor": 618,
+  "timing_ms": {
+    "preprocess": {
+      "count": 30,
+      "mean_ms": 37.378836666666665,
+      "p50_ms": 41.1754,
+      "p95_ms": 54.3771,
+      "p99_ms": 74.728625,
+      "max_ms": 74.728625
+    },
+    "inference": {
+      "count": 30,
+      "mean_ms": 2.9703325,
+      "p50_ms": 2.92035,
+      "p95_ms": 3.15075,
+      "p99_ms": 3.6168,
+      "max_ms": 3.6168
+    },
+    "postprocess": {
+      "count": 30,
+      "mean_ms": 2.9424208333333337,
+      "p50_ms": 2.2717,
+      "p95_ms": 8.9376,
+      "p99_ms": 11.01855,
+      "max_ms": 11.01855
+    },
+    "total": {
+      "count": 30,
+      "mean_ms": 43.29159000000001,
+      "p50_ms": 46.8408,
+      "p95_ms": 61.79335,
+      "p99_ms": 80.93365,
+      "max_ms": 80.93365
+    }
+  },
+  "elapsed_ms": 1383.6701,
+  "effective_fps": 21.681468725818387,
+  "public_test_opened": true,
+  "qualification_updated": false,
+  "authorized_for_autonomous_cleaning": false,
+  "motion_authorized": false,
+  "predictions": {
+    "path": "/opt/cleaner-vision/releases/20260909_vision_021/evidence/plitterstreet_candidate_960_hbm_default_frozen_test_predictions_v1.jsonl",
+    "sha256": "b601ba888eced489a32d8209cf325c1b91a16f6a1aa352b008fc1d8f6545aaf3",
+    "bytes": 95617,
+    "records": 30
+  }
+}

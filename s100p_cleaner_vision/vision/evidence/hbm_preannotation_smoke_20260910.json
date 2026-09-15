@@ -1,0 +1,85 @@
+{
+  "schema": "cleaner.vision-hbm-preannotation-development-evidence/1.0",
+  "host_recorded_utc": "2026-09-09T22:01:07Z",
+  "status": "passed",
+  "claim_scope": "Real S100P HBM execution and frozen-test isolation on three public images; not target-camera accuracy, leaf completeness, model qualification, map safety, power qualification, or motion authorization",
+  "board_candidate": "/opt/cleaner-vision/releases/20260909_vision_022",
+  "inputs": {
+    "scope": "two public development smoke images and one public frozen-test smoke image",
+    "development_images": 2,
+    "frozen_test_images": 1,
+    "model_config": "config/target_vehicle_hbm_preannotation_models_v1.json",
+    "model_config_sha256": "760b0fbb5bdc4b7599e146fd59dc055bd02c3ba401a7cd6231e8154d2b5e0984"
+  },
+  "models": {
+    "litter_search": {
+      "sha256": "377950cb8dcc00dabffe4f57ad90b8f4d02c986fbd334e049e9b116fca4bb2b7",
+      "detections": 15,
+      "mean_total_ms": 41.0357,
+      "p95_total_ms_two_sample_smoke": 60.621525
+    },
+    "roadwork_obstacle": {
+      "sha256": "ac559d31d9c4c3a31ebb345a204620daa89eb80948427ddff166b0ce0d9269b9",
+      "detections": 8,
+      "mean_total_ms": 23.6348625,
+      "p95_total_ms_two_sample_smoke": 39.28055
+    },
+    "coco_dynamic_obstacle": {
+      "sha256": "d85ac860665fcdce89daca949069eb858432521a1f74bfdab0a5e96b96af1625",
+      "detections": 15,
+      "mean_total_ms": 21.194275,
+      "p95_total_ms_two_sample_smoke": 23.9244
+    }
+  },
+  "result": {
+    "verified_model_jobs": 6,
+    "annotations": 38,
+    "test_inference_records": 0,
+    "blind_test_annotations": 0,
+    "ground_truth": false,
+    "target_vehicle_qualified": false,
+    "motion_authorized": false
+  },
+  "board_tests": {
+    "command_scope": "tests/test_preannotate_vehicle_hbm.py tests/test_vehicle_annotation_contract.py",
+    "result": "13 passed in 0.10s"
+  },
+  "host_tests": {
+    "command_scope": "HBM preannotation, annotation contract, generic preannotation, reviewed merge and dataset finalizer",
+    "result": "51 passed in 4.25s"
+  },
+  "implementation_sha256": {
+    "tools/preannotate_vehicle_hbm.py": "7eb7df5016d3349001089e85e8e7f1e25df468065b40d327d80dfcd908dc6aa0",
+    "tools/verify_vehicle_hbm_preannotations.py": "e635d56ed50d36e3b736050adaeaf12c3186415cedc8f42479a08810dcbe2392",
+    "config/target_vehicle_hbm_preannotation_models_v1.json": "760b0fbb5bdc4b7599e146fd59dc055bd02c3ba401a7cd6231e8154d2b5e0984"
+  },
+  "artifacts": {
+    "directory": "/opt/cleaner-vision/releases/20260909_vision_022/evidence/hbm_preannotation_smoke_20260910",
+    "capture_manifest_sha256": "741d9c57ebec0c323f180c873bd3484e0107a66d60de50acd773f2bd9f669b12",
+    "group_splits_sha256": "1ea5f9b282f0bacffb4be78c44ac9f0df2d231d32554783d2a4069ed5bdb45c9",
+    "summary_sha256": "c591665f832f3efcac2379c7a696a147b6e0eebbe80eb07251e34f6bfe61c5e7",
+    "verification_sha256": "34f24d1469a16dd21454775fa33084bec110ef2c6632b720364fa08ed3dc5483",
+    "prelabels_coco_sha256": "f4ac93924b2b9e0d1b45a381b72bcd258be04f9378084e6e13a741a87cf57c8f",
+    "blind_test_annotation_coco_sha256": "b3525e4ed3482133408be227c47fa8b7c6e9c8ad6138de1b75722ca0ecf3a0eb",
+    "inference_records_sha256": "51cc2b699fd818961c0590da29c4a7b9aab9f967d68bc5ce174d646668374336"
+  },
+  "known_gap": {
+    "leaf_specific_hbm_available": false,
+    "human_leaf_polygon_search_required": true,
+    "public_candidate_models_target_vehicle_qualified": false
+  },
+  "board_clock": {
+    "observed_local": "2025-08-27T05:26:17+08:00",
+    "timezone": "Asia/Shanghai",
+    "ntp_service_active": true,
+    "ntp_synchronized": false,
+    "rtc_observed": "1970-01-01T14:03:16+08:00",
+    "impact": "created_utc and verified_utc inside board smoke artifacts are untrusted wall-clock readings; image hashes, monotonic capture semantics and inference outputs remain valid",
+    "system_time_modified": false
+  },
+  "deployment_state": {
+    "candidate_only": true,
+    "production_release": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "cleaner_ai_was_not_modified": true
+  }
+}

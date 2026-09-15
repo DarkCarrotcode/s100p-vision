@@ -1,0 +1,5 @@
+# Example drop-in for a future HBN-backed cleaner-vision service.
+# Do not install this file on the accepted production service until the physical
+# camera/port receipt and three stable streams have passed review.
+[Service]
+ExecStartPre=/usr/bin/python3 -m cleaner_vision.hbn_preflight --topology /etc/cleaner-vision/hbn-topology.json --catalog /etc/cleaner-vision/installed-camera-extra-modes.json --check capture

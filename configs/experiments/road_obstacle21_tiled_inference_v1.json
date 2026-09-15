@@ -1,0 +1,30 @@
+{
+  "schema": "road-obstacle21-tiled-inference-experiment/1",
+  "status": "preregistered_before_result_generation",
+  "model": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_hazard_yolo11n_seg_split_head_640x640.onnx",
+  "model_sha256": "02ef4318c62a55f7b7bd8175285a734abde3c7de431df07041d9215460b21286",
+  "equivalence": "H:\\00000shijue\\output\\evaluation\\lost_and_found_input_shape_ablation_v1\\road_hazard_yolo11n_seg_split_head_640x640.equivalence.json",
+  "equivalence_sha256": "68923d4c042a2ba2452948a343c0bf522026f83449311dfa356db3b2d5cf9cb5",
+  "audit_report": "H:\\00000shijue\\output\\dataset_semantic_audit\\road_obstacle21_v1\\report.json",
+  "audit_report_sha256": "f9f54f963dcb4a39ac289c5977c02689a96827e7c4e6400c595e64f0cab9ab62",
+  "parameters": {
+    "full_frame": true,
+    "landscape_half_tiles": 2,
+    "landscape_overlap_fraction_of_width": 0.1,
+    "tile_full_height": true,
+    "portrait_additional_tiles": 0,
+    "merge": "binary_mask_union",
+    "confidence": 0.2,
+    "nms_iou": 0.6,
+    "mask_threshold": 0.5
+  },
+  "rationale": "Use one full frame for context plus two deterministic horizontal half-frame views to enlarge distant hazards without using truth locations. Ten percent overlap avoids a hard center seam. No parameter will be changed after reading results.",
+  "usage": {
+    "candidate_training_eligible": false,
+    "threshold_selection_eligible": false,
+    "target_vehicle_deployment_eligible": false,
+    "commercial_training_or_deployment_eligible": false,
+    "map_collision_safety_authorized": false,
+    "motion_authorized": false
+  }
+}

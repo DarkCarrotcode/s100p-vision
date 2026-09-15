@@ -1,0 +1,92 @@
+{
+  "schema": "cleaner.vision-speed-aware-compute-evidence/1.0",
+  "date": "2026-09-08",
+  "scope": "Host-side deterministic verification of speed-aware compute scheduling. This is not S100P latency, energy, odometry, obstacle-accuracy, stopping-distance, or autonomous-motion qualification.",
+  "policy": {
+    "maximum_auxiliary_speed_mps": 0.6,
+    "maximum_speed_sample_age_ms": 150.0,
+    "maximum_obstacle_travel_per_scheduled_frame_m": 0.1,
+    "maximum_supported_speed_mps": 5.0,
+    "high_or_stale_speed_suppressed_roles": [
+      "refine",
+      "leaf",
+      "surface"
+    ],
+    "preserved_role_schedule": [
+      "obstacle",
+      "search"
+    ],
+    "obstacle_rate_rule": "max(active_obstacle_fps, abs(vehicle_speed_mps) / 0.1)",
+    "stale_speed_behavior": "use 5.0 m/s rate assumption, request 50 FPS, suppress optional models, and report spatial sampling failure",
+    "spatial_metric_limitation": "Distance is audited between scheduled camera frames, not between successfully published obstacle results. Production motion gating must continue to use successful result age and the independent safety chain.",
+    "target_vehicle_qualified": false,
+    "motion_authorized": false
+  },
+  "bound_files": [
+    {
+      "path": "cleaner_vision/compute_scheduler.py",
+      "bytes": 18652,
+      "sha256": "79e8ee394201707a52e20daa520c2a302202a8f050f2163c5ccd0275787dac90"
+    },
+    {
+      "path": "cleaner_vision/multimodel_runtime.py",
+      "bytes": 26707,
+      "sha256": "c1652c580e29fe90d8d123737976802a1291e6992cb1ab6207e61591ca98945f"
+    },
+    {
+      "path": "cleaner_vision/board_benchmark.py",
+      "bytes": 18814,
+      "sha256": "b231ca0388c3eee16dbd02fa9c084b934ce42afb61e3883a0042c1426d332cdb"
+    },
+    {
+      "path": "cleaner_vision/speed_scheduler_demo.py",
+      "bytes": 4627,
+      "sha256": "c110e45ce39bb02980b6a461bee5afc1f374d5fcb5fcfde2208b0b6cf220bbe4"
+    },
+    {
+      "path": "config/candidate_model_set_v1.json",
+      "bytes": 5777,
+      "sha256": "468ae2aed8ecc89c890d9193b38c243448c51fda21aff5878fd54dbac196d9b0"
+    },
+    {
+      "path": "evidence/speed_aware_scheduler_host_smoke_v2_2026-09-08.json",
+      "bytes": 14396,
+      "sha256": "0555b349933094363a2d5bd875fb08d75a264d36949c7fc3d21e3ebcc68935b6"
+    }
+  ],
+  "deterministic_scenarios": {
+    "low_speed_0_2_mps": "refine remains eligible and the second scheduled obstacle-frame travel is 0.0134 m",
+    "cruise_1_2_mps": "optional roles are suppressed; a 67 ms interval gives 0.0804 m and passes the 0.1 m scheduled-frame bound",
+    "camera_cadence_failure_2_0_mps": "20 FPS is requested; a 60 ms interval gives 0.12 m and is explicitly reported as a violation",
+    "stale_speed": "the stale 0.1 m/s value is not trusted; the 5.0 m/s maximum assumption requests 50 FPS and reports failure"
+  },
+  "host_regression": {
+    "speed_related_selection": {
+      "passed": 27,
+      "failed": 0
+    },
+    "cleaner_vision_full": {
+      "passed": 106,
+      "skipped": 1,
+      "subtests_passed": 24,
+      "failed": 0
+    },
+    "development_root_full": {
+      "passed": 789,
+      "subtests_passed": 13,
+      "failed": 0,
+      "warnings": 1,
+      "warning_scope": "existing SciPy NumPy-version-range warning"
+    }
+  },
+  "required_target_vehicle_work": [
+    "feed timestamped real odometry instead of the constant-speed benchmark option",
+    "compile and profile final HBM models on S100P while Qwen runs",
+    "measure camera-to-successful-obstacle-result P50/P95/P99 and missed spatial samples",
+    "measure stopping distance and verify independent obstacle-sensor and emergency-stop paths",
+    "measure BMS energy per cleaned square metre; compute suppression alone is not an energy claim"
+  ],
+  "board_regression_executed": false,
+  "target_vehicle_qualified": false,
+  "motion_authorized": false
+}

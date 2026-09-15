@@ -1,0 +1,11 @@
+schema=cleaner.vision-oe-obstacle-hbm-prepare/1.0
+status=preparing
+manifest_and_calibration_verified=true
+calibration_count=40
+report=/opt/cleaner-vision-builds/roadwork_obstacle_yolo11n_seg_640_v1.partial/calibration_report.json
+2f99b26567994a18b5e9869187dd2bbe833396bf76258d3df47d81793ca07947  /opt/cleaner-vision-builds/roadwork_obstacle_yolo11n_seg_640_v1.partial/model.onnx
+f8935c1bfbf9cfdc0a6a2257b14ce54e8568e2b0ed742f9d1c5360f80f479536  /opt/cleaner-vision-builds/roadwork_obstacle_yolo11n_seg_640_v1.partial/source_manifest.json
+fbd296f10ebe0ee2de5c7cc99b57351e604caf53a2a48b95c15c3a2963f2c9e5  /opt/cleaner-vision-builds/roadwork_obstacle_yolo11n_seg_640_v1.partial/calibration_report.json
+f9277b578d47569bc88b227825d3bc069a47724944f8a5dd2d770a4fdcf1dcde  /opt/cleaner-vision-builds/roadwork_obstacle_yolo11n_seg_640_v1.partial/roadwork_obstacle_yolo11n_seg_640_config.yaml
+status=ready
+build_root=/opt/cleaner-vision-builds/roadwork_obstacle_yolo11n_seg_640_v1

@@ -1,0 +1,88 @@
+{
+  "schema": "cleaner.vision-section15-regression/1.1",
+  "captured_at": "2026-09-10",
+  "scope": "post static extraction of installed IMX623/ISX031 extra_mode catalogs",
+  "connection": {
+    "transport": "USB RNDIS SSH",
+    "board": "root@192.168.137.10:22",
+    "public_key_authentication": true,
+    "verified": true
+  },
+  "section_15_1_board_unit_tests": {
+    "result": "pass",
+    "passed": 17,
+    "failed": 0
+  },
+  "section_15_2_health": {
+    "status": "ok",
+    "sensevoice_ready": true,
+    "sensevoice_model": "SenseVoiceSmall-int8",
+    "qwen_ready": true,
+    "qwen_model": "Qwen2.5-1.5B-Instruct-q8-S100P",
+    "startup_errors": {},
+    "cleaner_ai_active": true,
+    "cleaner_ai_enabled": true,
+    "cleaner_ai_nrestarts": 0
+  },
+  "section_15_3_semantic": {
+    "result": "pass",
+    "scenarios": 8,
+    "errors_empty": 8,
+    "preview_only": 8,
+    "qwen_model_scenario": {
+      "prefill_tps": 1932.08,
+      "decode_tps": 21.52,
+      "total_ms": 3335.469
+    }
+  },
+  "section_15_4_audio_to_lower_envelope": {
+    "result": "pass",
+    "asr_text": "取消当前任务。",
+    "asr_inference_ms": 160.2,
+    "asr_rtf": 0.0714,
+    "semantic_total_ms": 3326.277,
+    "semantic_decode_tps": 21.58,
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0402",
+    "preview": true
+  },
+  "section_15_5_visual_to_action_preview_contract": {
+    "result": "pass_board_integrated_test",
+    "test": "tests.test_preview_bridge.PreviewBridgeTests.test_existing_cleaner_ai_builds_only_0102_preview",
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0102",
+    "preview": true,
+    "dispatch": null,
+    "outbox_created": false,
+    "live_visual_service_deployed": false
+  },
+  "visual_candidate_tests": {
+    "result": "pass",
+    "passed": 188,
+    "failed": 0,
+    "skipped": 3,
+    "working_directory": "/opt/cleaner-vision/releases/20260909_vision_022"
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "candidate_activated": false,
+    "root_filesystem_free": "16G",
+    "userdata_filesystem_free": "1.8G"
+  },
+  "camera_catalog_artifacts": {
+    "config_sha256": "ef72289fff55f9ecab7f635f9e4052a6c7c5a5636c787eae7cd630c74726e628",
+    "bringup_evidence_sha256": "4c9b5ed287677940f7a58dfe87958de920baa7cae2eae7fdae21c02296686efc",
+    "camera_doc_sha256": "5577f56e35b27d07e9762dfa8c3f3652839557bfe8b9405aea2c50d170aee17b",
+    "catalog_test_sha256": "02aeb8425fab918570e6d51855a9ac5d890c86fa3200aed61847f3d032736ede"
+  },
+  "qualification": {
+    "existing_services_regressed": true,
+    "camera_extra_mode_catalog_statistically_extracted": true,
+    "camera_mode_bound_to_physical_part": false,
+    "camera_stream_verified": false,
+    "camera_intrinsics_available": false,
+    "three_camera_live_scheduler_verified": false,
+    "motion_authorized": false
+  }
+}

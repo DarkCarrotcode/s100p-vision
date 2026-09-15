@@ -1,0 +1,143 @@
+{
+  "schema": "cleaner.camera-link-candidate-parameters/1.0",
+  "status": "engineering_candidate_not_runtime_configuration",
+  "board": {
+    "platform": "RDK S100 Pro",
+    "os_observed": "RDK OS 4.0.5 / Ubuntu 22.04.5 / arm64",
+    "expansion_board": {
+      "deserializer": "MAX96712",
+      "gmsl_connector": "J2100 Mini-FAKRA 4-in-1 Z-code",
+      "gmsl2_channel_count": 4,
+      "poc_voltage_v": 12,
+      "poc_max_current_per_channel_ma": 550,
+      "external_12v_threshold_total_ma": 700,
+      "external_12v_max_total_a": 2.4,
+      "evidence": "D-Robotics RDK S100 Camera Expansion Board documentation"
+    },
+    "observed_live_device_tree": {
+      "vcon": "/soc/vcon@4",
+      "status": "okay",
+      "bus": 3,
+      "rx_phy": [1, 4],
+      "poc_map_hex": "0x1320",
+      "evidence": "read-only board inventory; not proof of sensor stream"
+    }
+  },
+  "observed_port": {
+    "port": "J2100_A",
+    "gmsl2_lock": true,
+    "serializer": "MAX96717F",
+    "serializer_revision": 6,
+    "serializer_device_id_hex": "0xC8",
+    "camera_part_number": "704001945AA",
+    "assigned_role": "front",
+    "sensor_identity": "ISX031 candidate, not read from hardware",
+    "stream_verified": false
+  },
+  "official_upstream_reference": {
+    "repository": "https://github.com/D-Robotics/hobot_mipi_cam",
+    "branch": "develop",
+    "commit": "3583aa0e250fff46bf3236d691bb72c12d4f857b",
+    "board_copy": "/opt/cleaner-vision/sources/hobot_mipi_cam",
+    "board_copy_size": "5.9M",
+    "isx031_two_link_config": {
+      "path": "config/s100/gmsl_isx031std_1deserial_2link_config.json",
+      "sha256": "3c09691c453e4f58bb1bb40333a99a61889600668550884575202ba1d5056ce9",
+      "deserializer": "max96712",
+      "sensor_plugin": "isx031std",
+      "physical_links": [0, 3],
+      "mipi_rx": 4,
+      "virtual_channels_from_pipeline_order": [0, 1],
+      "profile_link_descriptor": "isx031std:14@512",
+      "runtime_applicable_to_current_camera": false,
+      "reason": "J2100_A is now operator-bound to front 704001945AA, but the upstream example is extra_mode 14/config_index 512 while the board plugin catalog identifies the BLDCAS M25 candidate as extra_mode 12. No sensor stream has verified either profile."
+    },
+    "source_status": "vendor_reference_copied_to_board_not_installed_not_started"
+  },
+  "serializer_official_limits": {
+    "part": "MAX96717F",
+    "forward_link_gbps": 3.0,
+    "reverse_link_mbps": 187.5,
+    "transport": ["50 ohm coax", "100 ohm shielded twisted pair"],
+    "mipi_input": "4-lane D-PHY CSI-2 v1.3; D-PHY receiver v1.2 up to 2.5 Gbps/lane",
+    "virtual_channels_supported": 16,
+    "evidence": "Analog Devices MAX96717F Rev.7 data sheet"
+  },
+  "rejected_assumptions": [
+    "MAX96717F reverse link is not 187.5 kbps; the official value is 187.5 Mbps.",
+    "The observed MAX96717F has a fixed 3 Gbps forward link and must not be configured as a 6.24 Gbps serializer.",
+    "A GMSL2 lock and serializer ID do not establish which EXEED part or image sensor is attached.",
+    "Test-fixture J2100 role assignments are not physical wiring evidence.",
+    "CSI-2 VC allocation is independent of the physical GMSL link number; the official two-link ISX031 example uses links 0 and 3 but pipeline-order VC 0 and 1."
+  ],
+  "camera_parts": [
+    {
+      "part_number": "702000865AA",
+      "supplier_or_marking": "LCE / user identification",
+      "user_identified_mounting_roles": ["front_left", "front_right"],
+      "physical_instance_count": 2,
+      "candidate_sensor": "IMX623",
+      "installed_driver_candidate": {
+        "plugin": "imx623std",
+        "extra_mode": 2,
+        "mode_name": "LCE_GM24F100D12_S2T8E6R0",
+        "width": 1920,
+        "height": 1536,
+        "fps": 30,
+        "native_format": "RAW12"
+      },
+      "board_probe_result": "serializer reached; sensor register 0x9C0C access failed",
+      "qualification": "operator_assigned_to_j2100_b_left_and_j2100_c_right_but_links_and_streams_unverified"
+    },
+    {
+      "part_number": "704001945AA",
+      "supplier_or_marking": "EXEED / user identification",
+      "user_identified_mounting_role": "front",
+      "candidate_sensor": "ISX031",
+      "installed_driver_candidate": {
+        "plugin": "isx031std",
+        "extra_mode": 12,
+        "mode_name": "BLDCAS_M25F198D4P1A1_S2R0T8E5",
+        "width": 1920,
+        "height": 1536,
+        "fps": 30,
+        "native_format": "YUV422"
+      },
+      "board_probe_result": "serializer reached; alias 0x1B to 0x1A sensor register 0x8A01 access failed",
+      "qualification": "operator_bound_to_j2100_a_front_but_sensor_profile_and_stream_unverified"
+    },
+    {
+      "part_number": "704001942AA",
+      "supplier_or_marking": "EXEED / user identification",
+      "user_identified_mounting_role": null,
+      "candidate_sensor": null,
+      "installed_driver_candidate": null,
+      "board_probe_result": "not probed",
+      "qualification": "not_present_in_current_three_camera_rig"
+    }
+  ],
+  "module_level_user_candidates_not_yet_verified": {
+    "poc_input_v": [8, 16],
+    "imx623_power_w": [1.8, 2.4],
+    "isx031_power_w": [1.2, 1.8],
+    "i2c_logic_v": 1.8,
+    "i2c_rates_khz": [100, 400],
+    "possible_sensor_mclk_mhz": [24, 27],
+    "possible_ac_coupling_nf": 100,
+    "note": "Do not use these values for power, alias, reset/MFP, clock or stream-on programming without the exact supplier schematic/configuration table."
+  },
+  "required_before_runtime_topology": [
+    "Affix durable labels implementing J2100_B=702000865AA front_left and J2100_C=702000865AA front_right; verify labels after cable service.",
+    "Exact supplier serializer/sensor initialization table matches installed RDK plugin extra_mode.",
+    "Each camera produces a stable isolated stream with measured format, dimensions and FPS.",
+    "Unique GMSL link and CSI-2 virtual-channel routing are measured, not inferred.",
+    "Per-camera intrinsics and distortion coefficients are calibrated after final mounting.",
+    "Three-camera timestamp source and maximum pairing skew are measured; hardware FSYNC is claimed only after verification."
+  ],
+  "runtime_authorization": {
+    "camera_capture": false,
+    "map_write": false,
+    "motion": false,
+    "production_activation": false
+  }
+}

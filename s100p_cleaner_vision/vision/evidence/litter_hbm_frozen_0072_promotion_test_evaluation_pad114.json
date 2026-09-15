@@ -1,0 +1,57 @@
+{
+  "schema": "cleaner.vision-frozen-threshold-test-evaluation/1.0",
+  "status": "completed",
+  "threshold": 0.072,
+  "threshold_selection": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\litter_hbm_cross_domain_validation_threshold_pad114_v2.json",
+    "sha256": "a47b793096f875306fe61c623e1c5cf3e3acbfd228bc6212e45db2406e4998f5",
+    "policy": "validation_only_test_never_used_for_selection",
+    "selection_key": "best_unconstrained",
+    "recall_constraint_satisfied": true
+  },
+  "domains": [
+    {
+      "name": "taco",
+      "dataset_root": "H:\\00000shijue\\data\\taco_binary_yolo",
+      "split": "test",
+      "predictions_path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\litter_hbm_taco_test_predictions_pad114.jsonl",
+      "predictions_sha256": "1a1a8fef698c11be0a811d9a5293ebca485c371454d320fea52ba2a47da46838",
+      "ordered_image_hash_binding_sha256": "3b701c2803a47db05a9113f5122a96683f3db07b901b9c0c8c1fae316bd48781",
+      "images": 216,
+      "ground_truth": 569,
+      "prediction_count": 4589
+    },
+    {
+      "name": "rolid",
+      "dataset_root": "H:\\00000shijue\\data\\rolid11k_yolo",
+      "split": "test",
+      "predictions_path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\litter_hbm_rolid_test_predictions_pad114.jsonl",
+      "predictions_sha256": "0c949a13bc105d2c5c310310bf00eb00fdc5d778ff5eb6a4ca9096e9440fc11e",
+      "ordered_image_hash_binding_sha256": "985484cb4e8222bb6a19898920aa36a59ad5677148f05f3462b6b0781027d94a",
+      "images": 2373,
+      "ground_truth": 4188,
+      "prediction_count": 108067
+    }
+  ],
+  "fixed_iou50": {
+    "taco": {
+      "tp": 240,
+      "fp": 150,
+      "fn": 329,
+      "precision": 0.6153846153846154,
+      "recall": 0.421792618629174,
+      "f1": 0.5005213764337851
+    },
+    "rolid": {
+      "tp": 1448,
+      "fp": 1107,
+      "fn": 2740,
+      "precision": 0.5667318982387476,
+      "recall": 0.3457497612225406,
+      "f1": 0.4294824262197835
+    }
+  },
+  "use_policy": "promotion_score_gate_after_temporal_ground_and_safety_gates",
+  "target_camera_qualified": false,
+  "motion_authorized": false
+}

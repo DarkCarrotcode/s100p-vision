@@ -1,0 +1,110 @@
+{
+  "schema": "cleaner.vision-section15-regression/1.1",
+  "captured_at": "2026-09-10",
+  "scope": "post ResNet18-FPN public sequence-holdout rejection and optional-candidate qualification-gate correction",
+  "connection": {
+    "transport": "USB RNDIS SSH",
+    "board": "root@192.168.137.10:22",
+    "public_key_authentication": true,
+    "verified": true
+  },
+  "leaf_resnet18_fpn_decision": {
+    "decision": "reject_before_onnx_and_hbm",
+    "best_epoch": 18,
+    "completed_epochs": 27,
+    "validation_selected_threshold": 0.4,
+    "public_validation_f1": 0.5300842188559801,
+    "public_sequence_holdout_f1": 0.19804871214067207,
+    "public_sequence_holdout_recall": 0.11525156548965038,
+    "target_vehicle_evidence": false,
+    "onnx_exported": false,
+    "hbm_compiled": false,
+    "runtime_enabled": false
+  },
+  "archive_and_host_space": {
+    "board_archive": "/opt/cleaner-vision/releases/20260909_vision_022/evidence/leaf_resnet18_fpn_research_archive_20260910",
+    "best_checkpoint_sha256": "8fde7c00c0107d4ab555785551af15b3d43e6c7dbd896f1b5863128fb9baf8bb",
+    "best_checkpoint_board_bytes": 46054299,
+    "board_copy_hash_verified": true,
+    "host_removed_bytes": 95364506,
+    "host_free_bytes_after_cleanup": 65097695232,
+    "host_retained": ["report.json", "training_log.jsonl", "source_dataset_lock.json"],
+    "host_removed": ["best.pt", "last.pt", "examples"]
+  },
+  "qualification_gate_correction": {
+    "manifest": "config/optional_leaf_coverage_candidate_v1.json",
+    "reason": "Compiled/interface evidence is retained in dedicated evidence fields; unverified deployment qualification gates must all remain false.",
+    "qualification_hbm_compiled": false,
+    "qualification_hbm_runtime_interface": false,
+    "board_manifest_sha256": "c3ac3d1949f39a483fdb51b1a96613da17f5e4a1f0ebd3e5654c4142011ea33b"
+  },
+  "section_15_1_board_unit_tests": {
+    "result": "pass",
+    "passed": 17,
+    "failed": 0
+  },
+  "section_15_2_health": {
+    "status": "ok",
+    "sensevoice_ready": true,
+    "sensevoice_model": "SenseVoiceSmall-int8",
+    "qwen_ready": true,
+    "qwen_model": "Qwen2.5-1.5B-Instruct-q8-S100P",
+    "startup_errors": {},
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0,
+    "cleaner_vision_active": false,
+    "cleaner_vision_nrestarts": 0
+  },
+  "section_15_3_semantic": {
+    "result": "pass",
+    "scenarios": 8,
+    "errors_empty": 8,
+    "preview_only": 8,
+    "qwen_model_scenario": {
+      "prefill_tps": 1946.77,
+      "decode_tps": 21.57,
+      "total_ms": 3324.942
+    }
+  },
+  "section_15_4_audio_to_lower_envelope": {
+    "result": "pass",
+    "asr_text": "取消当前任务。",
+    "asr_inference_ms": 160.3,
+    "asr_rtf": 0.0714,
+    "semantic_total_ms": 3328.197,
+    "semantic_decode_tps": 21.57,
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0402",
+    "preview": true
+  },
+  "section_15_5_visual_to_action_preview_contract": {
+    "result": "pass_board_integrated_test",
+    "test": "tests.test_preview_bridge.PreviewBridgeTests.test_existing_cleaner_ai_builds_only_0102_preview",
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0102",
+    "preview": true,
+    "dispatch": null,
+    "outbox_created": false,
+    "live_visual_service_deployed": false
+  },
+  "visual_candidate_tests": {
+    "host": {"result": "pass", "passed": 190, "failed": 0, "skipped": 1},
+    "board": {"result": "pass", "passed": 190, "failed": 0, "skipped": 3},
+    "working_directory": "/opt/cleaner-vision/releases/20260909_vision_022"
+  },
+  "deployment_state": {
+    "production_symlink": "/opt/cleaner-vision/releases/20260909_vision_020",
+    "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+    "candidate_activated": false,
+    "board_root_free_bytes": 16038158336
+  },
+  "qualification": {
+    "existing_services_regressed": true,
+    "resnet18_leaf_candidate_qualified": false,
+    "camera_mode_bound_to_physical_part": false,
+    "camera_stream_verified": false,
+    "camera_intrinsics_available": false,
+    "three_camera_live_scheduler_verified": false,
+    "motion_authorized": false
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "cleaner.vision-section15-regression/1.0",
+  "connection": {
+    "transport": "USB RNDIS SSH",
+    "board": "root@192.168.137.10:22",
+    "host_key_policy": "strict pinned ED25519",
+    "verified": true
+  },
+  "section_15_1_board_unit_tests": {
+    "result": "pass",
+    "passed": 17,
+    "failed": 0
+  },
+  "section_15_2_health": {
+    "status": "ok",
+    "sensevoice_ready": true,
+    "qwen_ready": true,
+    "startup_errors": {},
+    "cleaner_ai_active": true,
+    "cleaner_ai_nrestarts": 0
+  },
+  "section_15_3_semantic": {
+    "result": "pass",
+    "scenarios": 8,
+    "errors_empty": 8,
+    "preview_only": 8,
+    "qwen_model_scenario": {
+      "prefill_tps": 1939.39,
+      "decode_tps": 21.51,
+      "total_ms": 3334.913
+    }
+  },
+  "section_15_4_audio_to_lower_envelope": {
+    "result": "pass",
+    "asr_text": "取消当前任务。",
+    "asr_inference_ms": 159.8,
+    "asr_rtf": 0.0712,
+    "semantic_total_ms": 3328.031,
+    "semantic_decode_tps": 21.57,
+    "protocol": "cleaner.lower-command/1.0",
+    "opcode": "0x0402",
+    "preview": true
+  },
+  "section_15_5_visual_to_action_preview_contract": {
+    "result": "pass_host_integrated_test",
+    "test": "test_existing_cleaner_ai_builds_only_0102_preview",
+    "expected_protocol": "cleaner.lower-command/1.0",
+    "expected_opcode": "0x0102",
+    "preview": true,
+    "dispatch": null,
+    "live_visual_service_deployed": false
+  },
+  "visual_tests": {
+    "result": "pass",
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "working_directory": "H:\\000s100p\\01"
+  },
+  "qualification": {
+    "existing_services_regressed": true,
+    "visual_message_schema_implemented_and_tested": true,
+    "visual_app_api_deployed": false,
+    "visual_ros2_topic_deployed": false,
+    "camera_stream_verified": false,
+    "hbm_visual_runtime_verified": false,
+    "motion_authorized": false
+  }
+}

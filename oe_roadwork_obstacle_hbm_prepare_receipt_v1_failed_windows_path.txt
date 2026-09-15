@@ -1,0 +1,5 @@
+schema=cleaner.vision-oe-obstacle-hbm-prepare/1.0
+status=preparing
+Traceback (most recent call last):
+  File "<stdin>", line 23, in <module>
+AssertionError

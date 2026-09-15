@@ -1,0 +1,677 @@
+{
+  "schema": "cleaner.vision-leaf-hbm-public-evaluation/1.0",
+  "claim_scope": "public validation and sequence holdout INT8 evidence; not target-vehicle evidence",
+  "model": "models/sanitation_leaf_coverage_lraspp_384x640_nv12.hbm",
+  "model_sha256": "c7df1195573c5a976867eb0a31a62869389f8fe8e7600ab057250b30d84b5d1e",
+  "package_manifest_sha256": "fe107cb7e853c60b2d9d8ef3025477618948367bcda7b2738c46070a3c8d8a8d",
+  "threshold": 0.65,
+  "runtime_contract": {
+    "schema": "sanitation-s100p-hbm-runtime-contract/1",
+    "model_name": "sanitation_leaf_coverage_lraspp_384x640_nv12",
+    "task": "leaf_coverage_semantic_segmentation",
+    "class_names": [
+      "leaf"
+    ],
+    "input_size_wh": [
+      640,
+      384
+    ],
+    "input_resize": "direct_bilinear",
+    "inputs": [
+      {
+        "name": "images_y",
+        "shape": [
+          1,
+          384,
+          640,
+          1
+        ],
+        "dtype": "hbDNNDataType.U8"
+      },
+      {
+        "name": "images_uv",
+        "shape": [
+          1,
+          192,
+          320,
+          2
+        ],
+        "dtype": "hbDNNDataType.U8"
+      }
+    ],
+    "outputs_declared": [
+      {
+        "name": "leaf_logits",
+        "shape": [
+          1,
+          2,
+          384,
+          640
+        ],
+        "dtype": "hbDNNDataType.F32",
+        "layout": "NCHW"
+      }
+    ],
+    "decode_output_order": [
+      "leaf_logits"
+    ],
+    "minimum_component_area_px": 64,
+    "max_detections": 500
+  },
+  "sections": {
+    "validation": {
+      "image_count": 15,
+      "counts": {
+        "tp": 39604,
+        "fp": 28597,
+        "fn": 155743,
+        "tn": 30496056
+      },
+      "precision": 0.5806952977229073,
+      "recall": 0.2027366685948594,
+      "iou": 0.17684778337441504,
+      "f1": 0.30054487228133014
+    },
+    "holdout": {
+      "image_count": 17,
+      "counts": {
+        "tp": 4699,
+        "fp": 10350,
+        "fn": 915141,
+        "tn": 33885810
+      },
+      "precision": 0.31224666090770153,
+      "recall": 0.005108497129935641,
+      "iou": 0.005051656113267182,
+      "f1": 0.010052530300388602
+    }
+  },
+  "latency_ms": {
+    "mean": 66.540671875,
+    "median": 65.9573625,
+    "minimum": 59.1083,
+    "maximum": 71.076,
+    "scope": "decode + direct resize + NV12 conversion + HBM + softmax + original-size resize"
+  },
+  "rows": [
+    {
+      "section": "validation",
+      "index": 0,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": true,
+      "image_sha256": "d638567ba60d8db7b0db94170b3b11f2340f5433c18038f7dfbb169e6cde1661",
+      "latency_ms": 69.793825,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6467,
+        "tn": 2041533
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 1,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": true,
+      "image_sha256": "35c79fcee8274ae1110737171a0fb22acf2d2ac04a02b4fb677c0d6c0458ff81",
+      "latency_ms": 64.975725,
+      "counts": {
+        "tp": 5308,
+        "fp": 5397,
+        "fn": 35583,
+        "tn": 2001712
+      },
+      "precision": 0.4958430639887903,
+      "recall": 0.12980851532121984,
+      "iou": 0.11467334946422399,
+      "f1": 0.2057523839057291
+    },
+    {
+      "section": "validation",
+      "index": 2,
+      "sequence": "2023-01-20_aying_mangfall_2",
+      "positive": true,
+      "image_sha256": "be69470b6870b83e1fab24b7d8735add34fb43473cb91b3a7265146007c43110",
+      "latency_ms": 63.123575,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 681,
+        "tn": 2047319
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 3,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": true,
+      "image_sha256": "1e5cadd8ee6859ba80308f1afecbec6bf3cd1c97341e99fe80cc058927271325",
+      "latency_ms": 65.08815,
+      "counts": {
+        "tp": 24985,
+        "fp": 9116,
+        "fn": 73536,
+        "tn": 1940363
+      },
+      "precision": 0.7326764611008475,
+      "recall": 0.25360075516894875,
+      "iou": 0.23212278305787043,
+      "f1": 0.3767851487686809
+    },
+    {
+      "section": "validation",
+      "index": 4,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": true,
+      "image_sha256": "8b80defe5b736fb287a84b0f34f98ac08bbd12fc9e4a7103066c3399b0a85835",
+      "latency_ms": 64.68125,
+      "counts": {
+        "tp": 5869,
+        "fp": 2965,
+        "fn": 16041,
+        "tn": 2023125
+      },
+      "precision": 0.6643649535884084,
+      "recall": 0.26786855317206754,
+      "iou": 0.23593969849246232,
+      "f1": 0.38179807442102526
+    },
+    {
+      "section": "validation",
+      "index": 5,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": true,
+      "image_sha256": "213e5fcf8e705b8870f4e99abf696adbd80ffc2dc2d7994af1397ae043043906",
+      "latency_ms": 61.790625,
+      "counts": {
+        "tp": 0,
+        "fp": 243,
+        "fn": 2933,
+        "tn": 2044824
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 6,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": true,
+      "image_sha256": "066511de34b04d4aef09a8fd3a84804fe3859754f9191b098f417c939ec79ce2",
+      "latency_ms": 66.65865,
+      "counts": {
+        "tp": 3442,
+        "fp": 1721,
+        "fn": 20502,
+        "tn": 2022335
+      },
+      "precision": 0.6666666666666666,
+      "recall": 0.14375208820581356,
+      "iou": 0.13411260471459185,
+      "f1": 0.23650668224138524
+    },
+    {
+      "section": "validation",
+      "index": 7,
+      "sequence": "2022-07-22_flight",
+      "positive": false,
+      "image_sha256": "60cf0bed52cf700a1d122d046a8766edb5e50b12174b63b0a9a899eed39afaa1",
+      "latency_ms": 65.9835,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 8,
+      "sequence": "2022-08-30_siegertsbrunn_feldwege",
+      "positive": false,
+      "image_sha256": "2c3511afca3351f869134e4dbed1c471ccae9053fc230f9c0af6628629a889e9",
+      "latency_ms": 64.76975,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 9,
+      "sequence": "2023-01-20_aying_mangfall_2",
+      "positive": false,
+      "image_sha256": "bf4168bd9134358479d1c360a38664e209eee9e6b9f43e2103149b2d61ee11b2",
+      "latency_ms": 67.251675,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 10,
+      "sequence": "2022-07-22_flight",
+      "positive": false,
+      "image_sha256": "8ad2bbacee01cf6a0ce2b85cc1e512c8a0fcfa0e13af411b432552ce7c4c0702",
+      "latency_ms": 65.57315,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 11,
+      "sequence": "2022-08-30_siegertsbrunn_feldwege",
+      "positive": false,
+      "image_sha256": "983741062055e944acb99cc9add96580e21537469e01b2199368f5bb16b25be1",
+      "latency_ms": 64.68175,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 12,
+      "sequence": "2022-12-07_aying_hills",
+      "positive": false,
+      "image_sha256": "1526e2a3dbe91b007ec3228ae7db859fae9b5cdff6957d3bd4531eb1a9e6695a",
+      "latency_ms": 64.875375,
+      "counts": {
+        "tp": 0,
+        "fp": 5370,
+        "fn": 0,
+        "tn": 2042630
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 13,
+      "sequence": "2023-01-20_aying_mangfall_2",
+      "positive": false,
+      "image_sha256": "f85acb66ec5cfd5970b230aea7f98998227240546a54044c1842056003eba220",
+      "latency_ms": 65.7681,
+      "counts": {
+        "tp": 0,
+        "fp": 3785,
+        "fn": 0,
+        "tn": 2044215
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "validation",
+      "index": 14,
+      "sequence": "2022-07-22_flight",
+      "positive": false,
+      "image_sha256": "e2b2491cb59c807c0f75c1e680337785482dbf7ac93465f2b89c8730139f8022",
+      "latency_ms": 64.422075,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 0,
+      "sequence": "2023-05-17_neubiberg_sunny",
+      "positive": true,
+      "image_sha256": "e52ce5516efc167631f58a0f6f06c93256e342d9cae59110f5d1d7d0cab0b00c",
+      "latency_ms": 65.931225,
+      "counts": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 5704,
+        "tn": 2042294
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 1,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "50282fddca38aee3b622b6f8115c2066746d840339c85689eb62d650a14123b7",
+      "latency_ms": 70.7565,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 55308,
+        "tn": 1992692
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 2,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "69a1579d3d9c825a3b98dd7f9e1c3bad9a04d6d0c478ead251ad3e12964e9cad",
+      "latency_ms": 71.076,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 169290,
+        "tn": 1878710
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 3,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "dd0b4364f83cf5e7403f05ffd617d5685bd1efe0e594654e5b9d4749f1091570",
+      "latency_ms": 71.026425,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 141074,
+        "tn": 1906926
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 4,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "0904a3fb6c319c0cecfa1c01e1401d54ccd416878753b5541863df865f5e9719",
+      "latency_ms": 70.5394,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 13097,
+        "tn": 2034903
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 5,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "da03a133c86ab3c46593afaa02d9d6f4ef6c35e2d57ff03ba75fc1277e80f223",
+      "latency_ms": 70.4048,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 21879,
+        "tn": 2026121
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 6,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "e5e62d3ec4ccf906e26f8b99f13b6cad8cc6b40f32b97308d8fd49db53fb120e",
+      "latency_ms": 70.414625,
+      "counts": {
+        "tp": 0,
+        "fp": 3906,
+        "fn": 25938,
+        "tn": 2018156
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 7,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "7149d21493cb1a198e110e6a1a28954cf1dd9ffaa2d631a32ded33ef9923aa36",
+      "latency_ms": 67.7137,
+      "counts": {
+        "tp": 4699,
+        "fp": 210,
+        "fn": 309960,
+        "tn": 1733131
+      },
+      "precision": 0.957221430026482,
+      "recall": 0.01493362656081663,
+      "iou": 0.014923666667725308,
+      "f1": 0.029408451409402694
+    },
+    {
+      "section": "holdout",
+      "index": 8,
+      "sequence": "2023-03-03_garching_2",
+      "positive": true,
+      "image_sha256": "3b665a574d7d61645e5cd20a042edffba8796ff18e00ea65918ee2c4dd2562b4",
+      "latency_ms": 70.39785,
+      "counts": {
+        "tp": 0,
+        "fp": 126,
+        "fn": 172891,
+        "tn": 1874983
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 9,
+      "sequence": "2022-09-21_garching_uebungsplatz_2",
+      "positive": false,
+      "image_sha256": "9c88f3474e6f490da61e9e2f93fd41ba6b70e1d245777fb46667c139ad29b64c",
+      "latency_ms": 65.437125,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 10,
+      "sequence": "2023-03-03_garching_2",
+      "positive": false,
+      "image_sha256": "b70339625d0d418f6c5feba23f1fd33eff10d189437b644bee92e53151155e15",
+      "latency_ms": 69.787125,
+      "counts": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 2047999
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 11,
+      "sequence": "2023-05-15_neubiberg_rain",
+      "positive": false,
+      "image_sha256": "5625b668108ea6422140f14cddf405f8fcc734f2505adfcfdd814f4317f3c35a",
+      "latency_ms": 59.1083,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 12,
+      "sequence": "2023-05-17_neubiberg_sunny",
+      "positive": false,
+      "image_sha256": "5b3dc4aaa89b27e586e3fbd0409ce7b4ecda36173c9d08b11dcec76ffc41e3ca",
+      "latency_ms": 66.4861,
+      "counts": {
+        "tp": 0,
+        "fp": 221,
+        "fn": 0,
+        "tn": 2047779
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 13,
+      "sequence": "2022-09-21_garching_uebungsplatz_2",
+      "positive": false,
+      "image_sha256": "a4eba50a2b2b5150584624c3d1464c10648bbb390f13faa1818659ea3e4d1f89",
+      "latency_ms": 63.950425,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 14,
+      "sequence": "2023-03-03_garching_2",
+      "positive": false,
+      "image_sha256": "ca054e76f77470834bf7e5681b47aacdca7f3b567b5c71413bac29fe81f32e37",
+      "latency_ms": 69.981875,
+      "counts": {
+        "tp": 0,
+        "fp": 5884,
+        "fn": 0,
+        "tn": 2042116
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 15,
+      "sequence": "2023-05-15_neubiberg_rain",
+      "positive": false,
+      "image_sha256": "ffee49ab9207b0216de10dc3c8a48f08c5d7ee35c1f8f5543266bb3e2e64442e",
+      "latency_ms": 60.2641,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    },
+    {
+      "section": "holdout",
+      "index": 16,
+      "sequence": "2023-05-17_neubiberg_sunny",
+      "positive": false,
+      "image_sha256": "253e564af5b64a55fb05ae74dccc6bf0b9ced24e68de6010eb41f818c76d9872",
+      "latency_ms": 66.58875,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2048000
+      },
+      "precision": 0.0,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f1": 0.0
+    }
+  ],
+  "target_vehicle_accuracy_qualified": false,
+  "production_activated": false,
+  "motion_authorized": false
+}

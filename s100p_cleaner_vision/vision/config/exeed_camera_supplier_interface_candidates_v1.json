@@ -1,0 +1,127 @@
+{
+  "schema": "cleaner.camera-supplier-interface-candidates/1.0",
+  "status": "reference_only_not_runtime_configuration",
+  "received_from": "operator-supplied camera parameter summary",
+  "claim_policy": "reported values are candidates until bound to a physical part, port and stable captured stream",
+  "external_link": {
+    "physical_medium": {"value": "single-ended automotive coax", "status": "corrected_description"},
+    "connector_family": {"values": ["FAKRA", "Mini-FAKRA/HFM"], "status": "reported_not_physically_verified"},
+    "connector_key_or_colour": {"value": "Code-Z / water-blue candidate", "status": "reported_not_physically_verified"},
+    "characteristic_impedance_ohm": {"nominal": 50, "tolerance": 2, "status": "reported_not_measured"},
+    "poc_supply_v": {"minimum": 8, "typical": 12, "maximum": 16, "status": "reported_range; J2001 12V presence confirmed only"},
+    "coupling_note": {
+      "value": "GMSL2 signal and PoC DC share one coax through bias-tee/filter networks; any capacitor value and placement must follow module and expansion-board schematics",
+      "status": "corrected; generic 100 nF differential-line prescription rejected"
+    },
+    "measured_port_a": {
+      "expansion_port": "J2100_A",
+      "link_lock": true,
+      "protocol": "GMSL2",
+      "serializer": "MAX96717F",
+      "serializer_device_id_hex": "0xC8",
+      "serializer_revision_hex": "0x06",
+      "forward_rate_gbps": 3.0,
+      "reverse_rate_mbps": 187.5,
+      "status": "measured",
+      "physical_part_number": null,
+      "sensor_or_isp": null,
+      "streaming": false
+    }
+  },
+  "module_candidates": [
+    {
+      "family": "LCE IMX623 side/surround candidate",
+      "sensor": "Sony IMX623 candidate",
+      "serializer_candidates": ["MAX96717", "MAX96717F", "MAX9295A"],
+      "reported_module_power_w": [1.8, 2.4],
+      "reported_current_ma_at_12v": [150, 200],
+      "internal_mipi": {
+        "phy": "MIPI D-PHY v1.2 candidate",
+        "lanes": [2, 4],
+        "per_lane_gbps": [1.2, 1.5],
+        "pixel_formats": ["RAW10", "RAW12"],
+        "clock_modes": ["continuous", "non-continuous"]
+      },
+      "installed_sdk_profile_observation": {
+        "vendor_profile": "LCE IMX623 FOV100/S2T8",
+        "extra_mode": 2,
+        "candidate_output": "1920x1536@30 RAW12 DT 0x2C",
+        "result": "GMSL2 and MAX96717F initialization reached; sensor register 0x9C0C access failed; no stream"
+      },
+      "status": "candidate_not_bound_to_physical_part"
+    },
+    {
+      "family": "Baolong ISX031 surround candidate",
+      "sensor_or_isp": "Sony ISX031 candidate",
+      "serializer_candidates": ["MAX96717", "MAX96717F", "MAX9295A"],
+      "reported_module_power_w": [1.2, 1.8],
+      "reported_current_ma_at_12v": [100, 150],
+      "internal_mipi": {
+        "phy": "MIPI D-PHY v1.2 candidate",
+        "lanes": [2, 4],
+        "per_lane_gbps": [0.8, 1.2],
+        "pixel_formats": ["YUV422 UYVY", "YUV422 YUYV", "RGB888"],
+        "clock_modes": ["continuous", "non-continuous"]
+      },
+      "installed_sdk_profile_observation": {
+        "vendor_profile": "BLDCAS M25 FOV198",
+        "extra_mode": 12,
+        "candidate_output": "1920x1536@30 YUV422 DT 0x1E",
+        "serializer_alias_translation": "0x1B -> 0x1A",
+        "result": "GMSL2 and MAX96717F initialization reached; downstream 0x1A did not acknowledge register 0x8A01; no stream"
+      },
+      "status": "candidate_not_bound_to_physical_part"
+    }
+  ],
+  "internal_control_candidates": {
+    "i2c_voltage_v": {"value": 1.8, "status": "reported_not_measured"},
+    "i2c_rates_khz": {"values": [100, 400], "status": "reported_not_measured"},
+    "sensor_mclk_mhz": {"values": [24, 27], "status": "reported_not_measured"},
+    "fsync": {
+      "path": "MAX96712 broadcast/GPIO -> serializer MFP -> sensor FSYNC/XTRIG",
+      "status": "candidate; MFP routing, polarity, pulse width and sensor mode unresolved"
+    }
+  },
+  "expansion_board_to_soc": {
+    "deserializer": {"value": "MAX96712", "status": "board documentation and bring-up observed"},
+    "soc_path": {"value": "I2C3 + RX4/VIN", "status": "measured in live device tree and bring-up"},
+    "live_device_tree": {
+      "node": "/soc/vcon@4",
+      "status": "okay",
+      "bus": 3,
+      "rx_phy": [1, 4],
+      "rx_phy_semantics": "D-PHY, RX4",
+      "poc_map_hex": "0x1320",
+      "measured_on": "2026-09-10",
+      "warning": "The running device tree is authoritative; a .dtso file merely present under /boot/overlays is not proof that its textual values are active."
+    },
+    "mipi_output": {"phy": "D-PHY", "lanes": 4, "status": "candidate until stable stream topology is captured"},
+    "virtual_channels": {
+      "reported_example": {"VC0": "IMX623 RAW12", "VC1": "ISX031 YUV422"},
+      "status": "illustrative_only_not_configured",
+      "policy": "bind VC dynamically from measured port and plugin topology; do not freeze from the example"
+    },
+    "i2c_aliases": {
+      "reported_example": ["0x1B -> 0x1A", "0x42 candidate"],
+      "status": "only Port A 0x1B -> 0x1A was observed; no physical sensor identity established"
+    }
+  },
+  "required_before_runtime_ready": [
+    "part_number to J2100 port and physical mount receipt",
+    "exact sensor or ISP and supplier variant",
+    "serializer/deserializer alias and reset MFP table",
+    "stable single-camera then three-camera streams with native format, FPS, timestamps and error counts",
+    "per-camera intrinsics and distortion at the exact native mode",
+    "camera optical frame to base_link extrinsics",
+    "time synchronization/skew validation",
+    "S100P plus Qwen/SenseVoice concurrent latency, memory, temperature and power evidence"
+  ],
+  "runtime_ready": false,
+  "dts_change_required": {
+    "current_answer": false,
+    "reason": "Live /soc/vcon@4 is already okay on I2C3 and D-PHY RX4, and the matched HBN profiles reach GMSL lock and serializer setup. The current failure is downstream Sensor/ISP access, not a disabled SoC endpoint.",
+    "reconsider_after": "stable single-camera stream plus verified multi-camera VC/endpoint routing requirements"
+  },
+  "hotplug_authorized": false,
+  "motion_authorized": false
+}

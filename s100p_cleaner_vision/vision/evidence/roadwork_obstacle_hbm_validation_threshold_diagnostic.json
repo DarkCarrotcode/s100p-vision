@@ -1,0 +1,2009 @@
+{
+  "schema": "cleaner.vision-obstacle-hbm-validation-threshold-diagnostic/1.0",
+  "status": "diagnostic_only",
+  "selection_split": "validation",
+  "independent_test_split_available": false,
+  "predictions": {
+    "path": "H:\\00000shijue\\s100p_cleaner_vision\\vision\\evidence\\roadwork_obstacle_hbm_validation_predictions_floor001.jsonl",
+    "sha256": "3a61459c04d9e61e57c0dca18c5cd3ee3af486dc4540273ea786198a893cf2fc"
+  },
+  "images": 64,
+  "minimum_recall_requested": 0.5,
+  "selection": {
+    "static_obstacle": {
+      "best_bbox_f1": {
+        "threshold": 0.065,
+        "bbox_iou50": {
+          "tp": 258,
+          "fp": 303,
+          "fn": 515,
+          "precision": 0.45989304812834225,
+          "recall": 0.33376455368693403,
+          "f1": 0.3868065967016492
+        },
+        "recall_constraint_met": false,
+        "mask_iou50": {
+          "tp": 252,
+          "fp": 309,
+          "fn": 521,
+          "precision": 0.44919786096256686,
+          "recall": 0.3260025873221216,
+          "f1": 0.3778110944527736
+        }
+      },
+      "highest_precision_meeting_recall_constraint": {
+        "threshold": 0.015,
+        "bbox_iou50": {
+          "tp": 387,
+          "fp": 1781,
+          "fn": 386,
+          "precision": 0.17850553505535055,
+          "recall": 0.500646830530401,
+          "f1": 0.26317579054743284
+        },
+        "recall_constraint_met": true,
+        "mask_iou50": {
+          "tp": 367,
+          "fp": 1801,
+          "fn": 406,
+          "precision": 0.16928044280442806,
+          "recall": 0.47477360931435963,
+          "f1": 0.24957497449846994
+        }
+      },
+      "recall_constraint_satisfied": true,
+      "sweep": [
+        {
+          "threshold": 0.01,
+          "bbox_iou50": {
+            "tp": 403,
+            "fp": 2383,
+            "fn": 370,
+            "precision": 0.14465183058147882,
+            "recall": 0.5213454075032341,
+            "f1": 0.22646810901938746
+          },
+          "recall_constraint_met": true
+        },
+        {
+          "threshold": 0.015,
+          "bbox_iou50": {
+            "tp": 387,
+            "fp": 1781,
+            "fn": 386,
+            "precision": 0.17850553505535055,
+            "recall": 0.500646830530401,
+            "f1": 0.26317579054743284
+          },
+          "recall_constraint_met": true,
+          "mask_iou50": {
+            "tp": 367,
+            "fp": 1801,
+            "fn": 406,
+            "precision": 0.16928044280442806,
+            "recall": 0.47477360931435963,
+            "f1": 0.24957497449846994
+          }
+        },
+        {
+          "threshold": 0.02,
+          "bbox_iou50": {
+            "tp": 363,
+            "fp": 1385,
+            "fn": 410,
+            "precision": 0.20766590389016018,
+            "recall": 0.46959896507115134,
+            "f1": 0.2879809599365331
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.025,
+          "bbox_iou50": {
+            "tp": 353,
+            "fp": 1087,
+            "fn": 420,
+            "precision": 0.24513888888888888,
+            "recall": 0.45666235446313064,
+            "f1": 0.3190239493899683
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.03,
+          "bbox_iou50": {
+            "tp": 340,
+            "fp": 878,
+            "fn": 433,
+            "precision": 0.2791461412151067,
+            "recall": 0.4398447606727037,
+            "f1": 0.3415369161225515
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.035,
+          "bbox_iou50": {
+            "tp": 329,
+            "fp": 744,
+            "fn": 444,
+            "precision": 0.3066169617893756,
+            "recall": 0.425614489003881,
+            "f1": 0.3564463705308776
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.04,
+          "bbox_iou50": {
+            "tp": 313,
+            "fp": 624,
+            "fn": 460,
+            "precision": 0.33404482390608325,
+            "recall": 0.4049159120310479,
+            "f1": 0.36608187134502923
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.045,
+          "bbox_iou50": {
+            "tp": 299,
+            "fp": 525,
+            "fn": 474,
+            "precision": 0.3628640776699029,
+            "recall": 0.3868046571798189,
+            "f1": 0.37445209768315596
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.05,
+          "bbox_iou50": {
+            "tp": 286,
+            "fp": 454,
+            "fn": 487,
+            "precision": 0.3864864864864865,
+            "recall": 0.36998706338939197,
+            "f1": 0.3780568407138136
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.055,
+          "bbox_iou50": {
+            "tp": 273,
+            "fp": 393,
+            "fn": 500,
+            "precision": 0.4099099099099099,
+            "recall": 0.35316946959896506,
+            "f1": 0.3794301598332175
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.06,
+          "bbox_iou50": {
+            "tp": 265,
+            "fp": 349,
+            "fn": 508,
+            "precision": 0.43159609120521175,
+            "recall": 0.3428201811125485,
+            "f1": 0.3821196827685653
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.065,
+          "bbox_iou50": {
+            "tp": 258,
+            "fp": 303,
+            "fn": 515,
+            "precision": 0.45989304812834225,
+            "recall": 0.33376455368693403,
+            "f1": 0.3868065967016492
+          },
+          "recall_constraint_met": false,
+          "mask_iou50": {
+            "tp": 252,
+            "fp": 309,
+            "fn": 521,
+            "precision": 0.44919786096256686,
+            "recall": 0.3260025873221216,
+            "f1": 0.3778110944527736
+          }
+        },
+        {
+          "threshold": 0.07,
+          "bbox_iou50": {
+            "tp": 248,
+            "fp": 265,
+            "fn": 525,
+            "precision": 0.4834307992202729,
+            "recall": 0.3208279430789133,
+            "f1": 0.3856920684292379
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.075,
+          "bbox_iou50": {
+            "tp": 241,
+            "fp": 239,
+            "fn": 532,
+            "precision": 0.5020833333333333,
+            "recall": 0.3117723156532988,
+            "f1": 0.3846767757382282
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.08,
+          "bbox_iou50": {
+            "tp": 234,
+            "fp": 210,
+            "fn": 539,
+            "precision": 0.527027027027027,
+            "recall": 0.3027166882276843,
+            "f1": 0.3845521774856203
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.085,
+          "bbox_iou50": {
+            "tp": 229,
+            "fp": 186,
+            "fn": 544,
+            "precision": 0.5518072289156627,
+            "recall": 0.296248382923674,
+            "f1": 0.3855218855218855
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.09,
+          "bbox_iou50": {
+            "tp": 223,
+            "fp": 170,
+            "fn": 550,
+            "precision": 0.5674300254452926,
+            "recall": 0.2884864165588616,
+            "f1": 0.38250428816466553
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.095,
+          "bbox_iou50": {
+            "tp": 220,
+            "fp": 154,
+            "fn": 553,
+            "precision": 0.5882352941176471,
+            "recall": 0.2846054333764554,
+            "f1": 0.3836094158674804
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.1,
+          "bbox_iou50": {
+            "tp": 213,
+            "fp": 144,
+            "fn": 560,
+            "precision": 0.5966386554621849,
+            "recall": 0.2755498059508409,
+            "f1": 0.3769911504424779
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.105,
+          "bbox_iou50": {
+            "tp": 206,
+            "fp": 126,
+            "fn": 567,
+            "precision": 0.6204819277108434,
+            "recall": 0.2664941785252264,
+            "f1": 0.3728506787330317
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.11,
+          "bbox_iou50": {
+            "tp": 201,
+            "fp": 117,
+            "fn": 572,
+            "precision": 0.6320754716981132,
+            "recall": 0.26002587322121606,
+            "f1": 0.36846929422548125
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.115,
+          "bbox_iou50": {
+            "tp": 194,
+            "fp": 109,
+            "fn": 579,
+            "precision": 0.6402640264026402,
+            "recall": 0.25097024579560157,
+            "f1": 0.3605947955390335
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.12,
+          "bbox_iou50": {
+            "tp": 187,
+            "fp": 97,
+            "fn": 586,
+            "precision": 0.6584507042253521,
+            "recall": 0.24191461836998707,
+            "f1": 0.3538315988647115
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.125,
+          "bbox_iou50": {
+            "tp": 183,
+            "fp": 90,
+            "fn": 590,
+            "precision": 0.6703296703296703,
+            "recall": 0.23673997412677877,
+            "f1": 0.34990439770554493
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.13,
+          "bbox_iou50": {
+            "tp": 176,
+            "fp": 77,
+            "fn": 597,
+            "precision": 0.6956521739130435,
+            "recall": 0.2276843467011643,
+            "f1": 0.3430799220272905
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.135,
+          "bbox_iou50": {
+            "tp": 167,
+            "fp": 74,
+            "fn": 606,
+            "precision": 0.6929460580912863,
+            "recall": 0.21604139715394566,
+            "f1": 0.3293885601577909
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.14,
+          "bbox_iou50": {
+            "tp": 161,
+            "fp": 67,
+            "fn": 612,
+            "precision": 0.706140350877193,
+            "recall": 0.20827943078913325,
+            "f1": 0.32167832167832167
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.145,
+          "bbox_iou50": {
+            "tp": 160,
+            "fp": 60,
+            "fn": 613,
+            "precision": 0.7272727272727273,
+            "recall": 0.2069857697283312,
+            "f1": 0.3222557905337362
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.15,
+          "bbox_iou50": {
+            "tp": 153,
+            "fp": 56,
+            "fn": 620,
+            "precision": 0.7320574162679426,
+            "recall": 0.1979301423027167,
+            "f1": 0.31160896130346233
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.155,
+          "bbox_iou50": {
+            "tp": 145,
+            "fp": 51,
+            "fn": 628,
+            "precision": 0.7397959183673469,
+            "recall": 0.18758085381630013,
+            "f1": 0.2992776057791538
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.16,
+          "bbox_iou50": {
+            "tp": 143,
+            "fp": 48,
+            "fn": 630,
+            "precision": 0.7486910994764397,
+            "recall": 0.18499353169469598,
+            "f1": 0.29668049792531115
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.165,
+          "bbox_iou50": {
+            "tp": 137,
+            "fp": 44,
+            "fn": 636,
+            "precision": 0.7569060773480663,
+            "recall": 0.17723156532988357,
+            "f1": 0.2872117400419287
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.17,
+          "bbox_iou50": {
+            "tp": 134,
+            "fp": 39,
+            "fn": 639,
+            "precision": 0.7745664739884393,
+            "recall": 0.17335058214747737,
+            "f1": 0.28329809725158567
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.175,
+          "bbox_iou50": {
+            "tp": 128,
+            "fp": 33,
+            "fn": 645,
+            "precision": 0.7950310559006211,
+            "recall": 0.16558861578266496,
+            "f1": 0.2740899357601713
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.18,
+          "bbox_iou50": {
+            "tp": 122,
+            "fp": 29,
+            "fn": 651,
+            "precision": 0.8079470198675497,
+            "recall": 0.15782664941785252,
+            "f1": 0.26406926406926406
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.185,
+          "bbox_iou50": {
+            "tp": 117,
+            "fp": 25,
+            "fn": 656,
+            "precision": 0.823943661971831,
+            "recall": 0.15135834411384216,
+            "f1": 0.25573770491803277
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.19,
+          "bbox_iou50": {
+            "tp": 108,
+            "fp": 22,
+            "fn": 665,
+            "precision": 0.8307692307692308,
+            "recall": 0.13971539456662355,
+            "f1": 0.23920265780730898
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.195,
+          "bbox_iou50": {
+            "tp": 100,
+            "fp": 22,
+            "fn": 673,
+            "precision": 0.819672131147541,
+            "recall": 0.129366106080207,
+            "f1": 0.223463687150838
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.2,
+          "bbox_iou50": {
+            "tp": 97,
+            "fp": 18,
+            "fn": 676,
+            "precision": 0.8434782608695652,
+            "recall": 0.12548512289780078,
+            "f1": 0.21846846846846849
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.205,
+          "bbox_iou50": {
+            "tp": 94,
+            "fp": 17,
+            "fn": 679,
+            "precision": 0.8468468468468469,
+            "recall": 0.12160413971539456,
+            "f1": 0.21266968325791855
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.21,
+          "bbox_iou50": {
+            "tp": 87,
+            "fp": 17,
+            "fn": 686,
+            "precision": 0.8365384615384616,
+            "recall": 0.11254851228978008,
+            "f1": 0.1984036488027366
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.215,
+          "bbox_iou50": {
+            "tp": 85,
+            "fp": 17,
+            "fn": 688,
+            "precision": 0.8333333333333334,
+            "recall": 0.10996119016817593,
+            "f1": 0.19428571428571428
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.22,
+          "bbox_iou50": {
+            "tp": 78,
+            "fp": 14,
+            "fn": 695,
+            "precision": 0.8478260869565217,
+            "recall": 0.10090556274256145,
+            "f1": 0.18034682080924855
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.225,
+          "bbox_iou50": {
+            "tp": 78,
+            "fp": 14,
+            "fn": 695,
+            "precision": 0.8478260869565217,
+            "recall": 0.10090556274256145,
+            "f1": 0.18034682080924855
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.23,
+          "bbox_iou50": {
+            "tp": 66,
+            "fp": 12,
+            "fn": 707,
+            "precision": 0.8461538461538461,
+            "recall": 0.08538163001293661,
+            "f1": 0.15511163337250294
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.235,
+          "bbox_iou50": {
+            "tp": 62,
+            "fp": 11,
+            "fn": 711,
+            "precision": 0.8493150684931506,
+            "recall": 0.08020698576972833,
+            "f1": 0.14657210401891255
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.24,
+          "bbox_iou50": {
+            "tp": 62,
+            "fp": 8,
+            "fn": 711,
+            "precision": 0.8857142857142857,
+            "recall": 0.08020698576972833,
+            "f1": 0.14709371293001186
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.245,
+          "bbox_iou50": {
+            "tp": 60,
+            "fp": 8,
+            "fn": 713,
+            "precision": 0.8823529411764706,
+            "recall": 0.07761966364812418,
+            "f1": 0.1426872770511296
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.25,
+          "bbox_iou50": {
+            "tp": 59,
+            "fp": 8,
+            "fn": 714,
+            "precision": 0.8805970149253731,
+            "recall": 0.07632600258732213,
+            "f1": 0.14047619047619048
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.255,
+          "bbox_iou50": {
+            "tp": 52,
+            "fp": 8,
+            "fn": 721,
+            "precision": 0.8666666666666667,
+            "recall": 0.06727037516170763,
+            "f1": 0.12484993997599039
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.26,
+          "bbox_iou50": {
+            "tp": 49,
+            "fp": 7,
+            "fn": 724,
+            "precision": 0.875,
+            "recall": 0.06338939197930142,
+            "f1": 0.11821471652593486
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.265,
+          "bbox_iou50": {
+            "tp": 45,
+            "fp": 6,
+            "fn": 728,
+            "precision": 0.8823529411764706,
+            "recall": 0.05821474773609314,
+            "f1": 0.1092233009708738
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.27,
+          "bbox_iou50": {
+            "tp": 40,
+            "fp": 6,
+            "fn": 733,
+            "precision": 0.8695652173913043,
+            "recall": 0.0517464424320828,
+            "f1": 0.09768009768009768
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.275,
+          "bbox_iou50": {
+            "tp": 36,
+            "fp": 6,
+            "fn": 737,
+            "precision": 0.8571428571428571,
+            "recall": 0.04657179818887452,
+            "f1": 0.08834355828220859
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.28,
+          "bbox_iou50": {
+            "tp": 34,
+            "fp": 5,
+            "fn": 739,
+            "precision": 0.8717948717948718,
+            "recall": 0.04398447606727038,
+            "f1": 0.08374384236453203
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.285,
+          "bbox_iou50": {
+            "tp": 31,
+            "fp": 4,
+            "fn": 742,
+            "precision": 0.8857142857142857,
+            "recall": 0.040103492884864166,
+            "f1": 0.07673267326732673
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.29,
+          "bbox_iou50": {
+            "tp": 30,
+            "fp": 4,
+            "fn": 743,
+            "precision": 0.8823529411764706,
+            "recall": 0.03880983182406209,
+            "f1": 0.07434944237918216
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.295,
+          "bbox_iou50": {
+            "tp": 25,
+            "fp": 4,
+            "fn": 748,
+            "precision": 0.8620689655172413,
+            "recall": 0.03234152652005175,
+            "f1": 0.06234413965087282
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.3,
+          "bbox_iou50": {
+            "tp": 24,
+            "fp": 4,
+            "fn": 749,
+            "precision": 0.8571428571428571,
+            "recall": 0.031047865459249677,
+            "f1": 0.05992509363295881
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.305,
+          "bbox_iou50": {
+            "tp": 23,
+            "fp": 4,
+            "fn": 750,
+            "precision": 0.8518518518518519,
+            "recall": 0.029754204398447608,
+            "f1": 0.0575
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.31,
+          "bbox_iou50": {
+            "tp": 18,
+            "fp": 3,
+            "fn": 755,
+            "precision": 0.8571428571428571,
+            "recall": 0.02328589909443726,
+            "f1": 0.04534005037783376
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.315,
+          "bbox_iou50": {
+            "tp": 16,
+            "fp": 3,
+            "fn": 757,
+            "precision": 0.8421052631578947,
+            "recall": 0.02069857697283312,
+            "f1": 0.04040404040404041
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.32,
+          "bbox_iou50": {
+            "tp": 16,
+            "fp": 3,
+            "fn": 757,
+            "precision": 0.8421052631578947,
+            "recall": 0.02069857697283312,
+            "f1": 0.04040404040404041
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.325,
+          "bbox_iou50": {
+            "tp": 14,
+            "fp": 3,
+            "fn": 759,
+            "precision": 0.8235294117647058,
+            "recall": 0.018111254851228976,
+            "f1": 0.03544303797468354
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.33,
+          "bbox_iou50": {
+            "tp": 13,
+            "fp": 2,
+            "fn": 760,
+            "precision": 0.8666666666666667,
+            "recall": 0.016817593790426907,
+            "f1": 0.032994923857868015
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.335,
+          "bbox_iou50": {
+            "tp": 10,
+            "fp": 2,
+            "fn": 763,
+            "precision": 0.8333333333333334,
+            "recall": 0.0129366106080207,
+            "f1": 0.025477707006369428
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.34,
+          "bbox_iou50": {
+            "tp": 10,
+            "fp": 2,
+            "fn": 763,
+            "precision": 0.8333333333333334,
+            "recall": 0.0129366106080207,
+            "f1": 0.025477707006369428
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.345,
+          "bbox_iou50": {
+            "tp": 8,
+            "fp": 2,
+            "fn": 765,
+            "precision": 0.8,
+            "recall": 0.01034928848641656,
+            "f1": 0.020434227330779053
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.35,
+          "bbox_iou50": {
+            "tp": 7,
+            "fp": 1,
+            "fn": 766,
+            "precision": 0.875,
+            "recall": 0.009055627425614488,
+            "f1": 0.017925736235595388
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.355,
+          "bbox_iou50": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 767,
+            "precision": 0.8571428571428571,
+            "recall": 0.007761966364812419,
+            "f1": 0.015384615384615385
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.36,
+          "bbox_iou50": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 768,
+            "precision": 0.8333333333333334,
+            "recall": 0.00646830530401035,
+            "f1": 0.012836970474967908
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.365,
+          "bbox_iou50": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 769,
+            "precision": 0.8,
+            "recall": 0.00517464424320828,
+            "f1": 0.010282776349614397
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.37,
+          "bbox_iou50": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 769,
+            "precision": 1.0,
+            "recall": 0.00517464424320828,
+            "f1": 0.010296010296010296
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.375,
+          "bbox_iou50": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 770,
+            "precision": 1.0,
+            "recall": 0.0038809831824062097,
+            "f1": 0.007731958762886597
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.38,
+          "bbox_iou50": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 771,
+            "precision": 1.0,
+            "recall": 0.00258732212160414,
+            "f1": 0.005161290322580645
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.385,
+          "bbox_iou50": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 771,
+            "precision": 1.0,
+            "recall": 0.00258732212160414,
+            "f1": 0.005161290322580645
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.39,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 773,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.395,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 773,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.4,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 773,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        }
+      ]
+    },
+    "dynamic_obstacle": {
+      "best_bbox_f1": {
+        "threshold": 0.03,
+        "bbox_iou50": {
+          "tp": 39,
+          "fp": 119,
+          "fn": 173,
+          "precision": 0.2468354430379747,
+          "recall": 0.18396226415094338,
+          "f1": 0.2108108108108108
+        },
+        "recall_constraint_met": false,
+        "mask_iou50": {
+          "tp": 36,
+          "fp": 122,
+          "fn": 176,
+          "precision": 0.22784810126582278,
+          "recall": 0.16981132075471697,
+          "f1": 0.19459459459459458
+        }
+      },
+      "highest_precision_meeting_recall_constraint": null,
+      "recall_constraint_satisfied": false,
+      "sweep": [
+        {
+          "threshold": 0.01,
+          "bbox_iou50": {
+            "tp": 67,
+            "fp": 686,
+            "fn": 145,
+            "precision": 0.08897742363877822,
+            "recall": 0.3160377358490566,
+            "f1": 0.13886010362694298
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.015,
+          "bbox_iou50": {
+            "tp": 60,
+            "fp": 421,
+            "fn": 152,
+            "precision": 0.12474012474012475,
+            "recall": 0.2830188679245283,
+            "f1": 0.17316017316017318
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.02,
+          "bbox_iou50": {
+            "tp": 50,
+            "fp": 273,
+            "fn": 162,
+            "precision": 0.15479876160990713,
+            "recall": 0.2358490566037736,
+            "f1": 0.1869158878504673
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.025,
+          "bbox_iou50": {
+            "tp": 46,
+            "fp": 181,
+            "fn": 166,
+            "precision": 0.2026431718061674,
+            "recall": 0.2169811320754717,
+            "f1": 0.20956719817767655
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.03,
+          "bbox_iou50": {
+            "tp": 39,
+            "fp": 119,
+            "fn": 173,
+            "precision": 0.2468354430379747,
+            "recall": 0.18396226415094338,
+            "f1": 0.2108108108108108
+          },
+          "recall_constraint_met": false,
+          "mask_iou50": {
+            "tp": 36,
+            "fp": 122,
+            "fn": 176,
+            "precision": 0.22784810126582278,
+            "recall": 0.16981132075471697,
+            "f1": 0.19459459459459458
+          }
+        },
+        {
+          "threshold": 0.035,
+          "bbox_iou50": {
+            "tp": 29,
+            "fp": 88,
+            "fn": 183,
+            "precision": 0.24786324786324787,
+            "recall": 0.13679245283018868,
+            "f1": 0.1762917933130699
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.04,
+          "bbox_iou50": {
+            "tp": 23,
+            "fp": 63,
+            "fn": 189,
+            "precision": 0.26744186046511625,
+            "recall": 0.10849056603773585,
+            "f1": 0.15436241610738255
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.045,
+          "bbox_iou50": {
+            "tp": 19,
+            "fp": 41,
+            "fn": 193,
+            "precision": 0.31666666666666665,
+            "recall": 0.08962264150943396,
+            "f1": 0.13970588235294118
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.05,
+          "bbox_iou50": {
+            "tp": 17,
+            "fp": 33,
+            "fn": 195,
+            "precision": 0.34,
+            "recall": 0.08018867924528301,
+            "f1": 0.1297709923664122
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.055,
+          "bbox_iou50": {
+            "tp": 13,
+            "fp": 20,
+            "fn": 199,
+            "precision": 0.3939393939393939,
+            "recall": 0.06132075471698113,
+            "f1": 0.10612244897959183
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.06,
+          "bbox_iou50": {
+            "tp": 9,
+            "fp": 15,
+            "fn": 203,
+            "precision": 0.375,
+            "recall": 0.04245283018867924,
+            "f1": 0.07627118644067797
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.065,
+          "bbox_iou50": {
+            "tp": 7,
+            "fp": 12,
+            "fn": 205,
+            "precision": 0.3684210526315789,
+            "recall": 0.0330188679245283,
+            "f1": 0.06060606060606061
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.07,
+          "bbox_iou50": {
+            "tp": 6,
+            "fp": 3,
+            "fn": 206,
+            "precision": 0.6666666666666666,
+            "recall": 0.02830188679245283,
+            "f1": 0.05429864253393665
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.075,
+          "bbox_iou50": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 207,
+            "precision": 0.8333333333333334,
+            "recall": 0.02358490566037736,
+            "f1": 0.045871559633027525
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.08,
+          "bbox_iou50": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 209,
+            "precision": 1.0,
+            "recall": 0.014150943396226415,
+            "f1": 0.02790697674418605
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.085,
+          "bbox_iou50": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 209,
+            "precision": 1.0,
+            "recall": 0.014150943396226415,
+            "f1": 0.02790697674418605
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.09,
+          "bbox_iou50": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 209,
+            "precision": 1.0,
+            "recall": 0.014150943396226415,
+            "f1": 0.02790697674418605
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.095,
+          "bbox_iou50": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 210,
+            "precision": 1.0,
+            "recall": 0.009433962264150943,
+            "f1": 0.018691588785046728
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.1,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.105,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.11,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.115,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.12,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.125,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.13,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.135,
+          "bbox_iou50": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 211,
+            "precision": 1.0,
+            "recall": 0.0047169811320754715,
+            "f1": 0.009389671361502346
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.14,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.145,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.15,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.155,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.16,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.165,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.17,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.175,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.18,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.185,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.19,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.195,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.2,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.205,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.21,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.215,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.22,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.225,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.23,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.235,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.24,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.245,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.25,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.255,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.26,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.265,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.27,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.275,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.28,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.285,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.29,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.295,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.3,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.305,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.31,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.315,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.32,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.325,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.33,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.335,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.34,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.345,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.35,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.355,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.36,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.365,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.37,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.375,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.38,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.385,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.39,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.395,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        },
+        {
+          "threshold": 0.4,
+          "bbox_iou50": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 212,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "recall_constraint_met": false
+        }
+      ]
+    }
+  },
+  "use_policy": "auxiliary_occupancy_evidence_with_temporal_confirmation_only",
+  "independent_collision_sensor_required": true,
+  "target_camera_qualified": false,
+  "motion_authorized": false
+}

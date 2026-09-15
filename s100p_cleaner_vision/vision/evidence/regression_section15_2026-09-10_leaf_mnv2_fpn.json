@@ -1,0 +1,37 @@
+{
+  "schema": "cleaner.vision-section15-regression/1.0",
+  "reason": "Post MobileNetV2-FPN leaf HBM research-candidate archive and rejection",
+  "candidate_release": "/opt/cleaner-vision/releases/20260909_vision_022",
+  "production_release": "/opt/cleaner-vision/releases/20260909_vision_020",
+  "results": {
+    "candidate_vision_pytest": {"passed": 208, "skipped": 3, "failed": 0, "seconds": 4.65},
+    "cleaner_ai_unittest": {"passed": 17, "failed": 0},
+    "health": {
+      "status": "ok",
+      "sensevoice_ready": true,
+      "semantic_ready": true,
+      "semantic_model": "Qwen2.5-1.5B-Instruct-q8-S100P",
+      "startup_errors": {}
+    },
+    "semantic_preview": {"scenarios": 8, "errors_empty": 8, "preview_only": 8},
+    "websocket_cancel_audio_preview": {
+      "text": "取消当前任务。",
+      "action": "cancel_task",
+      "protocol": "cleaner.lower-command/1.0",
+      "opcode": "0x0402",
+      "preview": true,
+      "asr_inference_ms": 159.7,
+      "semantic_total_ms": 3334.898
+    },
+    "vision_to_action_preview": {
+      "tests_passed": 4,
+      "tests_failed": 0,
+      "action": "clean_point",
+      "opcode": "0x0102",
+      "preview": true
+    },
+    "production_service": {"active": true, "nrestarts": 0}
+  },
+  "motion_authorized": false,
+  "production_changed": false
+}
